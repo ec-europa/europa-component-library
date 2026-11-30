@@ -112,6 +112,15 @@ Corrections applied:
 Not modelled (not needed): `text-decoration`, `paragraph-spacing`, per-role
 font family (all Inter).
 
+## 2026-11-30 — Figma comments (no new export)
+
+- EC light `surface-primary-subtler`: `european-blue-50` → `european-blue-100`
+  (`on-surface-primary-subtler` stays `european-blue-800`). Dark and
+  `theme-eu` unchanged, pending confirmation.
+- New regular/semibold variants for Display XL/L and Heading 2XL/XL/M: no
+  token change, weight is not part of the typography map. Sizes and line
+  heights in the design match the existing desktop steps.
+
 ## Flagged for the Figma / design team — not fixed on our side
 
 - Dark `on-surface-success` is `green-950` while every other status
@@ -131,3 +140,5 @@ font family (all Inter).
   leaving `481–767` and `997–1139` uncovered by any tier. We only used the
   `min-width` values (768/1140) as the actual CSS switch points and
   ignored `max-width`.
+- EC light `surface-primary-subtler` and `border-primary-subtler` are now
+  both `european-blue-100`, so that border is invisible on that surface.
