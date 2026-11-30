@@ -1,5 +1,5 @@
 import { withThemeByDataAttribute } from '@storybook/addon-themes';
-import { themes } from '@storybook/theming';
+import { themes } from 'storybook/theming';
 import { Buffer } from 'buffer';
 
 // twing expects a global Buffer.
@@ -42,7 +42,7 @@ export const decorators = [
   }),
 ];
 
-// @storybook/html-webpack5 does not await a story's `render` function on
+// @storybook/html-vite does not await a story's `render` function on
 // its own - a story returning a Promise<string> (e.g. a Twig component's
 // render) fails with "Expecting an HTML snippet or DOM node" unless
 // something awaits it first.

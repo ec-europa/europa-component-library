@@ -5,7 +5,7 @@ import withCode from '@ecl/storybook-addon-code';
 
 import example from './example.html.twig';
 import data from './demo/data';
-import notes from './README.md';
+import notes from './README.md?raw';
 
 export default {
   title: 'EDS/Example (placeholder)',

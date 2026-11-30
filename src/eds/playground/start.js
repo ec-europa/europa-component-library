@@ -5,7 +5,7 @@ const { apps } = rootPkg;
 const app = apps['storybook-eds'];
 
 const cp = spawn(
-  'sb',
+  'storybook',
   ['dev', '-p', `${app.port}`, '-c', '.storybook', '--ci'],
   { stdio: 'inherit' },
 );

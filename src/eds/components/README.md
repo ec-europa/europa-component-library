@@ -7,5 +7,5 @@ Reserved location for EDS Twig components, each its own package
 
 This directory needs to exist even while empty — `src/eds/playground`'s
 Storybook config globs it directly (`../../components/*/*.story.js`
-in `.storybook/main.js`), and the underlying webpack resolver errors if the
+in `.storybook/main.mjs`), and the story indexer errors if the
 directory is missing rather than just empty.
