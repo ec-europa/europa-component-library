@@ -2,7 +2,7 @@
 @use '../index' as *;
 
 $typography: (
-  font-family: map.get($font-family, 'default'),
+  font-family: var(--ff-d),
   heading-margin: var(--s-5xl) 0 var(--s-m),
   heading-color: currentcolor,
   text-color: currentcolor,
@@ -222,16 +222,16 @@ $typography: (
     ),
     'xl': (
       'mobile-xs': (
-        'size': var(--fs-xl),
-        'line-height': var(--lh-l),
+        'size': var(--fs-m),
+        'line-height': var(--lh-m),
       ),
       'mobile': (
-        'size': var(--fs-xl),
-        'line-height': var(--lh-l),
+        'size': var(--fs-m),
+        'line-height': var(--lh-m),
       ),
       'tablet': (
-        'size': var(--fs-xl),
-        'line-height': var(--lh-l),
+        'size': var(--fs-l),
+        'line-height': var(--lh-m),
       ),
       'desktop': (
         'size': var(--fs-xl),

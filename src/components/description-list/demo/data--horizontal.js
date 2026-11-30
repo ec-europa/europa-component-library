@@ -1,10 +1,11 @@
 const publicUrl = process.env.PUBLIC_URL || '';
 const exampleLink = `${publicUrl}/example`;
 
-module.exports = {
+export default {
   variant: 'horizontal',
   more_label: 'Show more items',
   visible_items: 2,
+  popover_close_label: 'Close',
   items: [
     {
       term: 'Label 01',
@@ -28,7 +29,10 @@ module.exports = {
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.',
     },
     {
-      term: 'Label 04',
+      term: 'Label 04 (no definition)',
+    },
+    {
+      term: 'Label 05',
       type: 'link',
       definition: [
         {
@@ -42,7 +46,10 @@ module.exports = {
       ],
     },
     {
-      term: 'Label 05',
+      definition: 'Definition without a term',
+    },
+    {
+      term: 'Label 06',
       type: 'link-inline',
       definition: [
         {
@@ -72,7 +79,7 @@ module.exports = {
       ],
     },
     {
-      term: 'Label 06',
+      term: 'Label 07',
       type: 'link',
       definition: [
         {
@@ -85,7 +92,7 @@ module.exports = {
       ],
     },
     {
-      term: 'Label 07',
+      term: 'Label 08',
       type: 'link',
       definition: [
         {
@@ -127,8 +134,9 @@ module.exports = {
       ],
     },
     {
-      term: 'Label 08',
+      term: 'Label 09',
       type: 'tag',
+      more_popover: true,
       definition: [
         { tag: { label: 'Link tag', path: exampleLink } },
         { tag: { label: 'Long link tag', path: exampleLink } },
@@ -140,7 +148,7 @@ module.exports = {
       ],
     },
     {
-      term: 'Label 09',
+      term: 'Label 10',
       type: 'taxonomy',
       definition: [
         'Taxonomy item',

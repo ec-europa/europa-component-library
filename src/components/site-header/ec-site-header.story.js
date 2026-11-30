@@ -1,7 +1,7 @@
 import { withNotes } from '@ecl/storybook-addon-notes';
 import { correctPaths } from '@ecl/story-utils';
 import withCode from '@ecl/storybook-addon-code';
-import { userEvent } from '@storybook/test';
+import { userEvent } from 'storybook/test';
 
 // Get data
 import enLogoEC from '@ecl/resources-ec-logo/dist/positive/logo-ec--en.svg';
@@ -11,7 +11,7 @@ import enDataMenuLong from '@ecl/menu/demo/data--ec-long';
 import enDataMegaMenu from '@ecl/mega-menu/demo/data';
 import dataFullEC from './demo/data--ec';
 import siteHeader from './site-header.html.twig';
-import notes from './README.md';
+import notes from './README.md?raw';
 
 // Preserve original data.
 const dataFull = { ...dataFullEC };
@@ -19,7 +19,7 @@ const clonedDataFull = { ...dataFull };
 const enMenu = { ...enDataMenu };
 const enMenuLong = { ...enDataMenuLong };
 const enMegaMenu = { ...enDataMegaMenu };
-const closeButton = { ...dataFull.notification.close };
+const closeButton = { ...dataFull.notification?.close };
 
 // Core
 const dataCore = JSON.parse(JSON.stringify(dataFull));
@@ -358,12 +358,12 @@ const prepareData = (data, args) => {
 
   if (!args.show_notification) {
     delete clone.notification;
-  } else {
-    clone.notification = clonedDataFull.notification;
+  } else if (clonedDataFull.notification) {
+    clone.notification = { ...clonedDataFull.notification };
     if (!args.show_notification_close) {
-      delete clonedDataFull.notification.close;
+      delete clone.notification.close;
     } else {
-      clonedDataFull.notification.close = closeButton;
+      clone.notification.close = closeButton;
     }
   }
 

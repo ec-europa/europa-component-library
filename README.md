@@ -36,14 +36,14 @@ ECL is currently using **node 22.12.0 (LTS)**, we recommend using this version (
 The ECL is bundled in various [presets](docs/presets.md) in order to accomodate the different needs of everyone. Once you know which preset you want to use, you can:
 
 - download [the latest release](https://github.com/ec-europa/europa-component-library/releases/latest) of the preset of your choice
-- install the preset with npm or pnpm, e.g. `npm install @ecl/preset-ec` or `pnpm install @ecl/preset-ec`
+- install the preset with npm, e.g. `npm install @ecl/preset-ec`
 - use the CDN, https://cdn{1,2,3 or 4}.fpfis.tech.ec.europa.eu/ecl/{tag}/{system}/{path/to/the/asset}. Here's an example:
 
   ```html
   <link
     rel="stylesheet"
-    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.3.0/ec/styles/optional/ecl-ec-default.css"
-    integrity="sha256-N0//85BmsnHvxuOMM71VbrGUKf5Lba3qL+OOSsTUQOI= sha384-cpSC9iUGnaYQKKQFFnsqFK4SuLtpgfRvxnoJPLDkY+0KeWVlPlsYDxOG+OJi3G/B sha512-UCdhaag1z/1JbAuVfGY2mQEBtiNbt//nmyvfJjIR1KIt6fUYLjRpGNDKGU4JyVK6dPLOjr+GZsnlI4POcwaQuA=="
+    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.5.0/ec/styles/optional/ecl-ec-default.css"
+    integrity="sha256-WJRxRxYypLmwDOVsDGu8VDJUgMML4tPe/bPsGf2lB8I= sha384-u9rLMutv6902e61eFXwjNTN92broTzPYtFeb4Rn4emllO5nZyuVrRmdH7gDpGFw/sha512-6tDzH6ExqmEvl2uq4UYZwOzG06EX4UYSrxqGmR1O5occOXAvmYo19mrzrpQUOEEAUQ84r0oLXTOSkwKMI+mt0Q==="
     crossorigin="anonymous"
     media="screen"
   />
@@ -52,9 +52,8 @@ The ECL is bundled in various [presets](docs/presets.md) in order to accomodate 
   ```html
   <link
     rel="stylesheet"
-    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.3.0/ec/styles/optional/ecl-reset.css"
-    integrity="sha256-a/pNGaBZ4zSooFjwCTrcw4E2G2/L4z3UYgOjRIcZO+c= sha384-L6EGRuJLjD+/BQwxOhsO59wMAvEY1b+SKgg4WTofqWOXcCjW35vU/ekTR+WA1wL2
-    sha512-hcS8WjZkJh0pcIMv8Yh+0/ZBuO6u5dBwNq7jWYTzwsNqoJL5Qy7pDHGH9UiUqFUuakHpRqNKdyNTcMMhd3Pqiw=="
+    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.5.0/ec/styles/optional/ecl-reset.css"
+    integrity="sha256-Ay9bkFdWD+az18bkbJl1rxsEh5231xIl3NWmIDIJIDg= sha384-3J4TuhYeWZGg2TVLwX+y3YTE62kLbuUbsfVjTDDK1ZrEZcQa4xKZYx+3yUcqxfAG sha512-GXzvFnbDImllkWvl6Zrzhi73waHym6v7twNxQIOwt6ni6NPz8oV/B4RMNjS+e26d6AlCpnrinj2RMN8GYx8tjA=="
     crossorigin="anonymous"
     media="screen"
   />
@@ -63,8 +62,8 @@ The ECL is bundled in various [presets](docs/presets.md) in order to accomodate 
   ```html
   <link
     rel="stylesheet"
-    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.3.0/ec/styles/ecl-ec.css"
-    integrity="sha256-k9kR7M7QoyZI+osoK71eeTR3eDfQ54Y1J5I1KzMMgmw= sha384-GkIfexdiNaijfbKOan7HdWiOobJNLzHSeLsn0H+FLeWdFO7IIR7YvWNTjim3wIcp sha512-j6pDSPEL1mtwqQLiBZEw0rIAV5MNrE8L5tGGP48Ov/WtWrelEySGSGwBxDjtNVCuhFPUlnRE01m+/0sh0obn6A==="
+    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.5.0/ec/styles/ecl-ec.css"
+    integrity="sha256-WwvnHgjfyeEts77wQr07amqVJiLpj57/ka315EJpCcw= sha384-zG+5oUjWMx9xRpucY0J1FEytY5H32pluCy1Wf+ONHuRt6pBZwUeTbCJQP6Mp8fZY sha512-hYD/vT5dE1Gda+QG24b6E8TXqNcVdmGWN1U7N/fbmmFnzWsi9+dslzTqDp0lmgh4AZ0mdbJ6upkZ7gre+WiuKg=="
     crossorigin="anonymous"
     media="screen"
   />
@@ -73,8 +72,8 @@ The ECL is bundled in various [presets](docs/presets.md) in order to accomodate 
   ```html
   <link
     rel="stylesheet"
-    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.3.0/ec/styles/ecl-ec-utilities.css"
-    integrity="sha256-gfBLhiPwl60fRsVHcz78gTWbzLIWM0luZArnYewiFOQ= sha384-nyvwl5DOCSVyevjoyf8kY27mAYrQ+f5V3MYtJePFc6n3emazKTPFvpxZwW5YYocB sha512-h15MiuM+/bqOYJDmch6KDHPrQ+ql62Xw+Ah5JYGQr38+7iQ5j0i5lyCvaM6l7hTgahHYpl2uZZ1rGJWmJWcJgA=="
+    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.5.0/ec/styles/ecl-ec-utilities.css"
+    integrity="sha256-sZCZrCbNu+o4sgFeq2KLVyW50El4m+trBNvwr/uaAr4= sha384-TQjo8/fjToiwhi84T7amlbEmH0tST1QpeLBQfMZZKo+7ED/k1Sib8pvjGlaB4puA sha512-FRHQemTQdHciYDKoJ3n9Qu9XZqT3DGS1fu3d9vCvTrMb7yTgZyD6ebTzToSVpyJ+a7vqNq4Z4t6QTDZ5AMzZyQ=="
     crossorigin="anonymous"
     media="screen"
   />
@@ -83,8 +82,8 @@ The ECL is bundled in various [presets](docs/presets.md) in order to accomodate 
   ```html
   <link
     rel="stylesheet"
-    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.3.0/ec/styles/ecl-ec-print.css"
-    integrity="sha256-MVm3dL4L8yXse1wRns2Zn8hu6oUXT+47+VKb920jIfg= sha384-2mBpXyVP9BQLJgfsBffzZT8ThSMc9Bfr/+wxBI1SFX+MxdcVE9vBIXZrE7lXwg8a sha512-uXq4WIf5qi6293XPbZi+4GgtS7axIuiOkiXBw2iPM0VQC+L6SCjya/HJFo5BUIqueaukXiV7EHn+7BEgneX0vw=="
+    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.5.0/ec/styles/ecl-ec-print.css"
+    integrity="sha256-oMTw4/WLxafDmbBaUVjzEwqaUvMBVWgtQORv1bn8UI0= sha384-mmV71VByZgRM+3c0BIuRKWtzVj/22RiWcUybvIIpS9GZGHi6BvemEgdYrHGgZEzT sha512-e0eHspY0y1HtTecEk+y+/c0cvNcxQryiA2+aum3tdRt4Fd+1DKCBMoYveGaNTOktcaDz2IRV0iXCdZ60cvarkg=="
     crossorigin="anonymous"
     media="print"
   />
@@ -93,8 +92,8 @@ The ECL is bundled in various [presets](docs/presets.md) in order to accomodate 
   ```html
   <link
     rel="stylesheet"
-    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.3.0/ec/styles/optional/ecl-ec-default-print.css"
-    integrity="sha256-Gi+EGQkjVnoobtbRNXMClpFjbnegiV4FIlcXraKQ/pw= sha384-EqiIUNpvwAUleQ+blYkEJA7KmRmjH7fiBRSfvIo7S8AmgbiceMu4FAWs9cdpyUMU sha512-HPEY68Ix++WPh+Myl3LBVwq9vIuHmZqAxRboJespluEGmip4ImOTLGd6P32LQKCwr52Agy3b0sdk4v+76/5PGA=="
+    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.5.0/ec/styles/optional/ecl-ec-default-print.css"
+    integrity="sha256-lprcRnJ7obqFODnsS81Sb7OinvkJzgG3bG+fhe5Nb18= sha384-p9etG9Yp8E6RpkD3UvpCEmtPtA3zB1H6Td5hbVMu7yTfzONeleQm5PlOhCB6XS/M sha512-AOWgVK9bhVEh+Ly6YoVRlnB5v4tYU43qfRDc1Wip/eumxTFLiA8xSJ+YHLFVuxkjHdRhtaPniPbI0xBmF0ZpOQ=="
     crossorigin="anonymous"
     media="print"
   />
@@ -102,8 +101,8 @@ The ECL is bundled in various [presets](docs/presets.md) in order to accomodate 
 
   ```html
   <script
-    src="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.3.0/ec/scripts/ecl-ec.js"
-    integrity="sha256-4L7+uT0X5u33PxGflPGxl+/vzBqtszdHRLO4d02mRi8= sha384-bi2zdJIWWFsxCutr7RE8N/YDehGDnXINt2js16gs5gHtC0bo8ARvnXLZds8JcbHw sha512-utmG7DOwxYJDO3xpZevzKqivm8++uUSjD1Lei4nI+qhrQFjgV1tK0JG5AGSIpaCZcWskHFMa8Xd6bOuF7X6L4w=="
+    src="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.5.0/ec/scripts/ecl-ec.js"
+    integrity="sha256-Ih4T3QyXnLcH0gt7L0zliO10lsHPPBOy+ptTj0uoHZs= sha384-Yd5+aeXo0zNo7jQpLnaM3snIVCqGx2UEo086BBw//RH8GJT5UBSgnfbPA6bMWstJ sha512-8y6VQA84g2SdAA+Fo3LmTZah2YLzyfKwIcCwdlCqO8FYvIlg5HwLkKQSNRH7G/72e/wk3sycGdXKd6r//sffGw=="
     crossorigin="anonymous"
   ></script>
   ```

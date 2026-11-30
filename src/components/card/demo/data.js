@@ -2,7 +2,7 @@
 const publicUrl = process.env.PUBLIC_URL || '';
 const exampleLink = `${publicUrl}/example`;
 
-module.exports = {
+export default {
   description:
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
   primary_meta: ['Meta Info', 'DD Month YYYY'],
@@ -93,6 +93,26 @@ module.exports = {
             'Kazakhstan',
             'United Arab Emirates',
             'European Union',
+          ],
+        },
+      ],
+    },
+    {
+      more_label: 'Show more items',
+      visible_items: 2,
+      items: [
+        {
+          term: 'Tags list',
+          type: 'tag',
+          more_popover: true,
+          definition: [
+            { tag: { label: 'Link tag', path: exampleLink } },
+            { tag: { label: 'Long link tag', path: exampleLink } },
+            { tag: { label: 'Link tag', path: exampleLink } },
+            { tag: { label: 'Link tag', path: exampleLink } },
+            { tag: { label: 'Link tag', path: exampleLink } },
+            { tag: { label: 'Long link tag', path: exampleLink } },
+            { tag: { label: 'Link tag', path: exampleLink } },
           ],
         },
       ],

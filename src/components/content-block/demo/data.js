@@ -2,7 +2,7 @@
 const publicUrl = process.env.PUBLIC_URL || '';
 const exampleLink = `${publicUrl}/example`;
 
-module.exports = {
+export default {
   labels: [
     { label: 'highlight', variant: 'highlight' },
     { label: 'high importance', variant: 'high' },
@@ -132,6 +132,19 @@ module.exports = {
           term: 'Taxonomy list',
           type: 'taxonomy',
           definition: ['Taxonomy item 1', 'Taxonomy item 2', 'Taxonomy item 3'],
+        },
+        {
+          term: 'Tags list',
+          type: 'tag',
+          definition: [
+            { tag: { label: 'Link tag', path: exampleLink } },
+            { tag: { label: 'Long link tag', path: exampleLink } },
+            { tag: { label: 'Link tag', path: exampleLink } },
+            { tag: { label: 'Link tag', path: exampleLink } },
+            { tag: { label: 'Link tag', path: exampleLink } },
+            { tag: { label: 'Long link tag', path: exampleLink } },
+            { tag: { label: 'Link tag', path: exampleLink } },
+          ],
         },
       ],
     },

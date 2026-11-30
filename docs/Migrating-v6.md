@@ -12,12 +12,19 @@ Following elements have been deprecated, and are removed in ECL v6
 
 ### Components
 
+- category filter:
+  - class `ecl-category-filter__list-item--open` (replaced by the native `open` attribute on `ecl-category-filter__details`)
 - featured item:
   - parameter `link_highlighted` (replaced by `link_display`)
 - file:
   - parameter `variant` (not used anymore)
   - parameter `detail_meta` (replaced by `primary_meta`)
   - parameter `translation.toggle` (now set in the template directly)
+- gallery:
+  - parameter `grid` (replaced by `variant`)
+- highlighted search:
+  - parameter `search_input` (replaced by `search_fields`)
+  - parameter `search_helper` (replaced by `helper_text` in `search_fields`)
 - site header:
   - parameter `banner_top` (previously used for class name)
 

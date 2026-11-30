@@ -1,7 +1,7 @@
 const publicUrl = process.env.PUBLIC_URL || '';
 const exampleLink = `${publicUrl}/example`;
 
-module.exports = {
+export default {
   co_owner: {
     title: 'This page is managed by:',
     links: [
@@ -59,7 +59,6 @@ module.exports = {
             icon: {
               name: 'envelope-simple',
               family: 'phosphor',
-              style: 'inverted',
             },
           },
         },

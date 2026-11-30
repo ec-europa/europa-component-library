@@ -1,7 +1,7 @@
 const publicUrl = process.env.PUBLIC_URL || '';
 const exampleLink = `${publicUrl}/example`;
 
-module.exports = {
+export default {
   logo: {
     alt: 'European Union',
     breakpoint: 'l',
@@ -28,6 +28,7 @@ module.exports = {
       indicator: {
         value: 10,
         sr_label: 'Items not read',
+        position: 'left',
       },
       aria_label: 'Custom aria label',
     },
