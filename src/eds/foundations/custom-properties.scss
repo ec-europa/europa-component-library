@@ -41,10 +41,8 @@
       @if $previous {
         $previous-steps-by-type: map.get(typography.$typography, $previous);
         $previous-def: map.get(map.get($previous-steps-by-type, $type), $step);
-        $emit: $size !=
-          map.get($previous-def, 'size') or
-          $line-height !=
-          map.get($previous-def, 'line-height');
+        $emit: $size != map.get($previous-def, 'size') or
+          $line-height != map.get($previous-def, 'line-height');
       }
 
       @if $emit {
