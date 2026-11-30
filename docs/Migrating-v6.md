@@ -27,3 +27,9 @@ Following elements have been deprecated, and are removed in ECL v6
   - parameter `search_helper` (replaced by `helper_text` in `search_fields`)
 - site header:
   - parameter `banner_top` (previously used for class name)
+
+## Design tokens
+
+ECL v6 moves to the EDS tokens. The mapping between ECL tokens and EDS
+tokens, for EC and EU, is documented in
+[EDS/mapping-ecl-eds.md](./EDS/mapping-ecl-eds.md).
