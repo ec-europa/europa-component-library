@@ -13,6 +13,7 @@
     - "items" (array) (default: []): Up to 3 items per row. Each item can be either:
       - a string (rendered as-is)
       - an object with a "form_group" key, following ECL Form group structure
+  - "divider" (boolean) (default: false): Display dividers between rows
   - "actions" (array) (default: []): Buttons displayed below the rows, following ECL Button structure
   - "extra_classes" (string) (default: '')
   - "extra_attributes" (array) (default: []): format: [
@@ -34,6 +35,7 @@
 }) %}
 {% set _description = description|default('') %}
 {% set _rows = rows|default([]) %}
+{% set _divider = divider ?? false %}
 {% set _actions = actions|default([]) %}
 {% set _css_class = 'ecl-form-wrapper' %}
 {% set _extra_attributes = '' %}
@@ -42,6 +44,10 @@
 
 {% if extra_classes is defined and extra_classes is not empty %}
   {% set _css_class = _css_class ~ ' ' ~ extra_classes %}
+{% endif %}
+
+{% if _divider %}
+  {% set _css_class = _css_class ~ ' ecl-form-wrapper--divider' %}
 {% endif %}
 
 {% if _id is not empty and _title.label is not empty %}

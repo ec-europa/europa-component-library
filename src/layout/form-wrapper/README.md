@@ -18,6 +18,7 @@ npm install --save @ecl/form-wrapper
   - "items" (array) (default: []): Up to 3 items per row. Each item can be either:
     - a string (rendered as-is)
     - an object with a "form_group" key, following ECL Form group structure
+- **"divider"** (boolean) (default: false): Display dividers between rows
 - **"actions"** (array) (default: []): Buttons displayed below the rows, following ECL Button structure
 - **"extra_classes"** (string) (default: '')
 - **"extra_attributes"** (array) (default: []): Extra attributes

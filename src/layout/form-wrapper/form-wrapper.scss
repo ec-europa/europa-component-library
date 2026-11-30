@@ -64,6 +64,12 @@ $typography: null !default;
   min-width: 0;
 }
 
+// Divider centered in the row gap
+.ecl-form-wrapper--divider .ecl-form-wrapper__row + .ecl-form-wrapper__row {
+  border-block-start: map.get($form-wrapper, 'divider');
+  padding-block-start: map.get($form-wrapper, 'row-gap');
+}
+
 .ecl-form-wrapper__actions {
   display: flex;
   flex-wrap: wrap;

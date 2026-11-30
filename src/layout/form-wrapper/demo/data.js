@@ -4,6 +4,7 @@ export default {
     label: 'Filter results',
     level: 2,
   },
+  divider: false,
   description:
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit. In luctus tellus nec iaculis commodo. Nulla facilisi. Duis at tortor ornare quam condimentum volutpat ac ac quam. Vivamus sed semper leo.',
   extra_attributes: [{ name: 'role', value: 'search' }],

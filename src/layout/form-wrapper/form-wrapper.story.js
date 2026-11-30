@@ -11,6 +11,7 @@ const getArgs = (data) => ({
   description_label: data.description,
   row_1: 3,
   row_2: 2,
+  divider: data.divider,
   sidebar: false,
 });
 
@@ -57,6 +58,17 @@ const getArgTypes = () => ({
     name: 'items in row 2',
     control: { type: 'range', min: 0, max: 3, step: 1 },
     table: { category: 'Content' },
+  },
+  divider: {
+    name: 'divider',
+    type: { name: 'boolean' },
+    description: 'Dividers between rows',
+    control: { type: 'boolean' },
+    table: {
+      type: 'bool',
+      category: 'Display',
+      defaultValue: { summary: 'false' },
+    },
   },
   sidebar: {
     name: 'demo sidebar display',

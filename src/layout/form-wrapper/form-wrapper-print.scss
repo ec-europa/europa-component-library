@@ -20,6 +20,12 @@ $form-wrapper: null !default;
   grid-template-columns: 1fr;
 }
 
+// Divider centered in the row gap
+.ecl-form-wrapper--divider .ecl-form-wrapper__row + .ecl-form-wrapper__row {
+  border-block-start: map.get($form-wrapper, 'divider');
+  padding-block-start: map.get($form-wrapper, 'row-gap');
+}
+
 .ecl-form-wrapper__actions {
   display: none;
 }
