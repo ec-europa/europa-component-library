@@ -10,8 +10,7 @@
 //     policy ... origin 'null'"). ECL never loads -> `ECL is not defined`.
 //   - the Webtools icon script (https://webtools.europa.eu/load.js) also
 //     fails to do its job from a file:// page for the same class of reason.
-// Serving over http://localhost sidesteps both — see docs/agentic/
-// ecl-create-static-page/SKILL.md, Step 8.
+// Serving over http://localhost sidesteps both.
 
 const http = require('http');
 const fs = require('fs');

@@ -1,12 +1,12 @@
 /* eslint-disable */
-// Automated Step 5 checks for one already-built static page — sibling to
+// Automated checks for one already-built static page — sibling to
 // build.js/serve.js. Run after build.js, before handing a page off.
 // Run: node scripts/static-pages/verify.js [page] [ec|eu] [port]
 //   page defaults to "homepage", system defaults to "ec", port defaults to
 //   a scratch port derived from this process's pid so it doesn't collide
 //   with a serve.js a human might already have running on 8080.
 //
-// What it checks (docs/agentic/ecl-create-static-page/SKILL.md, Step 5) and why each one
+// What it checks (docs/agentic/ecl-create-static-page/SKILL.md, Step 4) and why each one
 // is worth automating rather than re-derived by hand every time:
 //   1. No literal "[object Object]" in the rendered HTML — the signature of
 //      a flattened/misshapen nested field (that doc's Step 2). Silent at

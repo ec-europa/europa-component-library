@@ -32,9 +32,17 @@ exist. Writing them is the skill's job.
 | `lib.js`          | Helpers shared by every page type: preset asset copy, loader for components' `demo/data*.js`, standard site header and footer, mega-menu trimming, stock and picsum images.                                                                |
 | `lib-homepage.js` | Page-header data for a homepage: title visually hidden, no breadcrumb.                                                                                                                                                                     |
 | `lib-inner.js`    | Page-header data for an inner page: title and breadcrumb shown.                                                                                                                                                                            |
+| `smoke.js`        | Copies each `fixtures/{page}/` into `dist/` and builds and verifies it for EC and EU. Run as `pnpm test:static-pages`, part of `pnpm test` in CI.                                                                                          |
+| `fixtures/`       | Minimal homepage and inner page built only from demo data, used by `smoke.js` and as working examples.                                                                                                                                     |
 
 A new page type gets its own `lib-{type}.js` and its own
 `docs/agentic/ecl-create-static-page/reference/{type}.md`.
+
+## Smoke test
+
+If the smoke test fails after a component change, the change probably broke a demo data file
+that `lib.js` relies on (site-header, site-footer, page-header, menu, mega-menu). Fix the helper
+in `lib.js` or the fixture rather than the component.
 
 ## Output
 

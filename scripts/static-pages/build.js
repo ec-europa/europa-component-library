@@ -20,8 +20,7 @@
 // pipeline's actual goal (see the skill doc's intro). Only
 // build.js/lib.js/serve.js (the reusable pipeline itself) are tracked for
 // now; this is still a PoC, so no per-page content is kept in the repo
-// yet — see docs/agentic/ecl-create-static-page/SKILL.md, Step 4, before wiping dist/
-// wholesale.
+// yet — check what's in dist/ before wiping it.
 
 const path = require('path');
 const fs = require('fs');
@@ -102,8 +101,8 @@ environment
     ></script>
 
     <!-- All CSS/JS/fonts/images below are self-hosted (copied from
-         src/presets/${SYSTEM}/dist) rather than CDN-linked — see
-         docs/agentic/ecl-create-static-page/SKILL.md, Step 5, for why. Optional styles
+         src/presets/${SYSTEM}/dist) so the page works without network access
+         to a CDN. Optional styles
          (reset, utilities, color-modes) must load before the main
          stylesheet. -->
     <link rel="stylesheet" href="assets/${SYSTEM}/styles/optional/ecl-reset.css" media="screen" />
@@ -119,7 +118,7 @@ ${bodyHtml
   .join('\n')}
 
     <!-- Both script tags below are type="module" so they share the same
-         deferred execution queue and run in document order — see Step 6. -->
+         deferred execution queue and run in document order. -->
     <script type="module" src="assets/${SYSTEM}/scripts/ecl-esm-${SYSTEM}.js"></script>
     <script type="module">
       ECL.autoInit();
