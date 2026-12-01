@@ -199,6 +199,19 @@ $description-list: null !default;
   }
 }
 
+// Consecutive definitions (no term in between) stack instead of sitting inline
+.ecl-description-list__definition + .ecl-description-list__definition {
+  margin-top: map.get($description-list, 'term-margin-top');
+}
+
+// Links keep their flex layout
+.ecl-description-list__definition
+  + .ecl-description-list__definition:not(
+    .ecl-description-list__definition--link
+  ) {
+  display: block;
+}
+
 // Horizontal description lists
 
 @mixin horizontal($term, $definition) {
@@ -261,5 +274,10 @@ $description-list: null !default;
     grid-template-columns:
       fit-content(33%)
       fit-content(var(--max-w));
+
+    // No terms: drop the empty first column's gap
+    &:not(:has(> dt)) {
+      column-gap: 0;
+    }
   }
 }
