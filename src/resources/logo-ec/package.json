@@ -2,7 +2,7 @@
   "name": "@ecl/resources-ec-logo",
   "author": "European Commission",
   "license": "EUPL-1.2",
-  "version": "5.4.0",
+  "version": "5.5.0",
   "description": "Logo for EC system of ECL",
   "publishConfig": {
     "access": "public"
@@ -19,7 +19,7 @@
     "dist:lists": "node ./scripts/build-lists.js",
     "dist:script": "node scripts/esm-export.js",
     "dist": "run-s dist:*",
-    "prepublish": "npm run dist"
+    "prepublish": "pnpm run dist"
   },
   "repository": {
     "type": "git",
