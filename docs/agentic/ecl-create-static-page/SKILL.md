@@ -328,26 +328,17 @@ When Step 0's content source is real material the user supplies (a
 sitemap, a content export, a spreadsheet/doc of real pages) rather than a
 topic to generate from:
 
-- **Raw source files live outside `dist/`, in their own
-  `scripts/static-pages/demo/{source}/` subfolder** (e.g. `demo/eu-core/`;
-  unlike `dist/`, not gitignored) — they're meant to be kept, not
-  regenerated. A _derived_ intermediate you extract from them (e.g. a JSON
-  dump of an `.xlsx`/`.docx`) is not itself a source, though — it belongs
-  next to the page that consumes it, under `dist/{page}/` (Step 4), since
-  it's just as regenerable as the composition itself.
+- **Keep the raw source files with the page**, in `dist/{page}/source/`, so
+  the page folder holds everything needed to rebuild it.
 - **Don't hand-retype tabular/document source into JS.** Transcribing an
   `.xlsx`/`.docx` by eye risks silent drift from the source (wrong date, a
   paraphrased title). Extract it programmatically instead — e.g. a short
   Python script (`openpyxl`/`python-docx`, installed into a throwaway venv
   if not already available — no need to add them as repo dependencies) or
   equivalent, writing a JSON file under `dist/{page}/` for `.data.js` to
-  `require()` as data, not retyped as literals. **Keep the extraction script
-  itself next to the source it reads, in
-  `scripts/static-pages/demo/{source}/`** (e.g. `demo/eu-core/extract.py`)
-  rather than somewhere throwaway — `demo/` is the one location in this pipeline that isn't
-  gitignored, so a script left anywhere else (a scratch dir, an ad hoc
-  one-off) is gone by the next session, and whoever next touches that source
-  has to re-derive the same parsing logic from scratch. Re-running it should
+  `require()` as data, not retyped as literals. Keep the extraction script in
+  `dist/{page}/source/` next to the files it reads, so the parsing logic
+  isn't re-derived on the next rebuild. Re-running it should
   be how the derived JSON gets regenerated after the source `.xlsx`/`.docx`
   changes, or after deleting the JSON to test that `.data.js` fails clearly
   without it — not a reason to hand-edit the JSON directly.
@@ -440,16 +431,9 @@ comments (point at this doc, a type doc, or a component's own docs
 instead); rebuilding a page you didn't change is unnecessary unless
 `build.js`/`lib.js`/`lib-{type}.js` themselves changed.
 
-**Real-content source material is the exception to "nothing persists" — and
-lives outside any `dist/{page}/` folder entirely.** A sitemap/content
-export the user wants to keep across rebuilds belongs in its own
-`scripts/static-pages/demo/{source}/` subfolder (e.g. `demo/eu-core/`),
-which is not gitignored (see Step 2's "Real content" subsection) — and so
-does the extraction script that parses it into JSON, for the same reason
-(that subsection's "don't hand-retype" bullet). Anything _derived_ from that
-source (the JSON itself) is page-specific output, not source-of-truth —
-that goes in `dist/{page}/` alongside the rest of that page's files, not in
-`demo/`.
+Real-content source files and their extraction script live in
+`dist/{page}/source/` (Step 2, "Real content"); the JSON they produce sits
+next to `{page}.data.js`.
 
 ---
 
