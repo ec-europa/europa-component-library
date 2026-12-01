@@ -11,7 +11,7 @@
 //   - the Webtools icon script (https://webtools.europa.eu/load.js) also
 //     fails to do its job from a file:// page for the same class of reason.
 // Serving over http://localhost sidesteps both — see docs/agentic/
-// ecl-static-page.md, Step 8.
+// ecl-create-static-page/SKILL.md, Step 8.
 
 const http = require('http');
 const fs = require('fs');

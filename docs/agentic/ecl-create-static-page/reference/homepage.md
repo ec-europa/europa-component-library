@@ -1,7 +1,7 @@
-# ecl-static-page — Homepage
+# ecl-create-static-page — Homepage
 
-Page-type-specific half of the `ecl-static-page` skill. Read this only once
-[`ecl-static-page.md`](./ecl-static-page.md)'s Step 0 has settled on
+Page-type-specific half of the `ecl-create-static-page` skill. Read this only once
+[`SKILL.md`](../SKILL.md)'s Step 0 has settled on
 **Homepage** as the page type — it owns Step 1 fully for this type (no
 follow-up question needed, unlike the inner-page doc) and gives this type's
 component matrix. Return to the main doc for Step 2 onward.
@@ -12,7 +12,7 @@ component matrix. Return to the main doc for Step 2 onward.
 
 - `page-header` is **always present**, even though nothing in it is
   visually shown here — it's where the page's one `<h1>` lives, and it
-  stays structurally mandatory regardless (`ecl-static-page.md`'s Step 1).
+  stays structurally mandatory regardless (`SKILL.md`'s Step 1).
   Title hidden (`hide_title: true`), breadcrumb/description/meta/pictures
   stripped — already implemented as `lib-homepage.js`'s
   `homepagePageHeader(req, clone)`, reuse it rather than re-deriving.
@@ -26,7 +26,7 @@ component matrix. Return to the main doc for Step 2 onward.
   default to `false` (constrained to the grid), which reads as an
   undersized hero; a hero should span the full container.
 - When re-deriving structure instead of reusing a prior build (the anti-
-  copy-paste rule in `ecl-static-page.md`'s Step 1), the real alternatives
+  copy-paste rule in `SKILL.md`'s Step 1), the real alternatives
   to weigh are: Banner vs Carousel vs a visible page-header for the hero;
   Card vs Content-item vs Featured-item vs Story-card vs Spotlight for
   content highlights. Some repetition is fine where there's no real
@@ -52,7 +52,7 @@ sanity-check a pick against its own `usage.md` when it matters.
 | Card                          | Recommended           | teaser grid, news/events/shallow content                                                                                                                                                                                                                                                                                                                                                                            |
 | Content-item                  | Recommended           | teaser; picture **or** `date` block, never both (both render independently if both are set) — pick one, stay consistent within a grid                                                                                                                                                                                                                                                                               |
 | Featured-item                 | Recommended           | single denser highlight                                                                                                                                                                                                                                                                                                                                                                                             |
-| Story-card                    | Recommended           | self-contained editorial mini-carousel; description per item is optional but include one anyway — title+link-only items look visually thin. Renders its own `title`/`description` internally — no external `<h2>` above it, that duplicates the heading (`ecl-static-page.md`'s Step 2)                                                                                                                             |
+| Story-card                    | Recommended           | self-contained editorial mini-carousel; description per item is optional but include one anyway — title+link-only items look visually thin. Renders its own `title`/`description` internally — no external `<h2>` above it, that duplicates the heading (`SKILL.md`'s Step 2)                                                                                                                                       |
 | Spotlight                     | Content only          | **not** a hero, despite looking like one — "In focus"-style callout                                                                                                                                                                                                                                                                                                                                                 |
 | Fact-figures                  | Recommended           | stats/credibility, quick orientation; use icons; 3 items/columns reads better than 4; suffix (thousand/million/%) only where the number actually warrants one, not on every item                                                                                                                                                                                                                                    |
 | Slogan-ticker                 | Recommended           | short rotating taglines                                                                                                                                                                                                                                                                                                                                                                                             |
@@ -62,7 +62,7 @@ sanity-check a pick against its own `usage.md` when it matters.
 | List-illustration             | Not recommended       | own usage.md explicitly rules out navigational use — Navigation-list owns the wayfinding role on a homepage instead                                                                                                                                                                                                                                                                                                 |
 | Category-filter               | Not recommended       | list/search/filtered-results pages, not homepage                                                                                                                                                                                                                                                                                                                                                                    |
 | Mega-menu / Menu              | N/A                   | header navigation only, never a standalone section (already inside site-header)                                                                                                                                                                                                                                                                                                                                     |
-| Breadcrumb, Inpage-navigation | N/A                   | inner-page-only components — see `ecl-static-page-inner.md`                                                                                                                                                                                                                                                                                                                                                         |
+| Breadcrumb, Inpage-navigation | N/A                   | inner-page-only components — see `inner-page.md`                                                                                                                                                                                                                                                                                                                                                                    |
 
 Every homepage built so far omits `Mega-menu`/`Menu`/`Category-filter`/
 `List-illustration` as standalone sections for the reasons above — if one of

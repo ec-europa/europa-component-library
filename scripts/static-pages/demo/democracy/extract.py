@@ -2,7 +2,7 @@
 """Extract real content from the democracy-campaign source material into JSON.
 
 Reads the two source files kept in this folder (not regenerated,
-see docs/agentic/ecl-static-page.md's "Real content" section):
+see docs/agentic/ecl-create-static-page/SKILL.md's "Real content" section):
   - 20260409_democracy_campaign_revA2.docx  (campaign copy/body content)
   - ec-commission-sitemap.xlsx              (site structure / page list)
 

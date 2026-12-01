@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Extract eu-portal-sitemap.xlsx + eu-portal-teasers.docx (in this same
 folder) into a single JSON file, for a homepage/inner-page .data.js to
-require() as data — see docs/agentic/ecl-static-page.md, Step 2's "Real
+require() as data — see docs/agentic/ecl-create-static-page/SKILL.md, Step 2's "Real
 content" subsection, and this directory's README.md, for why the derived
 JSON isn't hand-retyped and why this script lives next to its source rather
 than in a throwaway location.

@@ -1,7 +1,7 @@
 # ECL Static Page Builder
 
-This directory contains the tooling behind the `ecl-static-page` agent skill
-([`docs/agentic/ecl-static-page.md`](../../docs/agentic/ecl-static-page.md)):
+This directory contains the tooling behind the `ecl-create-static-page` agent skill
+([`docs/agentic/ecl-create-static-page/SKILL.md`](../../docs/agentic/ecl-create-static-page/SKILL.md)):
 composing standalone, ready-to-use `.html` pages out of real ECL component
 markup — for building a full page (e.g. a homepage) outside the Twig /
 Storybook ecosystem, self-hosting its own CSS/JS/fonts/icons so it genuinely
@@ -67,7 +67,7 @@ or a non-200/wrong-`Content-Type` response for the page/module-script/main
 CSS (and, EC only, a font file) once served over `http://localhost` on a
 scratch port. Also dumps (informational only, never fails the run) every
 `<h1>`/`<h2>` text on the page and every distinct rendered icon class —
-see [`docs/agentic/ecl-static-page.md`](../../docs/agentic/ecl-static-page.md),
+see [`docs/agentic/ecl-create-static-page/SKILL.md`](../../docs/agentic/ecl-create-static-page/SKILL.md),
 Step 5, for what each check is actually catching.
 
 ### `lib.js`
@@ -105,17 +105,17 @@ shape for that type:
   breadcrumb/description/meta/pictures stripped. `page-header` itself is
   structurally mandatory (it's where the page's one `<h1>` lives) even
   though nothing in it is visually shown on a homepage — see
-  [`docs/agentic/ecl-static-page-homepage.md`](../../docs/agentic/ecl-static-page-homepage.md)'s
+  [`docs/agentic/ecl-create-static-page/reference/homepage.md`](../../docs/agentic/ecl-create-static-page/reference/homepage.md)'s
   Step 1 for why it's never omitted outright.
 - `lib-inner.js`'s `innerPageHeader(req, clone)` — the opposite stance:
   title shown, breadcrumb kept, only the rarely-used picture/expandable
   blocks stripped. An inner page isn't the site root, so both are
   meaningful there — see
-  [`docs/agentic/ecl-static-page-inner.md`](../../docs/agentic/ecl-static-page-inner.md)'s
+  [`docs/agentic/ecl-create-static-page/reference/inner-page.md`](../../docs/agentic/ecl-create-static-page/reference/inner-page.md)'s
   Step 1.
 
 Adding a third page type means adding its own `lib-{type}.js` here (plus
-its own `docs/agentic/ecl-static-page-{type}.md`) rather than growing
+its own `docs/agentic/ecl-create-static-page/reference/{type}.md`) rather than growing
 `lib.js`/the main skill doc further — see that doc's intro for the
 reasoning.
 
@@ -224,14 +224,14 @@ scripts/static-pages/
 The skill is split by concern, so start with the main doc and follow its
 pointers rather than reading all three up front:
 
-- [`docs/agentic/ecl-static-page.md`](../../docs/agentic/ecl-static-page.md)
+- [`docs/agentic/ecl-create-static-page/SKILL.md`](../../docs/agentic/ecl-create-static-page/SKILL.md)
   — the entry point: page-type-agnostic steps (input gathering, data-
   gathering gotchas, build/output/verify), and why each technical decision
   in this directory's scripts was made (icons, fonts, JS init ordering,
   asset self-hosting).
-- [`docs/agentic/ecl-static-page-homepage.md`](../../docs/agentic/ecl-static-page-homepage.md)
+- [`docs/agentic/ecl-create-static-page/reference/homepage.md`](../../docs/agentic/ecl-create-static-page/reference/homepage.md)
   — homepage-only structural rules and its component matrix.
-- [`docs/agentic/ecl-static-page-inner.md`](../../docs/agentic/ecl-static-page-inner.md)
+- [`docs/agentic/ecl-create-static-page/reference/inner-page.md`](../../docs/agentic/ecl-create-static-page/reference/inner-page.md)
   — inner-page-only structural rules (including the sidebar vs
   single-column layout-shape choice) and its component matrix.
 
@@ -248,7 +248,7 @@ rendered output, which is exactly what it checks.
 
 That page hasn't been composed yet — follow the main skill doc's Step 0 to
 pick a page type, then that type's own doc
-(`ecl-static-page-{homepage,inner}.md`) for Step 1, then the main doc's
+(`reference/{homepage,inner-page}.md`) for Step 1, then the main doc's
 Step 3 to create both in `dist/{page}/`.
 
 **Icons not rendering, or component JS not initializing (e.g. mega-menu

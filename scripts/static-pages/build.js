@@ -6,7 +6,7 @@
 //   defaults to "ec".
 //
 // Renders {page}.html.twig (a rule-derived composition — see
-// docs/agentic/ecl-static-page.md) with data assembled by {page}.data.js,
+// docs/agentic/ecl-create-static-page/SKILL.md) with data assembled by {page}.data.js,
 // self-hosts the built preset assets alongside it, and wraps the result in
 // a standalone HTML skeleton.
 //
@@ -20,7 +20,7 @@
 // pipeline's actual goal (see the skill doc's intro). Only
 // build.js/lib.js/serve.js (the reusable pipeline itself) are tracked for
 // now; this is still a PoC, so no per-page content is kept in the repo
-// yet — see docs/agentic/ecl-static-page.md, Step 4, before wiping dist/
+// yet — see docs/agentic/ecl-create-static-page/SKILL.md, Step 4, before wiping dist/
 // wholesale.
 
 const path = require('path');
@@ -103,7 +103,7 @@ environment
 
     <!-- All CSS/JS/fonts/images below are self-hosted (copied from
          src/presets/${SYSTEM}/dist) rather than CDN-linked — see
-         docs/agentic/ecl-static-page.md, Step 5, for why. Optional styles
+         docs/agentic/ecl-create-static-page/SKILL.md, Step 5, for why. Optional styles
          (reset, utilities, color-modes) must load before the main
          stylesheet. -->
     <link rel="stylesheet" href="assets/${SYSTEM}/styles/optional/ecl-reset.css" media="screen" />

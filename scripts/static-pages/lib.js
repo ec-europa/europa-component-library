@@ -2,7 +2,7 @@
 // Shared, page-type-agnostic helpers for build.js and every {page}.data.js.
 // Page-type-specific helpers (e.g. the page-header shape for a given page
 // type) live in their own lib-{type}.js instead — see
-// docs/agentic/ecl-static-page.md's intro for why: a data.js only pulls in
+// docs/agentic/ecl-create-static-page/SKILL.md's intro for why: a data.js only pulls in
 // the helper file(s) for the page type it's actually building, not every
 // type's worth of helpers at once.
 
@@ -35,7 +35,7 @@ function copyPresetAssets(REPO, ASSETS_DIR, SYSTEM) {
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
-// Fixed stock image set (docs/agentic/ecl-static-page.md, Step 2's "Themed
+// Fixed stock image set (docs/agentic/ecl-create-static-page/SKILL.md, Step 2's "Themed
 // generation" subsection) — kept as a fallback/alternative. These 10 images
 // are deliberately mixed aspect ratios (they're Storybook demo assets, meant
 // to show different crop scenarios), which looks inconsistent when several
@@ -70,7 +70,7 @@ function makeReq(REPO) {
 // used blocks (login, custom action) stripped by default — not every real
 // site needs them, so don't include them unless a page specifically wants
 // to demonstrate one. Nav (menu vs mega_menu) is deliberately NOT set here
-// — pick per page (docs/agentic/ecl-static-page.md, Step 1) and assign
+// — pick per page (docs/agentic/ecl-create-static-page/SKILL.md, Step 1) and assign
 // `.menu` or `.mega_menu` on the returned object.
 function standardSiteHeader(req, clone, suffix, system) {
   const siteHeader = clone(req(`site-header/demo/data--${suffix}.js`));

@@ -1,4 +1,9 @@
-# Skill: compose a static HTML page from ECL components
+---
+name: ecl-create-static-page
+description: Composes a standalone, ready-to-deploy static HTML page (homepage or inner page) out of real ECL component markup, with self-hosted CSS/JS/fonts/icons, using the scripts/static-pages build, serve and verify pipeline. Use when the user asks to build, mock up or prototype a static page, landing page, homepage or demo site from ECL components, outside Storybook and Twig.
+---
+
+# Compose a static HTML page from ECL components
 
 Produces a **ready-to-use** standalone `.html` page composed of real ECL
 component markup — meant to actually be deployed/hosted outside the Twig
@@ -9,7 +14,7 @@ this repo's tooling.
 The pipeline that handles the technical parts (asset self-hosting, icons,
 JS init, local preview, verification) already exists and is tracked at
 `scripts/static-pages/{build,serve,verify,lib}.js` — see
-[`scripts/static-pages/README.md`](../../scripts/static-pages/README.md) for
+[`scripts/static-pages/README.md`](../../../scripts/static-pages/README.md) for
 what each does. This doc is mostly about the parts that stay
 judgment-driven per page: what structure a page should have, and which
 components fit it.
@@ -20,8 +25,8 @@ type (input gathering, data-gathering gotchas, build/output/verify).
 Step 1 — the actual structural rules and component matrix, which differ a
 lot per type — lives in its own file per type:
 
-- [`ecl-static-page-homepage.md`](./ecl-static-page-homepage.md)
-- [`ecl-static-page-inner.md`](./ecl-static-page-inner.md)
+- [`reference/homepage.md`](./reference/homepage.md)
+- [`reference/inner-page.md`](./reference/inner-page.md)
 
 Don't `Read` a type doc you're not currently building — that's the entire
 point of the split. Once Step 0 below has settled on a page type, open only
@@ -152,8 +157,8 @@ that's not the same failure as reusing a whole skeleton.
 there's a hero, the content grid shape, and the full component matrix — is
 page-type-specific.** Read the doc for the page type chosen in Step 0
 before writing any markup:
-[`ecl-static-page-homepage.md`](./ecl-static-page-homepage.md) or
-[`ecl-static-page-inner.md`](./ecl-static-page-inner.md).
+[`reference/homepage.md`](./reference/homepage.md) or
+[`reference/inner-page.md`](./reference/inner-page.md).
 
 ---
 
