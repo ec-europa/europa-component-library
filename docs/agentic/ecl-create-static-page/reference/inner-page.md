@@ -36,7 +36,7 @@ Check `usage.md` before relying on a row.
 | Breadcrumb                                          | Always             | Set through `page_header.breadcrumb`, not on its own                         |
 | Inpage-navigation                                   | Sidebar shape only | Links to the `id` of each section's `<h2>`                                   |
 | Banner                                              | Single column only | Content banner, not a hero                                                   |
-| Featured-item                                       | Recommended        | Alternate the `left`/`right` variants when repeated                          |
+| Featured-item                                       | Recommended        | Alternate `position: 'left'` / `'right'` when repeated                       |
 | Story-card                                          | Recommended        | Give every item a description                                                |
 | Fact-figures                                        | Recommended        | With icons, 3 columns                                                        |
 | List-illustration                                   | Recommended        | Illustrates content, not navigation                                          |

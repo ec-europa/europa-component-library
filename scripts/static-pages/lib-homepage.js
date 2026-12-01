@@ -1,4 +1,3 @@
-/* eslint-disable */
 // Homepage-only helper. Pulled in only by a homepage's data.js — see
 // docs/agentic/ecl-create-static-page/SKILL.md's intro and lib.js's header comment for
 // why this isn't just folded into the shared lib.js.

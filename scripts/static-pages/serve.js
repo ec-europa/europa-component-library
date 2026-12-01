@@ -1,4 +1,3 @@
-/* eslint-disable */
 // Zero-dependency static server for previewing generated pages.
 // Run: node scripts/static-pages/serve.js [port]
 //

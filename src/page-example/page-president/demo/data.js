@@ -300,7 +300,6 @@ const banner = {
   },
   sr_play: 'Play video',
   sr_pause: 'Pause video',
-  icon_path: '/icons.svg',
 };
 
 // Gallery
@@ -379,29 +378,14 @@ const gallery = {
       variant: 'ghost',
       hide_label: true,
       label: 'Close',
-      icon: {
-        name: 'close',
-        size: 'm',
-      },
     },
     previous: {
       variant: 'tertiary',
       label: 'Previous',
-      icon: {
-        name: 'corner-arrow',
-        size: 's',
-        transform: 'rotate-270',
-      },
-      icon_position: 'before',
     },
     next: {
       variant: 'tertiary',
       label: 'Next',
-      icon: {
-        name: 'corner-arrow',
-        size: 's',
-        transform: 'rotate-90',
-      },
     },
     counter_separator: 'of',
     full_screen_label: 'View original',
@@ -460,8 +444,8 @@ const banner_bottom = {
       path: '#',
     },
     icon: {
-      name: 'corner-arrow',
-      transform: 'rotate-90',
+      name: 'arrow-right',
+      family: 'phosphor',
     },
   },
   picture: {
@@ -541,7 +525,6 @@ const data = {
   related,
   rating,
   nav_list,
-  icon_path: '/icons.svg',
   site_header,
   site_footer,
   page_header,

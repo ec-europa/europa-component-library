@@ -1,4 +1,3 @@
-/* eslint-disable */
 // Regenerable build script for scripts/static-pages/dist/{page}/*.html.
 // Run: node scripts/static-pages/build.js [page] [ec|eu]
 //   page defaults to "homepage"; looks for {page}.html.twig and

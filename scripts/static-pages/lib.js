@@ -1,4 +1,3 @@
-/* eslint-disable */
 // Shared, page-type-agnostic helpers for build.js and every {page}.data.js.
 // Page-type-specific helpers (e.g. the page-header shape for a given page
 // type) live in their own lib-{type}.js instead — see
