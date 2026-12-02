@@ -102,6 +102,9 @@
     <ul class="{{ _list_class }}">
   {% endif %}
   {% for source in _sources %}
+  {% if loop.last %}
+    {% set _item_class = _item_class ~ ' is-last' %}
+  {% endif %}
     {% if _sources|length > 1 %}
       <li class="{{ _item_class }}">
     {% endif %}
