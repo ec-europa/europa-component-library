@@ -81,7 +81,13 @@ $description-list: null !default;
     border: 0;
     cursor: pointer;
     font: inherit;
+    min-height: auto;
     padding: 0;
+
+    // Popover toggle is a button, drop its hover shadow (EU)
+    &:hover {
+      box-shadow: none;
+    }
   }
 }
 
@@ -201,7 +207,7 @@ $description-list: null !default;
 
 // Consecutive definitions (no term in between) stack instead of sitting inline
 .ecl-description-list__definition + .ecl-description-list__definition {
-  margin-top: map.get($description-list, 'term-margin-top');
+  margin-top: map.get($description-list, 'definition-spacing');
 }
 
 // Links keep their flex layout
