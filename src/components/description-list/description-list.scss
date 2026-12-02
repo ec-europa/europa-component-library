@@ -219,6 +219,11 @@ $description-list: null !default;
     margin-top: 0;
   }
 
+  // Tags are taller than a text line: center the term on the first row of tags
+  .ecl-description-list__term--tag {
+    padding-block-start: map.get($description-list, 'term-tag-offset');
+  }
+
   #{$definition} {
     align-items: flex-start;
     grid-column: 2;
