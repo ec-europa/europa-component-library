@@ -8,14 +8,15 @@ into `docs/conventions/` or `docs/decisions/`.
 
 ## Available skills
 
-| Skill                                                     | When to use                                                    |
-| --------------------------------------------------------- | -------------------------------------------------------------- |
-| [ecl-create-component](./ecl-create-component/SKILL.md)   | Scaffolding a brand-new component from scratch                 |
-| [ecl-edit-component](./ecl-edit-component/SKILL.md)       | Changing styles, markup, or behaviour of an existing component |
-| [ecl-test-component](./ecl-test-component/SKILL.md)       | Running tests, handling snapshot updates, fixing axe failures  |
-| [ecl-review-pr](./ecl-review-pr/SKILL.md)                 | Reviewing a colleague's pull request (local report)            |
-| [ecl-edit-story](./ecl-edit-story/SKILL.md)               | Adding or modifying Storybook stories and controls             |
-| [ecl-edit-color-tokens](./ecl-edit-color-tokens/SKILL.md) | Updating EC color tokens from a design export or inline values |
+| Skill                                                       | When to use                                                           |
+| ----------------------------------------------------------- | --------------------------------------------------------------------- |
+| [ecl-create-component](./ecl-create-component/SKILL.md)     | Scaffolding a brand-new component from scratch                        |
+| [ecl-edit-component](./ecl-edit-component/SKILL.md)         | Changing styles, markup, or behaviour of an existing component        |
+| [ecl-test-component](./ecl-test-component/SKILL.md)         | Running tests, handling snapshot updates, fixing axe failures         |
+| [ecl-review-pr](./ecl-review-pr/SKILL.md)                   | Reviewing a colleague's pull request (local report)                   |
+| [ecl-edit-story](./ecl-edit-story/SKILL.md)                 | Adding or modifying Storybook stories and controls                    |
+| [ecl-edit-color-tokens](./ecl-edit-color-tokens/SKILL.md)   | Updating EC color tokens from a design export or inline values        |
+| [ecl-create-static-page](./ecl-create-static-page/SKILL.md) | Composing a standalone static HTML page/prototype from ECL components |
 
 ## Format
 
