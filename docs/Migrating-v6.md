@@ -25,5 +25,7 @@ Following elements have been deprecated, and are removed in ECL v6
 - highlighted search:
   - parameter `search_input` (replaced by `search_fields`)
   - parameter `search_helper` (replaced by `helper_text` in `search_fields`)
+- page header:
+  - parameter `has_background` (replaced by `background_color`)
 - site header:
   - parameter `banner_top` (previously used for class name)
