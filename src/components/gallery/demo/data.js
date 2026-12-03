@@ -175,7 +175,8 @@ export default {
           },
         ],
       },
-      title: 'Teaching material',
+      title:
+        'Teaching material about the EU, including books and maps. Long title using an ellipsis',
       description:
         'Teaching material about the EU, including books and maps. [Image with sources and no thumbnail]',
       meta: 'Copyright, Author, Licence for image 7',
