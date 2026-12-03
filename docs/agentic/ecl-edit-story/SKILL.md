@@ -142,6 +142,26 @@ const prepareData = (data, args) => {
 And update render calls from `prepareData(correctPaths(data), args)` to
 `prepareData(data, args)`.
 
+### Select controls always need a `mapping`
+
+Every `select` control needs a `mapping` from each label to its value, even when the
+options are already numbers or the mapping looks like a no-op. Without it, the selected
+option is lost when the page is reloaded or a story link is shared (args restored from
+the URL no longer match an option).
+
+```js
+title_level: {
+  name: 'heading level',
+  type: 'select',
+  options: [2, 3, 4],
+  control: {
+    labels: { 2: 'heading 2', 3: 'heading 3', 4: 'heading 4' },
+  },
+  mapping: { 'heading 2': 2, 'heading 3': 3, 'heading 4': 4 },
+  table: { type: 'int', defaultValue: { summary: '2' }, category: 'Content' },
+},
+```
+
 ### Toggling an optional object
 
 Not every new parameter needs a control — if its usefulness is unclear, ask the user.
@@ -198,5 +218,5 @@ Run them (see `ecl-test-component`) only if the Twig template or demo data also 
 | `'boolean'` | Toggle                                               |
 | `'number'`  | Number input                                         |
 | `'range'`   | Slider (requires `min`, `max`, `step` in `argTypes`) |
-| `'select'`  | Dropdown (requires `options` array)                  |
+| `'select'`  | Dropdown (requires `options` array and a `mapping`)  |
 | `'object'`  | JSON editor (for nested data — use sparingly)        |

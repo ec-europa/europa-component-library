@@ -87,6 +87,8 @@ See `ecl-edit-story` for the patterns.
   otherwise the include example goes stale.
 - Every control actually reaches the template (check `prepareData`); reviewers often find
   2–3 controls that do nothing.
+- Every `select` control has a `mapping` (label → value), even if it looks redundant —
+  without it the selection is lost on reload or when sharing a story link.
 - Controls irrelevant in a state are hidden with `if:` (e.g. icon options when icon is
   `'none'`).
 - Control labels lower-case, consistent with other stories.
