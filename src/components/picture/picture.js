@@ -49,7 +49,7 @@ export class Picture {
     this.hadPendingAttribute = false;
     this.debug = false;
     this.debugMarker = null;
-    this.resizeTimeout = null;
+    this.resizeFrame = null;
 
     this.updateFocalPoint = this.updateFocalPoint.bind(this);
     this.updateDebugMarker = this.updateDebugMarker.bind(this);
@@ -112,13 +112,12 @@ export class Picture {
       return;
     }
 
-    const container = this.element.getBoundingClientRect();
-
+    // Measure the img box: object-position is relative to it, not to <picture>.
     const objectPosition = this.calculateObjectPosition({
       imageWidth: this.image.naturalWidth,
       imageHeight: this.image.naturalHeight,
-      containerWidth: container.width,
-      containerHeight: container.height,
+      containerWidth: this.image.clientWidth,
+      containerHeight: this.image.clientHeight,
       focalX: focalPoint?.x,
       focalY: focalPoint?.y,
     });
@@ -210,14 +209,17 @@ export class Picture {
   }
 
   /**
-   * Debounced call to the update function when resizing.
+   * Update at most once per frame while resizing, so animated frames stay in sync.
    */
   handleResize = () => {
-    clearTimeout(this.resizeTimeout);
+    if (this.resizeFrame) {
+      return;
+    }
 
-    this.resizeTimeout = setTimeout(() => {
+    this.resizeFrame = requestAnimationFrame(() => {
+      this.resizeFrame = null;
       this.updateFocalPoint();
-    }, 100);
+    });
   };
 
   /**
@@ -236,13 +238,11 @@ export class Picture {
       return null;
     }
 
-    const container = this.element.getBoundingClientRect();
-
     const imageWidth = this.image.naturalWidth;
     const imageHeight = this.image.naturalHeight;
 
-    const containerWidth = container.width;
-    const containerHeight = container.height;
+    const containerWidth = this.image.clientWidth;
+    const containerHeight = this.image.clientHeight;
 
     const scale = Math.max(
       containerWidth / imageWidth,
@@ -310,8 +310,12 @@ export class Picture {
       this.element.appendChild(this.debugMarker);
     }
 
-    this.debugMarker.style.left = `${point.x}px`;
-    this.debugMarker.style.top = `${point.y}px`;
+    // The marker is placed in <picture>, so offset it by the img position.
+    const pictureRect = this.element.getBoundingClientRect();
+    const imageRect = this.image.getBoundingClientRect();
+
+    this.debugMarker.style.left = `${point.x + imageRect.left - pictureRect.left}px`;
+    this.debugMarker.style.top = `${point.y + imageRect.top - pictureRect.top}px`;
     this.debugMarker.style.display = point.visible ? '' : 'none';
   }
 
@@ -334,6 +338,11 @@ export class Picture {
     if (this.resizeObserver) {
       this.resizeObserver.disconnect();
       this.resizeObserver = null;
+    }
+
+    if (this.resizeFrame) {
+      cancelAnimationFrame(this.resizeFrame);
+      this.resizeFrame = null;
     }
 
     if (this.debugMarker) {
