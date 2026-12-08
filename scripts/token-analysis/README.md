@@ -6,7 +6,7 @@ Scripts to analyse EC color design tokens across the ECL codebase.
 
 Reports which EC color-mode tokens (`--cm-*`, defined in
 `src/themes/ec/_custom-properties.scss`) each package uses and which are
-unused, plus developer notes (undefined tokens, theme keys never read).
+unused, plus tokens used but never defined.
 
 ```bash
 # Run from repository root (after pnpm install)
@@ -15,43 +15,35 @@ node scripts/token-analysis/analyse-ec-token.js
 # Options
 node scripts/token-analysis/analyse-ec-token.js /path/to/ecl/repo
 node scripts/token-analysis/analyse-ec-token.js --out /tmp/report.md
-node scripts/token-analysis/analyse-ec-token.js --force   # see "Verification"
+node scripts/token-analysis/analyse-ec-token.js --force   # see "Problems"
 ```
 
 **Output:** `scripts/token-analysis/reports/token-usage-YYYY-MM-DD.md`
 
 ### How it works
 
-Two independent analyses, in `token-usage.js`:
+`token-usage.js` compiles the EC preset (`ec.scss`, `ec-print.scss`) with
+Sass and source maps, finds every `var(--cm-…)` in the output and attributes
+it, through the source map, to the package whose SCSS emitted it.
 
-1. **Compiled CSS** (what the report shows): compiles the EC preset
-   (`ec.scss`, `ec-print.scss`) with Sass and source maps, finds every
-   `var(--cm-…)` in the output and attributes it, through the source map, to
-   the package whose SCSS emitted it.
-2. **Source scan** (the cross-check): reads `var(--cm-…)` in the SCSS sources,
-   plus theme variables (`src/themes/ec/variables/`) that the preset passes to
-   a package and that the package reads with `map.get()`.
+Sass does the hard part: theme maps, unread keys, `@if` branches and dynamic
+keys are all resolved, so only what actually ships is counted. Token names
+are read whole from the CSS, never searched for, so a token can't be matched
+inside a longer one (e.g. `--cm-on-surface-1` inside
+`--cm-on-surface-1-page-summary`).
 
-Utility classes (`ec-utilities.scss`) build token names dynamically, so they
-are compiled separately and only used to flag tokens that sites can still use
-through `ecl-u-*` classes.
+Utility classes (`ec-utilities.scss`) are compiled separately and only used
+to flag unused tokens that sites can still use through `ecl-u-*` classes.
 
-### Verification
+### Problems
 
-The report is only written when both analyses find the same package/token
-pairs, every token has a category (border, surface, on-surface) and every
-compiled usage has a source location. Otherwise the script prints the
-problems and exits with code 1, without writing a report.
-
-A pair found only in the sources is accepted when all its evidence is inside
-an `@if` block or reached through a dynamic map key (e.g. EU-only
-`map.has-key` branches): the report lists those in its developer notes.
+The report is not written, and the script exits with code 1, when a token has
+no category (border, surface, on-surface) or a compiled usage has no source
+location. `--force` writes it anyway, with the problems listed at the top: do
+not share such a report with designers.
 
 Tokens used but never defined are bugs in the components, not in the
 analysis: they are printed as warnings and listed in the report.
-
-`--force` writes the report anyway, with the problems listed at the top. Do
-not share such a report with designers: fix the code or the script first.
 
 ### Tests
 
@@ -60,17 +52,12 @@ pnpm test:token-analysis
 ```
 
 The fixture repo in `__fixtures__/repo` holds one trap per known way the
-analysis can go wrong (token names that are prefixes of other tokens,
-comments, unread theme keys, `@if` branches, dynamic keys, mixins, global
-aliases, utility classes). Each trap is described in its
-`_custom-properties.scss`.
+analysis can go wrong, each described in its `_custom-properties.scss`. The
+tests only use the fixture, so component changes cannot break them.
 
-When changing the script:
-
-- Run the tests and the script on the real repo; both must pass.
-- When a new kind of false result is found, add a trap to the fixture and a
-  hand-written expectation to `token-usage.test.js` before fixing it. Do not
-  replace expectations with snapshots.
+When changing the script, run the tests and the script on the real repo. When
+a new kind of false result is found, add a trap to the fixture and a
+hand-written expectation to `token-usage.test.js` before fixing it.
 
 ## `list-ecl-token.js`: color token export
 

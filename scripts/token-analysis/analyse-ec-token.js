@@ -5,10 +5,10 @@
  * Usage:
  *   node scripts/token-analysis/analyse-ec-token.js [repoRoot] [--out <file>] [--force]
  *
- * The report is only written when the source scan and the compiled CSS agree
- * and every token is defined and categorised (see token-usage.js). Otherwise
- * the problems are printed and the script exits with code 1; --force writes
- * the report anyway, with the problems listed at the top.
+ * The report is only written when the analysis has no problems (see
+ * token-usage.js). Otherwise the problems are printed and the script exits
+ * with code 1; --force writes the report anyway, with the problems listed at
+ * the top.
  */
 
 const fs = require('fs');
@@ -69,7 +69,7 @@ const files = (list) => [
   ...new Set(list.map((e) => `\`${e.replace(/:\d+(\)?)$/, '$1')}\``)),
 ];
 
-function buildReport(result, { force } = {}) {
+function buildReport(result) {
   const { used, unused, packages } = stats(result);
   const rate = ((used.length / result.defined.length) * 100).toFixed(1);
   const byCategory = Object.fromEntries(
@@ -104,11 +104,7 @@ function buildReport(result, { force } = {}) {
 
   r += `## How to read this report
 
-A token is **used by a package** when the compiled EC CSS contains \`var(--cm-…)\` for it, in a rule written in that package's SCSS (directly, or through a theme variable the package reads). Values defined in a theme map but never read are not counted.
-
-Verification: an independent scan of the SCSS sources found the same ${result.agreed} package/token pairs as the compiled CSS${
-    force && result.problems.length ? ' (with the problems listed above)' : ''
-  }.
+A token is **used by a package** when the compiled EC CSS contains \`var(--cm-…)\` for it, in a rule written in that package's SCSS (directly, or through a theme variable the package reads). Theme values that are never read, and code that is not compiled for EC (e.g. EU-only branches), are not counted.
 
 ## Executive Summary
 
@@ -187,9 +183,7 @@ Candidates for consolidation with a more common token:
   r += `
 ---
 
-## Developer Notes
-
-### Tokens used but never defined (${Object.keys(result.undefinedTokens).length})
+## Tokens used but never defined (${Object.keys(result.undefinedTokens).length})
 
 These references resolve to nothing at runtime: the declaration has no effect.
 
@@ -197,31 +191,6 @@ These references resolve to nothing at runtime: the declaration has no effect.
 |-------|---------|
 ${Object.entries(result.undefinedTokens)
   .map(([t, where]) => `| \`${t}\` | ${files(where).join('<br>')} |`)
-  .join('\n')}
-
-### Theme variables never read (${result.unreadKeys.length})
-
-These keys hold a token in \`src/themes/ec/variables/\` but no package reads them, so the token is not counted as used there.
-
-| Map key | Token |
-|---------|-------|
-${result.unreadKeys
-  .map((k) => `| \`$${k.map}.${k.key}\` | \`${k.token}\` |`)
-  .join('\n')}
-
-### Written in the sources but not emitted for EC (${result.notEmitted.length})
-
-Inside an \`@if\` (usually \`map.has-key\` for an EU-only key) or reached through a dynamic map key that EC never uses.
-
-| Token | Package | Reason | Source |
-|-------|---------|--------|--------|
-${result.notEmitted
-  .map(
-    (n) =>
-      `| \`${n.token}\` | ${n.pkg} | ${[
-        ...new Set(n.uses.map((u) => u.reason)),
-      ].join(', ')} | ${files(n.uses.map((u) => u.evidence)).join('<br>')} |`,
-  )
   .join('\n')}
 
 ---
@@ -278,7 +247,7 @@ async function main() {
   // Format like the rest of the repo, so the report passes pretty-check.
   const prettier = require('prettier');
   const options = await prettier.resolveConfig(outFile);
-  const report = await prettier.format(buildReport(result, args), {
+  const report = await prettier.format(buildReport(result), {
     ...options,
     parser: 'markdown',
   });
@@ -289,7 +258,6 @@ async function main() {
    Tokens defined: ${result.defined.length}
    Used by components: ${used.length}
    Not used by components: ${unused.length}
-   Verified pairs: ${result.agreed}
 
 Report saved to: ${outFile}`);
 }

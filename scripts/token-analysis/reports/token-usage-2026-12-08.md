@@ -5,9 +5,7 @@
 
 ## How to read this report
 
-A token is **used by a package** when the compiled EC CSS contains `var(--cm-…)` for it, in a rule written in that package's SCSS (directly, or through a theme variable the package reads). Values defined in a theme map but never read are not counted.
-
-Verification: an independent scan of the SCSS sources found the same 429 package/token pairs as the compiled CSS.
+A token is **used by a package** when the compiled EC CSS contains `var(--cm-…)` for it, in a rule written in that package's SCSS (directly, or through a theme variable the package reads). Theme values that are never read, and code that is not compiled for EC (e.g. EU-only branches), are not counted.
 
 ## Executive Summary
 
@@ -304,57 +302,15 @@ Candidates for consolidation with a more common token:
 
 ---
 
-## Developer Notes
-
-### Tokens used but never defined (3)
+## Tokens used but never defined (3)
 
 These references resolve to nothing at runtime: the declaration has no effect.
 
-| Token                        | Used in                                                |
-| ---------------------------- | ------------------------------------------------------ |
-| `--cm-surface-primary-low`   | `src/components/page-header/page-header-print-ec.scss` |
-| `--cm-surface-grey-low`      | `src/themes/ec/variables/_datepicker.scss`             |
-| `--cm-border-neutral-lowest` | `src/themes/ec/variables/_site-header.scss`            |
-
-### Theme variables never read (14)
-
-These keys hold a token in `src/themes/ec/variables/` but no package reads them, so the token is not counted as used there.
-
-| Map key                                  | Token                       |
-| ---------------------------------------- | --------------------------- |
-| `$animated-numbers.header-color`         | `--cm-on-surface-brand`     |
-| `$animated-numbers.value-color`          | `--cm-on-surface-brand`     |
-| `$datepicker.input-icon-color`           | `--cm-on-surface-brand`     |
-| `$link.outline-color`                    | `--cm-border-primary`       |
-| `$link.inverted.color-visited`           | `--cm-on-surface-inverted`  |
-| `$link.brand.color-visited`              | `--cm-on-surface-brand`     |
-| `$mega-menu.mobile.featured-link-border` | `--cm-border-neutral`       |
-| `$menu.global.color-outline`             | `--cm-border-primary`       |
-| `$page-summary.color`                    | `--cm-on-surface-brand`     |
-| `$radio.invalid.background-color`        | `--cm-surface-status-error` |
-| `$rating-field.checked-focus-stroke`     | `--cm-on-surface-brand`     |
-| `$site-footer.co-owner.link-color`       | `--cm-on-surface-brand`     |
-| `$site-footer.co-owner.link-color-hover` | `--cm-on-surface-grey`      |
-| `$slider-pager.outline-color`            | `--cm-border-primary`       |
-
-### Written in the sources but not emitted for EC (12)
-
-Inside an `@if` (usually `map.has-key` for an EU-only key) or reached through a dynamic map key that EC never uses.
-
-| Token                       | Package           | Reason      | Source                                                                                                                                                           |
-| --------------------------- | ----------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--cm-surface-inverted`     | timeline          | @if         | `src/components/timeline/timeline-print.scss`<br>`src/components/timeline/timeline.scss`                                                                         |
-| `--cm-surface-secondary`    | accordion         | @if         | `src/components/accordion/accordion.scss`                                                                                                                        |
-| `--cm-surface-secondary`    | card              | @if         | `src/components/card/card.scss`                                                                                                                                  |
-| `--cm-surface-secondary`    | media-container   | @if         | `src/components/media-container/media-container.scss`                                                                                                            |
-| `--cm-surface-secondary`    | navigation-list   | @if         | `src/components/navigation-list/navigation-list.scss`                                                                                                            |
-| `--cm-surface-secondary`    | timeline          | @if         | `src/components/timeline/timeline-print.scss`<br>`src/components/timeline/timeline.scss`                                                                         |
-| `--cm-on-surface-brand`     | mixins-typography | dynamic key | `$typography.enhance.default.color (src/themes/ec/variables/_typography.scss)`<br>`$typography.enhance.light.color (src/themes/ec/variables/_typography.scss)`   |
-| `--cm-surface-0`            | mixins-typography | dynamic key | `$typography.enhance.strong.background-color (src/themes/ec/variables/_typography.scss)`                                                                         |
-| `--cm-on-surface-swap-0`    | mixins-typography | dynamic key | `$typography.enhance.strong.color (src/themes/ec/variables/_typography.scss)`                                                                                    |
-| `--cm-border`               | mixins-typography | dynamic key | `$typography.enhance.default.border (src/themes/ec/variables/_typography.scss)`<br>`$typography.enhance.light.border (src/themes/ec/variables/_typography.scss)` |
-| `--cm-surface-low-1`        | mixins-typography | dynamic key | `$typography.enhance.default.background-color (src/themes/ec/variables/_typography.scss)`                                                                        |
-| `--cm-on-surface-highlight` | mixins-typography | dynamic key | `$typography.highlight-color (src/themes/ec/variables/_typography.scss)`                                                                                         |
+| Token                        | Used in                                                 |
+| ---------------------------- | ------------------------------------------------------- |
+| `--cm-surface-grey-low`      | `src/components/datepicker/datepicker.scss`             |
+| `--cm-border-neutral-lowest` | `src/components/site-header/_site-header-dropdown.scss` |
+| `--cm-surface-primary-low`   | `src/components/page-header/page-header-print-ec.scss`  |
 
 ---
 
