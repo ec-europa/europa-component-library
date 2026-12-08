@@ -28,6 +28,8 @@ import SliderPager from '@ecl/slider';
  * @param {String} options.pagerSelector Selector for the slider pager (portrait variant)
  * @param {String} options.prevSelector Selector for the slider previous button (portrait variant)
  * @param {String} options.nextSelector Selector for the slider next button (portrait variant)
+ * @param {String} options.dotsSelector Css class of the dots wrapper
+ * @param {String} options.dotSelector Css class of the single dot
  * @param {Boolean} options.attachClickListener Whether or not to bind click events
  * @param {Boolean} options.attachKeyListener Whether or not to bind keyup events
  */
@@ -79,6 +81,8 @@ export class Gallery {
       pagerSelector = '.ecl-gallery__portrait-pager',
       prevSelector = '.ecl-gallery__portrait-prev',
       nextSelector = '.ecl-gallery__portrait-next',
+      dotsSelector = '.ecl-gallery__portrait-dots',
+      dotSelector = '.ecl-gallery__portrait-dot',
       attachClickListener = true,
       attachKeyListener = true,
       attachResizeListener = true,
@@ -126,6 +130,8 @@ export class Gallery {
     this.pagerSelector = pagerSelector;
     this.prevSelector = prevSelector;
     this.nextSelector = nextSelector;
+    this.dotsSelector = dotsSelector;
+    this.dotSelector = dotSelector;
 
     // Private variables
     this.galleryItems = null;
@@ -466,6 +472,9 @@ export class Gallery {
       accessibility: this.slider.plugins().accessibility,
       prevSelector: this.prevSelector,
       nextSelector: this.nextSelector,
+      dotsSelector: this.dotsSelector,
+      dotSelector: this.dotSelector,
+      dotTemplateSelector: '[data-ecl-gallery__portrait-dot-template]',
     });
 
     this.pager.init();
