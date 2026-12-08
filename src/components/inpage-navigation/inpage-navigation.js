@@ -95,7 +95,6 @@ export class InpageNavigation {
     this.spyTrigger = spyTrigger;
     this.contentClass = contentClass;
     this.gumshoe = null;
-    this.observer = null;
     this.stickyObserver = null;
     this.isExpanded = false;
     this.toggleElement = null;
@@ -107,12 +106,10 @@ export class InpageNavigation {
     this.handleClickOnLink = this.handleClickOnLink.bind(this);
     this.handleKeyboard = this.handleKeyboard.bind(this);
     this.initScrollSpy = this.initScrollSpy.bind(this);
-    this.initObserver = this.initObserver.bind(this);
     this.activateScrollSpy = this.activateScrollSpy.bind(this);
     this.deactivateScrollSpy = this.deactivateScrollSpy.bind(this);
     this.destroySticky = this.destroySticky.bind(this);
     this.destroyScrollSpy = this.destroyScrollSpy.bind(this);
-    this.destroyObserver = this.destroyObserver.bind(this);
     this.openList = this.openList.bind(this);
     this.closeList = this.closeList.bind(this);
     this.setListHeight = this.setListHeight.bind(this);
@@ -246,78 +243,6 @@ export class InpageNavigation {
   }
 
   /**
-   * Initiate observer.
-   */
-  initObserver() {
-    if ('MutationObserver' in window) {
-      const self = this;
-      this.observer = new MutationObserver((mutationsList) => {
-        const body = queryOne('.ecl-col-l-9');
-        const currentInpage = queryOne('[data-ecl-inpage-navigation-list]');
-
-        mutationsList.forEach((mutation) => {
-          // Exclude the changes we perform.
-          if (
-            mutation &&
-            mutation.target &&
-            mutation.target.classList &&
-            !mutation.target.classList.contains(
-              'ecl-inpage-navigation__trigger-current',
-            )
-          ) {
-            // Added nodes.
-            if (mutation.addedNodes.length > 0) {
-              [].slice.call(mutation.addedNodes).forEach((addedNode) => {
-                if (addedNode.tagName === 'H2' && addedNode.id) {
-                  const H2s = queryAll('h2[id]', body);
-                  const addedNodeIndex = H2s.findIndex(
-                    (H2) => H2.id === addedNode.id,
-                  );
-                  addedNode.setAttribute('tabindex', '-1');
-                  const element =
-                    currentInpage.children[addedNodeIndex - 1].cloneNode(true);
-                  element.children[0].textContent = addedNode.textContent;
-                  element.children[0].href = `#${addedNode.id}`;
-                  currentInpage.children[addedNodeIndex - 1].after(element);
-                }
-              });
-            }
-            // Removed nodes.
-            if (mutation.removedNodes.length > 0) {
-              [].slice.call(mutation.removedNodes).forEach((removedNode) => {
-                if (removedNode.tagName === 'H2' && removedNode.id) {
-                  currentInpage.children.forEach((item) => {
-                    if (item.children[0].href.indexOf(removedNode.id) !== -1) {
-                      // Remove the element from the inpage.
-                      item.remove();
-                    }
-                  });
-                }
-              });
-            }
-
-            self.update();
-          }
-        });
-      });
-
-      this.observer.observe(document, {
-        subtree: true,
-        childList: true,
-      });
-    }
-  }
-
-  /**
-   * Destroy observer.
-   */
-  destroyObserver() {
-    if (this.observer) {
-      this.observer.disconnect();
-    }
-  }
-
-  /**
    * Initialise component.
    */
   init() {
@@ -357,7 +282,6 @@ export class InpageNavigation {
     this.setListHeight();
     this.initSticky(this.element);
     this.initScrollSpy();
-    this.initObserver();
 
     if (this.attachClickListener && this.toggleElement) {
       this.toggleElement.addEventListener('click', this.handleClickOnToggle);
@@ -629,7 +553,6 @@ export class InpageNavigation {
     }
     this.destroyScrollSpy();
     this.destroySticky();
-    this.destroyObserver();
 
     if (this.element) {
       this.element.removeAttribute('data-ecl-auto-initialized');
