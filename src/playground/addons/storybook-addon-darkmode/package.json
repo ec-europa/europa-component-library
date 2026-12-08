@@ -1,0 +1,20 @@
+{
+  "name": "@ecl/storybook-addon-darkmode",
+  "version": "5.5.0",
+  "description": "Light and dark manager theme toggle for ECL Storybook",
+  "private": true,
+  "main": "register.jsx",
+  "keywords": [
+    "storybook-addons"
+  ],
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "storybook": "11.0.2"
+  },
+  "exports": {
+    ".": "./register.jsx",
+    "./preset": "./preset.mjs",
+    "./theme": "./theme.js"
+  }
+}
