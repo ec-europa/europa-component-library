@@ -1,0 +1,16 @@
+@use 'sass:map';
+
+$summary: () !default;
+
+// var(--cm-on-surface-commented) in a line comment
+
+/* var(--cm-on-surface-commented) in a block comment */
+.ecl-summary {
+  border: 1px solid var(--cm-border);
+  border-color: map.get($summary, 'marker-color');
+  color: var(--cm-on-surface-1-summary);
+
+  @if map.has-key($summary, 'yellow-bar') {
+    background: var(--cm-surface-eu-only);
+  }
+}
