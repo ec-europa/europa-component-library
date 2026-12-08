@@ -2903,21 +2903,21 @@ importers:
   src/specific/components/specific-site-header-compact:
     dependencies:
       '@ecl/mixins-color':
-        specifier: 5.4.0
-        version: 5.4.0
+        specifier: 5.5.0
+        version: link:../../../mixins/color
 
   src/specific/presets/ep:
     dependencies:
       '@ecl/preset-ec':
-        specifier: 5.4.0
-        version: 5.4.0(@types/babel__core@7.20.5)(debug@4.4.3(supports-color@10.2.2))(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.4.0)(supports-color@10.2.2)
+        specifier: 5.5.0
+        version: link:../../../presets/ec
       '@ecl/specific-site-header-compact':
-        specifier: 5.4.0
+        specifier: 5.5.0
         version: link:../../components/specific-site-header-compact
     devDependencies:
       '@ecl/builder':
-        specifier: 5.4.0
-        version: 5.4.0(@types/babel__core@7.20.5)(debug@4.4.3(supports-color@10.2.2))(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.4.0)(supports-color@10.2.2)
+        specifier: 5.5.0
+        version: link:../../../tools/builder
       cross-env:
         specifier: 10.1.0
         version: 10.1.0
@@ -4450,70 +4450,11 @@ packages:
     resolution: {integrity: sha512-jx4oSIrZAVsXYLyQGXbEmuo0gEXAqrNIGp3rG8L03XSxFFFca/bTpCj5v6yd48vVWOtAXD8y04S/+flOimra0A==}
     engines: {node: '>= 12.17.0', npm: '>= 6.14.0'}
 
-  '@ecl/accordion@5.4.0':
-    resolution: {integrity: sha512-5oQh3rUYYeYXH1X6dUqCO6fQLmRS06NfqIEpzqHCDjqeU8FCWsBnPsoB6EY+84kfzf6TQPkOgukgPl6Bj3P5Cw==}
-
-  '@ecl/add-to-calendar@5.4.0':
-    resolution: {integrity: sha512-XAiMsTFPm+TWdyFIyzxAe69dq1kwHKDYfDYGjzq4hnzAnQrYWTCnuY6mRHu+hX3+ATyTJsy665jxb7dvKf5M5A==}
-
-  '@ecl/animated-numbers@5.4.0':
-    resolution: {integrity: sha512-ut94zGVWbw16Q/naO1VGLRQN9+xn4lh0715i8wCgxHJ9YHH+d4ryYwvVtitopDUUnQa43zpELXuGD03mzap7mQ==}
-
-  '@ecl/banner@5.4.0':
-    resolution: {integrity: sha512-xZQucD18wKTwHydbIUfaePYAJ7doVLw4n2nSW+3Q5nFBFovony8IsPo6c59mHAAmA75WPLcen4J6fZQkQzqFug==}
-
-  '@ecl/blockquote@5.4.0':
-    resolution: {integrity: sha512-XWAgcYw+noZhDbpki+O84R2+WFwnkt+aZupToq2stuIOrPyYHxBRyxZAqLH652U3KWYhjTJcN6PwTztFfh0X0Q==}
-
-  '@ecl/breadcrumb@5.4.0':
-    resolution: {integrity: sha512-mgbB+cQnII08+yXqiWgcPmPJorrFBt9u2/7ue1k0c+uBQ0PF0exCX9bpu3uY5JNcS5r5oiL4aoJb4g+mYQBHUg==}
-
-  '@ecl/builder@5.4.0':
-    resolution: {integrity: sha512-nnNoWdMTCwEzmC1J8N5yD8+8e+6mbb4ACHpWY76T672MiiQvX2ZM5H2Y+/w7ZQLfauDFzqjntnsnmQkxRSYOhw==}
-    engines: {node: '>=22.12.0'}
-    hasBin: true
-
   '@ecl/button@5.1.0':
     resolution: {integrity: sha512-NIYHbju50FMM7fFssya2GeHj7CZhZQXZOQkNKKMCsFwkC2GZaFwmDHZ+UTdo9mkzPcMfBinxmBfnM5kvqRHtsQ==}
 
-  '@ecl/button@5.4.0':
-    resolution: {integrity: sha512-cJdpYNmsygOpXwfpM0ihPjeHkbnXX3aPM9uDLLbuRHMv+UwQrxLRkluVpEeyv9camB/0RLtvvN81HA6q/C4yZQ==}
-
-  '@ecl/card@5.4.0':
-    resolution: {integrity: sha512-pg7PkCOOc1OOyToue552ZKUOdZ+/l2nYpQIfjcWRijlxFtAFiMJgVmynOBgP8gtcalKSjbKJb1NAUwvKYN8JKQ==}
-
-  '@ecl/carousel@5.4.0':
-    resolution: {integrity: sha512-mu9r68Tm8V9I7MAQHxS9WJDcxHAED6RdzNG8x30XOkcZ9C4xIPW6/UGMo8CENFa+flb860xgJz+sF3gWMaDPmw==}
-
-  '@ecl/category-filter@5.4.0':
-    resolution: {integrity: sha512-p4QvJalY6+R65Bm7AehJ6hA/P9t87KAi1fXdPParklERH8CbeL2H7z5u4jIt+bKPTb5f1OCSjr2/FRzsvJMeXA==}
-
-  '@ecl/checkbox@5.4.0':
-    resolution: {integrity: sha512-eHHdfKzfiAZZt9/tejjSGQkkATneX26rUPN1h2Qahc4pE0ZgfY3sfcDVutx9cxYEhFXp0kJm4up+i26OlJhLyA==}
-
-  '@ecl/color-modes@5.4.0':
-    resolution: {integrity: sha512-dFrdDxw5fA4ckg9NP9yP9QJKPWXEEv+ltvvx+q7WhZMlgYGVzZ7hRxGOhOQgWTWoxAW3i4vfZalCX60VYHpPWA==}
-
-  '@ecl/content-block@5.4.0':
-    resolution: {integrity: sha512-BNZz46MpCogR0bk2iRNXcXyuOP+PifOyoVvpJYau5xSUOy8ot4x627awJRf53daYUKiagJmgfwHHo9P2C62Upg==}
-
-  '@ecl/content-item@5.4.0':
-    resolution: {integrity: sha512-C/roD2X3mgVUV0wl3Q9nPTnafP6wBOeC4Rk1BHAmOJwlTBPJlguFTTXYDTG0T0MdhUF6/Xtr+AaXA5upGQuHxg==}
-
-  '@ecl/date-block@5.4.0':
-    resolution: {integrity: sha512-mteIx4pVlACcOBPfdz2LFFSXgir241pgyxyIzLtrNUaHs4Uq/krpfRvMRIl7w6JiMZaM5xM4O5ihMDgLUYViaA==}
-
-  '@ecl/datepicker@5.4.0':
-    resolution: {integrity: sha512-jptPRSz+2crRk0HJfPXnIX6hEfrfNn+4rTN2HZHIbirxxfNu6+HYbrBcSzNITWTc5F/s2cjsdo2iWfLC28NBlw==}
-
-  '@ecl/description-list@5.4.0':
-    resolution: {integrity: sha512-VFakbEpYX+tTLAQ10IyuP6kklZ5GyTTjlIAYlOFzF3yPU5ttf4b/8wwx1kEJnmA9ZYlh2TTR5+q47v+FrAdklw==}
-
   '@ecl/dom-utils@5.1.0':
     resolution: {integrity: sha512-SEywKGlH62KNRcizOGm+uVVZGq1l/UHDbSCxnpz6zT7k80RwqtwMmTMZf/hHx6mPYWuMb1P37jG0P/QMjkZGTw==}
-
-  '@ecl/dom-utils@5.4.0':
-    resolution: {integrity: sha512-bBTFcF/n8HTZScO2f9kUoldtiufYctcwtsKaFPtMbPQA2ESdzpj4G04wDrjVQkIHG6BzAQQaYrzHykwjSF3tQg==}
 
   '@ecl/etrans@5.1.0':
     resolution: {integrity: sha512-PAoGiZ+cAkFNB/2M5m2Tu5/GU2kpYJtaKNcjTvLsRE3QGonZzybAFO3AaA32HFpntRcSFk6nXq+GJEGdTHtEMw==}
@@ -4521,137 +4462,17 @@ packages:
   '@ecl/event-manager@5.1.0':
     resolution: {integrity: sha512-fYdyPtuPoY2KQHl87wGgXyYe7XCRPMZGER3ePyI+EkuvXpsu7IJUpLiSPgf7Chj94AgvvkeNASSWA+ObHXT3tw==}
 
-  '@ecl/event-manager@5.4.0':
-    resolution: {integrity: sha512-x5I4mpFTlqPIlQNftDZT99gnrgYMl/eS40aOzcp/qggyl+vadB93E+en2y8jGIObraimna3BE50+THiyH5kuVw==}
-
-  '@ecl/expandable@5.4.0':
-    resolution: {integrity: sha512-uAZ3ue1oGWlaHPH4evWzOnfsagsj7PHhCoN1xzXwB2doHjjR8mbspnehc3xBDpBjpxykdvNlw1da9nL/RWshRA==}
-
-  '@ecl/fact-figures@5.4.0':
-    resolution: {integrity: sha512-Di/Z6C8B3Or4hX4f+Vjo/KM51Wn6nGgQy8ztTF6aBZ3yVKWXPQkSsSvkP3w549ojh0d+J6HHsdeShnOPvLY9+g==}
-
-  '@ecl/featured-item@5.4.0':
-    resolution: {integrity: sha512-0e4y4VoqpeURAsEycZNYAvgLyN/vdgfy6r9h5gegPDZJoHtqSUsqm0UEnEQnxaGjBx4Jd1rxkh13sD/pCTmjeg==}
-
-  '@ecl/file-upload@5.4.0':
-    resolution: {integrity: sha512-E1nwsQTfDh/GrP2+iTrMSDVRZFkbxJQI/8EYj4X7ayEnh+vwkzkf99ABZeD6JKCvl8Jttl1qAybnQsEqLMCXMQ==}
-
-  '@ecl/file@5.4.0':
-    resolution: {integrity: sha512-SCDAKsJmSkvbjvNfSmyYXmtR32IUrWyMv2lyjE/QPlx2x5G5bxBmmbMi+h5UeFrwE+/r+sSUKi8YPgpsB56LSg==}
-
-  '@ecl/form-group@5.4.0':
-    resolution: {integrity: sha512-YQ4hsUoM7dkZCnhKh4GEz9h0+ruFZb2TyN7lpZ7bIXeeNK5++w0NwYfPf8BiXSqwAa/Poimd7cgG+ToiSlBLzQ==}
-
-  '@ecl/gallery@5.4.0':
-    resolution: {integrity: sha512-NG/mc673jaOrpPRe110Uk4m70iCMZixZR4CPQv2MauQMSD7DY5Q1/pbr6bzIz9ka5UHJYgZi+LrrMWvmW7PnLw==}
-
-  '@ecl/grid@5.4.0':
-    resolution: {integrity: sha512-RHcHQnLXXwUeGHPN/UEIjdaGwhX6wI8LrN0bTTyyQxu+1JS3plR0nbra3cB0C/IBsNDwdkqzNkPxXK2qsPT7mw==}
-
-  '@ecl/highlight-box@5.4.0':
-    resolution: {integrity: sha512-5l+cEaA0FpwBDcHWTmOQn6RGcOEWsm+XDUxuRtWObnPhLUdvVGM8ODhAcwhEs5s/8HfkBfSdYxnxMw8oLGetFA==}
-
-  '@ecl/highlighted-search@5.4.0':
-    resolution: {integrity: sha512-ZxQjPBHDe/ZnIzzt0hK+TgjSFcC/G00iO7HeVQSVio0LnYVPV8+wSXNlPYFp4snkqHw226epK520n9KZ4jTSoA==}
-
   '@ecl/icon@5.1.0':
     resolution: {integrity: sha512-1cDJpK0JfSNEVlYRNZgPSK8L1+iuxsSCev9qxC9d4HpXL8AXlooKYNxbh0cqs5txXL7yFAEb/GKinjpIy7a4Vg==}
-
-  '@ecl/icon@5.4.0':
-    resolution: {integrity: sha512-Mt0780hHzx/ygRerKnhREOdHSTauJEqlSEzRavEDlzPDpyFZ+KC+UYmmM+QaFVzcRifxNhuVgo45wn6HY224Kw==}
 
   '@ecl/indicator@5.1.0':
     resolution: {integrity: sha512-Hb3d+W4XoGz5g2QDcm2/brPOJ4A1je8a6jIeQRmA2M6ggJKUNxIK3YXODPF0o8uZ2RF1OIn9G/Ei4nSpNArpsQ==}
 
-  '@ecl/indicator@5.4.0':
-    resolution: {integrity: sha512-zChpIwhNQPdS5v8VpY9cwcHF9AiKl8fOMtmD99zxEjlc1uOJ7ogffeRyB1wqphZWb8CkUuNQfYu96ixX1e8pYQ==}
-
-  '@ecl/inpage-navigation@5.4.0':
-    resolution: {integrity: sha512-RlQKmzW+6IFS17Jud0eR9HHvQl0GlfXOxe630MvwdItuKcnIvLMFmkh82x1Nu70di7wJn0+reAkNhd2Vzs9Eyw==}
-
-  '@ecl/label@5.4.0':
-    resolution: {integrity: sha512-z5BPkX49EsxW5cDgVAwnJKj2Cg1gaSCL8N4dQXNjNtHtk1PSbWpau8XsXT/8Ph+pnYeREeXNOuhQWIOIg577ZQ==}
-
-  '@ecl/layout-form@5.4.0':
-    resolution: {integrity: sha512-uRKVRuWfCmJD7cy2Dw8Il6wX0IvcTAf4SG073INDC08c4x4MKPdMQX6z2q27EQ02Qjs3+s2Sj+QxTPYFs5lhXw==}
-
-  '@ecl/layout-wrapper@5.4.0':
-    resolution: {integrity: sha512-1pNi2eSgei3cH+q8NHYDw2KtsQF+UrUkz+rA+J4zjbKN2bfqKqTfSdEYzztss3uNmiKvJcsU1spsR11AWHDBCw==}
-
   '@ecl/link@5.1.0':
     resolution: {integrity: sha512-gR9kBXXRzgeNXanMFG0RGQybo4PD3ENzpTKLPuQcx/kIEuYvtvz5rknhLb1RiGV4uxOHZBi2ZedSJffBI0RSUA==}
 
-  '@ecl/link@5.4.0':
-    resolution: {integrity: sha512-2Beei9didL1ZTFj6h5MMCRiPqZxzvzpxsJNqj707ymic9IhfyUedDLqCFaXbY8IzmXvf4sKjPPO10Z+tmeBXgQ==}
-
-  '@ecl/list-illustration@5.4.0':
-    resolution: {integrity: sha512-6GOgl1WtKwU6dO6HyUpDuqX6VOdNwa0BAMXYHSClEinFY1vz42FvIJsB9TMN/5WlhFD8PgSSi6Uu1K6XCTPJOw==}
-
-  '@ecl/media-container@5.4.0':
-    resolution: {integrity: sha512-zRQ9QX4JkV8Tef5PWS54WGVx3Bxg1cnuPFrQ1Q89ZqWo3VFGUjCLcz7qmD1byPudUGq0vxWPIkScTcagk3Omew==}
-
-  '@ecl/mega-menu@5.4.0':
-    resolution: {integrity: sha512-xQW1BvaInOs5PAEPJv95K8f8tU23Tn03VrYTSJwbo/dCIS7fMUiwpRRzRTI/d3ZB0vuAelDRuEeqbU7ClJpLAQ==}
-
-  '@ecl/menu@5.4.0':
-    resolution: {integrity: sha512-d20a9Dwx8ytit9bs5AocEB5qyEnwXpSELaRhiDTtSxRe8CCkiXYnDqNSVZTj36d3fzMR7BG2I/LG+r98OvCIJg==}
-
-  '@ecl/mixins-color@5.4.0':
-    resolution: {integrity: sha512-x3BPnQyHg0DzKNVTt5f397drO44H+xMi68SUDhCkN2vyVsdeMPyTZAvnRGgqT6s5GrIFzwxQPDr0QasExMc/2w==}
-
-  '@ecl/mixins-typography@5.4.0':
-    resolution: {integrity: sha512-niIfyFkHcgnVAlgV0z2V0DfMCse7IDo37sdRk05Jrocd2Jy6Tshd0Lmdwrtr2hbFHsvT1kmCdZyWVEHeTjtX/A==}
-
-  '@ecl/modal@5.4.0':
-    resolution: {integrity: sha512-c23hUTgMTWLDY1osQGeaj60uSK5Tt27IRKg6by8CQ6prgjwAxxoTFgSmeyvdQlkhV4Cum5y4qVY5WDdFPsHI2Q==}
-
-  '@ecl/navigation-list@5.4.0':
-    resolution: {integrity: sha512-S/iJ+OOpNxRs6nug1saQauf3L8+eGsMvJZHBGiYLoO9u9auOTdiNoQh3/BH+l1fGVOPFg89n9deg48QPTfHBYw==}
-
-  '@ecl/news-ticker@5.4.0':
-    resolution: {integrity: sha512-ydi2MVEONUALT+JeL7x+rqIRC99ierdmFNjtD4vX2bU2NghaaUiD1YB8o2yN1e3sQ34F66rZAKdbe7BEKLde5g==}
-
   '@ecl/notification@5.1.0':
     resolution: {integrity: sha512-kLR83skMjECYTAHvxtsiHRUmIa0hHgcRPPwF387wSDZnrsV0h/3EVetaupHop3sO5ibB7TGiy/tIBzX67qjdjQ==}
-
-  '@ecl/notification@5.4.0':
-    resolution: {integrity: sha512-rEyme2EkPxJOL7G3hwX+7fzM/uP7llT2UXVtpxVSNw9K/DCHo8mcb3Nc9snXyzScJT4DtZXtNXG4HWknh+bo1Q==}
-
-  '@ecl/ordered-list@5.4.0':
-    resolution: {integrity: sha512-PHZep+zCslBGTRqVZ1XqFPBga8MW5RyHbGrk0Fov5cArhsNdWDa4txz9qpYKu9PNJuqX9bxegArPz4+ZrFTFig==}
-
-  '@ecl/page-header@5.4.0':
-    resolution: {integrity: sha512-fn8AWF1543LPo3mAToyIBgFv9eeSJ4WM9HB74DD2ikaSaXNQQU847ogv768Tta+Vc8tvreoNATBrQqnCCBIemA==}
-
-  '@ecl/page-information@5.4.0':
-    resolution: {integrity: sha512-01NNJJZRW6SMDlq5W0fCn7fs7n23mhcQGnZGYB5pkk8AJBeABMgD55G3vLz/66MgEuTi1yk4jT2k8ZTCOY608w==}
-
-  '@ecl/page-summary@5.4.0':
-    resolution: {integrity: sha512-g5iUn+HFZNgMHQIgXFXaYvM//tfGiLPs5MgO8MtmY6WZSSRn2woLqOO/+UE5LivwNqFBklEXaYNMeeEkjvl8Vw==}
-
-  '@ecl/pagination@5.4.0':
-    resolution: {integrity: sha512-raksFYVcKRWFLRquHLgTKnGthYKz4LzHuj6SnYvDM5cBjeJ1Augp7X0Qzk8GHLjnqlyv2l0xJTMX4SQJq2KspA==}
-
-  '@ecl/picture@5.4.0':
-    resolution: {integrity: sha512-tkWA88UeKoICkoKOgvCADIvKh7Ywhw60u0U4ZAJpAT8btYMXOLk+w0LkP0c4kD0q+2CyMOyljP4XDzvVbMD9cg==}
-
-  '@ecl/popover@5.4.0':
-    resolution: {integrity: sha512-EnHFZiY5Y/9CCf7JU0voZsU3RobWkWROV3O6/pX0fIq69PUsoQjfIUUyLMdIhNikO/coq1ywVcs8qLs4Ds5HCA==}
-
-  '@ecl/preset-ec@5.4.0':
-    resolution: {integrity: sha512-wj3a/y8YUouLxISKdhcL2CwPA4Lqrdi5fMsk+MCHIyBlPYjIDWz1JW4pEnXGYSnV7iOypgVShkRASaDdx8NbVA==}
-
-  '@ecl/quiz@5.4.0':
-    resolution: {integrity: sha512-9S80s1VyZGQtK0S/lQAr3unVKv7VLCH+1BVIBLxPk55VEVGdE8iu9Fh2uBp/OpnY5YeEPureHVjcZR6VAFhAZA==}
-
-  '@ecl/radio@5.4.0':
-    resolution: {integrity: sha512-8xcMS2V0d+AtvGqLX256tvAic+nIHV7wWGOqt/dPGBElYlItA+JztAHsY2OxBfDc/Gke/WaIqTaly9pQxT9A3Q==}
-
-  '@ecl/range@5.4.0':
-    resolution: {integrity: sha512-RLKKBHQIVr8djHWmyHDmVPOx+M/H/43JoZBXxbJn+YDH58rlSOGBvBkcbvg97i9RO64PHf+MGI/CIWQxb5umrA==}
-
-  '@ecl/rating-field@5.4.0':
-    resolution: {integrity: sha512-9hSDftqHdQcYOri/fO/bgzl76bGVAt3ijhZc0Dvyo9Y7E6EHf4H7RiZjNQNWStHnN+YQsXRdjEboAA/+4kXQ1w==}
 
   '@ecl/resources-ec-social-icons@5.0.0-alpha.10':
     resolution: {integrity: sha512-meS00TluwPluXIIS7lWS5Icu0TOm7g7lqDWAA3jwn2t0qSvHleSKSnLgPFeEUdyeUJDM6hmWtmgLVd86JzTjyA==}
@@ -4661,123 +4482,6 @@ packages:
 
   '@ecl/resources-social-media-icons@5.0.0-alpha.10':
     resolution: {integrity: sha512-ruVrsu8ADIfrOPRaStG04de3RKHNuv5rQ3lbfsqH6aS1dsoPAEmG9QO10fkFstYBbFk7QbYpp5iuZbYB/uYdkw==}
-
-  '@ecl/search-form@5.4.0':
-    resolution: {integrity: sha512-HSImifsUazrUcmzq9YWLoic7Ba/bmF5Z0mJ909zhGZEvj15YFLPe7HxVw5APCMTnXZi5N3+u82K+HpKArtPkqA==}
-
-  '@ecl/select@5.4.0':
-    resolution: {integrity: sha512-NSJSUSBbTD6tiR60wlfPKsNjHZmAxoh7DIr/mCEWn6MQFwDhfXcBY7BMsgWjDlQX65Z1FormbL/ZAnyXVzUqCg==}
-
-  '@ecl/separator@5.4.0':
-    resolution: {integrity: sha512-jVuTWAQlZiMXg05ZOJGDkw5GzokaPX51wwo/Bt4hUiDlJJE9qvwElF3fuI5XjEWqPTMI8u2DdiLCNjFwE3WRew==}
-
-  '@ecl/site-footer@5.4.0':
-    resolution: {integrity: sha512-fQSTjXAnR6tyGzLQZ7Ne3hRPLbZtu74AIJozh3MrIzizlTnEM5L78AcBSFLLqgfmjJzVEx2RgCpMLc1wY0uKiQ==}
-
-  '@ecl/site-header@5.4.0':
-    resolution: {integrity: sha512-QLSZz9zqV8FSdfiVWRB6wFcPGAee+NOU8jPvXoxC/yQrTOR5KpyRG+EF0sa/FOHYAUl/BOP0sYWJ3qWuaehigg==}
-
-  '@ecl/skip-link@5.4.0':
-    resolution: {integrity: sha512-uYB2qWn869YnirNbco/UncK13m+HzryqbcLncwIxZtDr0cPlAn2yCK0BIZ4AMZUhaE6msbv+B8VjfY/NcJhcjg==}
-
-  '@ecl/slider@5.4.0':
-    resolution: {integrity: sha512-5odObD8/rVV4Nh0JcxA5TMD3mMwZZmKbBhIaqi/lteDxx1OeqGfq1rRWiyNxJUV34BnXSqXOsZqn/2G28zggOg==}
-
-  '@ecl/slogan-ticker@5.4.0':
-    resolution: {integrity: sha512-lAIC7P/b0SXLZ8AmL2CFiV+JOJW/ZzazoTH4s8rbKtq5C/kjKXzgtKTWvfSoiN3QiA91GUzcVBPns4yeJ/QaBg==}
-
-  '@ecl/social-media-follow@5.4.0':
-    resolution: {integrity: sha512-KZnd0CzvoFk3GbfHS+IqaBVuupwPUg9WyqGp33O0/GzzQfaSc/pFZ2UUZYA3/OFvkKkDLNjSOWMNk+1PqsnV/w==}
-
-  '@ecl/spinner@5.4.0':
-    resolution: {integrity: sha512-6HR9tgvkK6eoQ1Du9xEHTUuJVqGn3H1+DoiijNhb/ZPh7SdwPwUdD0RB33A0bD91RTysSfKo98FWQoMQtFn5zg==}
-
-  '@ecl/splash-page@5.4.0':
-    resolution: {integrity: sha512-xRWaPyTZ2Rf0oGPk+7NLjpxu5IyLEvMW8sIVbvIl5poRhjadbAQJvvonmGv+qQorHqQvtFblSpVfTEwveTZOAA==}
-
-  '@ecl/spotlight@5.4.0':
-    resolution: {integrity: sha512-sL9wbhozwXPr0+AGcUJ8ezIx+6xx5pnyNu1bcom4r+S2FnBt2dI6dYwZyj5nOZMbIozB/WA+Bx45gfjyl6AAjw==}
-
-  '@ecl/story-card@5.4.0':
-    resolution: {integrity: sha512-c5wfOsfFBLAyG1T1YV2bEOFW8Y3fjxMPtwaRzdjlz4WFlTOoVBAJ3Hw00rxBI52s/BMCj9Sz1phH0GAkfw6BDQ==}
-
-  '@ecl/table@5.4.0':
-    resolution: {integrity: sha512-MSpcLhfpr5srWjiRyEbPlvpHJcNKKMcGtOwZOis3xvKH3aL3SYLvDOzS9Zzv/Dc5lhpGe2bMSjTpxEldPmgjVg==}
-
-  '@ecl/tabs@5.4.0':
-    resolution: {integrity: sha512-V9qT+oKrXvz1N+ItLhFqG1s9S5SF2Z5+p4x0em4/GQO2q6WuNJeweg93UYTgHvKktITr45YK3NvXeVnlc9j7Ng==}
-
-  '@ecl/tag@5.4.0':
-    resolution: {integrity: sha512-YXMUcU9Yd9CMCLKdszEOt6OPcYfjtvuqgyRnZlytnKUQJtYVEOwakA3UqdXF80GFjbI2fJtOd4PgfaFC/loySA==}
-
-  '@ecl/text-area@5.4.0':
-    resolution: {integrity: sha512-6NxJTeh4nSWL2gVxMjw8fXLHSo7PwciUDwkK/MhCzSTjo4u6pOCXCot0V5YNQd+471TvzGGQ3DriZ4AaMhYi3Q==}
-
-  '@ecl/text-input@5.4.0':
-    resolution: {integrity: sha512-Z+jh4DM3z4F+gPshxWpy622aq9W8PMC5SGR+lmT09ycFuHFPwigiJbuktkogKQ+ADxIX2aAfKSUTQstDc0bpUg==}
-
-  '@ecl/text-media@5.4.0':
-    resolution: {integrity: sha512-grNUbx0LVzYgLRGkTA57dqMPB5bKftyyXF7l3kpL/GHHQteQNPernrVADQlOXZ90QT/bqFkQmQXrGZJhOCBEqw==}
-
-  '@ecl/theme-ec@5.4.0':
-    resolution: {integrity: sha512-CzVWU+pkz6mwmllO+MXIYlSgOZylcrwira6hDQ+RbxOpCo4X4j2Ha9OaJaiZiXNetBFoEUUSn7IBnj8ONZ2KEQ==}
-
-  '@ecl/timeline@5.4.0':
-    resolution: {integrity: sha512-N1MQMw0hmljS7nKJ871rn4lMbgAsdI6Kd7wMsevDTqzrkLXVKXlhtCQ0xoN6hiUct5f849kvpl5Idg2t3YJD8A==}
-
-  '@ecl/tooltip@5.4.0':
-    resolution: {integrity: sha512-CXWgMP2/FKjjgBku4bAcUWyV6fo5xvR3Vt00pOGPQxWz+crlK9viJudCaqDVhjGcB46f6Xz8a1Wf14IH4F50+w==}
-
-  '@ecl/unordered-list@5.4.0':
-    resolution: {integrity: sha512-wBf7+f/lBZCO4z2IfLe+vix5D16u0VQdQShlgqWdwN2zC1ECaSNBD8Kbpad+abhsTj/d1fwFs+IvfUxtXEKF6w==}
-
-  '@ecl/utility-background@5.4.0':
-    resolution: {integrity: sha512-EaER0cKNzhURFUr+iJJrdzR2gv2sbWxZfRK2lATx2h+Ky8+WMSh7tdIn6KE2TiwM15jRzoVa1eSvn/McKcVlMA==}
-
-  '@ecl/utility-border@5.4.0':
-    resolution: {integrity: sha512-C6Q4oAuF19EMmVcVMJ32pvI8aU7wKh1M9sj/pJDPpLUzMyuIxkPk5uaxjqn8JVopxjpF3A/d5KUwRpw2dF5jmA==}
-
-  '@ecl/utility-clearfix@5.4.0':
-    resolution: {integrity: sha512-/TdYfdCRJjeQV6BQrbvajtGIpfPcVskE28TV/vX0vrJ+haYspolv5iTiadFoytcIUBVSecZNTZ39pgcCzd95EA==}
-
-  '@ecl/utility-dimension@5.4.0':
-    resolution: {integrity: sha512-7gyX94xDEpVriv67t4UHPMjxRvZjmOhvAdlhQYbIAUlAwhrrTq4Xd0Lb/krEKoxAYx84WtOnuKOkhRO4AV6ajQ==}
-
-  '@ecl/utility-disablescroll@5.4.0':
-    resolution: {integrity: sha512-/B9tP7iRzgHnh0kt4KIkyRiejwYNNv3Li1pTncQM2QugHRNDRFHFl+YjRLJlxFf5TpX/gXgESt7Y8mobTWG+wg==}
-
-  '@ecl/utility-display@5.4.0':
-    resolution: {integrity: sha512-micasG+Kc4apTPJ8uo1CFTIJk9Kdd7nLk2Vn7njYz6YG6TihLIuukVeuVjzjSU/lK2bq84GBa3bRbB3AScxIoQ==}
-
-  '@ecl/utility-flex@5.4.0':
-    resolution: {integrity: sha512-9Ql6/Q8/2fEF4osYGd+zqDhqpTL9OHjb/nwE02ySpGM1Ij43HxrY6Un+W2f/Sq4AcwFZSSxXD3JfyAVenrStQw==}
-
-  '@ecl/utility-float@5.4.0':
-    resolution: {integrity: sha512-WKGdTpiFWCAAclOwnEElbrkG8XH/mWZf3YoOZPzE2I/vqTRhknSMXWXM7ouOG9Jf9ch5Djj32tk6NpIFqVbjMw==}
-
-  '@ecl/utility-media@5.4.0':
-    resolution: {integrity: sha512-g5NHAw61yGUdcpMd3kmkBBy3rq0Ea2yekd5pg4DRzEvH6AoH/D1xCn3jImGJ2VqphFadmQlWQmUKr3VsX/RwfA==}
-
-  '@ecl/utility-print@5.4.0':
-    resolution: {integrity: sha512-HEz37CfaGleQebc+kLCOthk4VAac8o2hCccXfb3omQyrjggxXTensnibBsSSZZl1OT2L+f3VpDy5RMeYfbsq1g==}
-
-  '@ecl/utility-screen-reader@5.4.0':
-    resolution: {integrity: sha512-ynQZEOoIkOQtwUdf7BL4TweRyRR7LryjR6/stnkMXl9hn4ZgQMf1bryJZE/4P6bg4nzkXKz2wCU3IQBGhJFBHg==}
-
-  '@ecl/utility-shadow@5.4.0':
-    resolution: {integrity: sha512-pAzu8rCnH9AxV2xJMRbx+3M8neeM2BYsHgY0VoCZJlj2m9Zd2OKhwf0e0N9+UCHmmSKJkISz/Qp3byBZX1lEIg==}
-
-  '@ecl/utility-spacing@5.4.0':
-    resolution: {integrity: sha512-wJTQ+yAbuDUsFkiZDNJGYynx3a8TmYdBun11ASEbx0L2nTY8GOCxm7BORPrfIKeFAgQBHyAZUQpFVplheYJlkg==}
-
-  '@ecl/utility-typography@5.4.0':
-    resolution: {integrity: sha512-hwEdMBcrquZPMEbUgpHRokdkJSn2w4pETQX8LjUPHHNhlVngBMFXVDaHUmLOihOlSpIjHQ50zvzMZvW3z42i9A==}
-
-  '@ecl/utility-z-index@5.4.0':
-    resolution: {integrity: sha512-9PJluB+DOrJV/TLzoEO2UQt/dONJma8Q93xLdpnzbx5QGNTHsO5xFJdkUlYGssKPOt7CWNlrp2l0/aHx337Zcg==}
-
-  '@ecl/video@5.4.0':
-    resolution: {integrity: sha512-B96gging7CVDlOECAxN85OkA4j2P5MY9ZFIY6Tt+CN+rCMWKgAPgc3BAv09ZlGBUBdEnMDzP9w/0yzHNvkclLw==}
 
   '@emnapi/core@1.11.0':
     resolution: {integrity: sha512-l9Oo58x0HOP5znGzVhYW9U3e5wVuA4LAZU2AGezTmkhO1CgQRFDhDg4nneHsu/t3WniXg9QrG2nIXL/ZS8ln8Q==}
@@ -5334,13 +5038,6 @@ packages:
     resolution: {integrity: sha512-v8satFmBB+DqDzYohnm1u2JOvxx6Hl3pUvqzJvfs2Zk/ngZ1aRUhsWpXvwPkNeGN9c2NCm/38H29ZqXQUjf8dw==}
     peerDependencies:
       rollup: '>=2'
-
-  '@napi-rs/lzma-linux-x64-gnu@1.5.1':
-    resolution: {integrity: sha512-oTXEIha4SsuXdTA4Iyskj0kpdx2yVXdhd75c2v3xGrHFfVMsbhTPZU/nMPL4sWKo4pBHm3aucLaqGlF696dTyQ==}
-    engines: {node: ^22.20 || ^24.12 || >=25}
-    cpu: [x64]
-    os: [linux]
-    libc: [glibc]
 
   '@napi-rs/wasm-runtime@0.2.4':
     resolution: {integrity: sha512-9zESzOO5aDByvhIAsOy9TbpZ0Ur2AJbUI7UT73kcUTS2mxAMHOBaa1st/jAymNoCtvrit99kkzT1FZuXVcgfIQ==}
@@ -6154,15 +5851,6 @@ packages:
       rollup:
         optional: true
 
-  '@rollup/plugin-terser@1.0.0':
-    resolution: {integrity: sha512-FnCxhTBx6bMOYQrar6C8h3scPt8/JwIzw3+AJ2K++6guogH5fYaIFia+zZuhqv0eo1RN7W1Pz630SyvLbDjhtQ==}
-    engines: {node: '>=20.0.0'}
-    peerDependencies:
-      rollup: ^2.0.0||^3.0.0||^4.0.0
-    peerDependenciesMeta:
-      rollup:
-        optional: true
-
   '@rollup/plugin-terser@1.0.2':
     resolution: {integrity: sha512-+UihHnuLnQDQ/9wog7ym+7oawCXkjTIo0WwkK7s//0mkktTN0VhYk6fGVxH+NtGzW064w5RCGgreMDxRVhHCzw==}
     engines: {node: '>=20.0.0'}
@@ -6185,11 +5873,6 @@ packages:
       rollup:
         optional: true
 
-  '@rollup/rollup-android-arm-eabi@4.64.12':
-    resolution: {integrity: sha512-Z8lz+5UOiCJLonjeqwJlhUtHA/Sr6R1AidkccQxdWF0nigNzP81aLoU+udgOaGfL5s1uzFXzcux/pCwGAMu0lw==}
-    cpu: [arm]
-    os: [android]
-
   '@rollup/rollup-android-arm-eabi@4.68.8':
     resolution: {integrity: sha512-7l9FdeCGjhmMTVePgndK4t9u5tLR+VuTTMoyc0PscqZDdYjS07ZsQ0vQYsWsODu/ZZYPG7WVJwbUZ77n1hVT+w==}
     cpu: [arm]
@@ -6198,11 +5881,6 @@ packages:
   '@rollup/rollup-android-arm-eabi@4.70.0':
     resolution: {integrity: sha512-GvblXKeO/rBZ4swnV598HlKjmdAx2W7GRP2qhl6I2gRrezdhbeSRsqBeIKuJt73QeuJ/JiHvvlJyRxs8GKlQyg==}
     cpu: [arm]
-    os: [android]
-
-  '@rollup/rollup-android-arm64@4.64.12':
-    resolution: {integrity: sha512-+tKxNa2psFmiTb0KfXlXs4Yj7vkEhzAvZ0DrQ5+0gWHQJM10jSleQ3l1FIVm5uvD53YM8lHfM4mgCLDDN9f1Gg==}
-    cpu: [arm64]
     os: [android]
 
   '@rollup/rollup-android-arm64@4.68.8':
@@ -6225,11 +5903,6 @@ packages:
     cpu: [x64]
     os: [android]
 
-  '@rollup/rollup-darwin-arm64@4.64.12':
-    resolution: {integrity: sha512-iiripdfvyRBugV55/Dk7GplNXQtN/PG85OcKeveU1z2UkTg0MofbBF1qk//qgPWiqJbVvQcXAVCfE56oDGO4EQ==}
-    cpu: [arm64]
-    os: [darwin]
-
   '@rollup/rollup-darwin-arm64@4.68.8':
     resolution: {integrity: sha512-YmBUNjgm5bsjOByO+H1TFbuGZe+ZnHcYtPXYj9+L1cwTu/BG8zjuUzO2PH9KwS85P0UH+WJDSb+mQ2hqjp5uBQ==}
     cpu: [arm64]
@@ -6238,11 +5911,6 @@ packages:
   '@rollup/rollup-darwin-arm64@4.70.0':
     resolution: {integrity: sha512-/8jE9aOrnKICUKETafMILaZAlwUVCrBzjpBQdyAnvc8iqq+u/OEtb4MAOImvbWX6d8sa+DZmXcvCKFdaJC2Fww==}
     cpu: [arm64]
-    os: [darwin]
-
-  '@rollup/rollup-darwin-x64@4.64.12':
-    resolution: {integrity: sha512-BmATib8swSMAagWNIfDZMnb+k34RXR4bbGOUfZgK8lLlniuMyVoSDDXCOGkdhtUmBXL4aygDh7bhjQ+TmhTvIw==}
-    cpu: [x64]
     os: [darwin]
 
   '@rollup/rollup-darwin-x64@4.68.8':
@@ -6255,11 +5923,6 @@ packages:
     cpu: [x64]
     os: [darwin]
 
-  '@rollup/rollup-freebsd-arm64@4.64.12':
-    resolution: {integrity: sha512-GzrO0CiUq8vcAI/hYJuIcp6wNm3T3YhOpumYtf9Z3Fz+cfN1VESCVfy7EPcM3/m2K8l+Gn2U+4XtNZjwhUXctQ==}
-    cpu: [arm64]
-    os: [freebsd]
-
   '@rollup/rollup-freebsd-arm64@4.68.8':
     resolution: {integrity: sha512-WuBXScWJDaqPJKwVrotUe1sM9DHWMN937C23RClt0MVHVt7A1rBy285ZfZTLccPEVMxmGJMt2jvdHMOI33lrKA==}
     cpu: [arm64]
@@ -6268,11 +5931,6 @@ packages:
   '@rollup/rollup-freebsd-arm64@4.70.0':
     resolution: {integrity: sha512-DjzhXcE2UWhJzPIwA+mBhP/Xsj90TDbftn68bwgcFKk6XIpReE32KiEAq+PtjhLp0+E5OL5xe7e9Ildg6DaCxA==}
     cpu: [arm64]
-    os: [freebsd]
-
-  '@rollup/rollup-freebsd-x64@4.64.12':
-    resolution: {integrity: sha512-Dpta6gigm4o6SYioXtTkZBlGLA/Sl6OpzgLqY+51uafJE2blPejAtR1w82CVLPN+F9cvo1+/em92x/zcOgY0uQ==}
-    cpu: [x64]
     os: [freebsd]
 
   '@rollup/rollup-freebsd-x64@4.68.8':
@@ -6284,12 +5942,6 @@ packages:
     resolution: {integrity: sha512-CKyJSIxSvQnFvJy0R82iWc33FHG6TfwAa5Gi8Znk6cVaLE3v5jKlzGRPPWEGfShyp+Jn5ztw4DR3FcAePoYylw==}
     cpu: [x64]
     os: [freebsd]
-
-  '@rollup/rollup-linux-arm-gnueabihf@4.64.12':
-    resolution: {integrity: sha512-YpeDwQ5uFaogRvytNC8RK0keDO65kI5wNEhGSs+4GiJc3KHhxj4j5cnQh2nCu9ybJj6RP0/ycB6bkN0yFJ9I+w==}
-    cpu: [arm]
-    os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-arm-gnueabihf@4.68.8':
     resolution: {integrity: sha512-Qct0oLM1zGNbvqs1udQnuchg+Q9uHbkMcQqCfs3M7foNn7HvEkUypfFn9o5fklimUI5OF3A2nMknd4/vrEyeVg==}
@@ -6303,12 +5955,6 @@ packages:
     os: [linux]
     libc: [glibc]
 
-  '@rollup/rollup-linux-arm-musleabihf@4.64.12':
-    resolution: {integrity: sha512-LQrB3/sImIr1ycrlEyaApOLH1rAy8JV4/dH4eoK817aWATdcs4fESXz53/w72NwDnwPM5zEUpoL7socH4ZDnwA==}
-    cpu: [arm]
-    os: [linux]
-    libc: [musl]
-
   '@rollup/rollup-linux-arm-musleabihf@4.68.8':
     resolution: {integrity: sha512-xTH5vD+lW/5MU3kL/Op8RSSG/O9fxUQZuJcSBmmBeYem9uXYvCq6PDHx/oDSNeyLD/p4pGujG2PVI0R8MjAhSw==}
     cpu: [arm]
@@ -6320,12 +5966,6 @@ packages:
     cpu: [arm]
     os: [linux]
     libc: [musl]
-
-  '@rollup/rollup-linux-arm64-gnu@4.64.12':
-    resolution: {integrity: sha512-iAF2iYu9S4SBfNsb4k0ewNBjO83WxHEltIuKQBGMzEKFgrYfmJn+gatBDXR2t/0zJN0UW0kzR4rfvQ1UHzkZ1A==}
-    cpu: [arm64]
-    os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-arm64-gnu@4.68.8':
     resolution: {integrity: sha512-lPPStmynSHvwWpSrAsuemPFB+EWFObXjwz44EK4Hph47U6SBAk1Kehq5MkI7i8EYVjrXddaAV7YkJH8mX8QSZQ==}
@@ -6339,12 +5979,6 @@ packages:
     os: [linux]
     libc: [glibc]
 
-  '@rollup/rollup-linux-arm64-musl@4.64.12':
-    resolution: {integrity: sha512-0MQdRtdbirJCXPIVeW/hd/LXLR8Qz96pc+2EBptuuV5q/zSGOzND7SZt8gBTE58NC9cUG/8UxcUXQiKRZ2WzzA==}
-    cpu: [arm64]
-    os: [linux]
-    libc: [musl]
-
   '@rollup/rollup-linux-arm64-musl@4.68.8':
     resolution: {integrity: sha512-kZkvIYAihM6l6M+giSUHayDDf/JL+TYR5bYWiAX7/jUFWvMkMmysA4GV2F0HOsXQNEyctW3x1xLjww1GqW7Q1w==}
     cpu: [arm64]
@@ -6356,12 +5990,6 @@ packages:
     cpu: [arm64]
     os: [linux]
     libc: [musl]
-
-  '@rollup/rollup-linux-loong64-gnu@4.64.12':
-    resolution: {integrity: sha512-yGDEwn0AGnrY/KCz2oY8R9KKNiQnTcwNuCWXeSXF0VLxXzlqoCgaS5QHsf1lbQvKWwPuN2Czkjk1wXRCBONTOQ==}
-    cpu: [loong64]
-    os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-loong64-gnu@4.68.8':
     resolution: {integrity: sha512-XZKLEIY977OJr6zUtK6nlQcLXme34c8HqVp3+WmKQxKVN6Nj+b9qE3ZHWIDHXznHJsGl2AsaMOgB0GL0fkZGUg==}
@@ -6375,12 +6003,6 @@ packages:
     os: [linux]
     libc: [glibc]
 
-  '@rollup/rollup-linux-loong64-musl@4.64.12':
-    resolution: {integrity: sha512-AjlbD0efZEhHaJ3bsNjxSFDoguNq6VZvC+FKGJGBCA+ZN7BrZq2TuuSWFa6AI8IpOeuvhp2LoYcP7jiZwmtU0Q==}
-    cpu: [loong64]
-    os: [linux]
-    libc: [musl]
-
   '@rollup/rollup-linux-loong64-musl@4.68.8':
     resolution: {integrity: sha512-+sN+Fj6F9suk8SkL6boIfXDmj9iJwSKPCTeCy8/pfTOHuzNX+duhTb9uyj6154oVK8Odl5zgL4DXRZzXjsRKcw==}
     cpu: [loong64]
@@ -6392,12 +6014,6 @@ packages:
     cpu: [loong64]
     os: [linux]
     libc: [musl]
-
-  '@rollup/rollup-linux-ppc64-gnu@4.64.12':
-    resolution: {integrity: sha512-sDW0CiPoUCEEUV25uBG5sJ2gKe75DJqLpj91m1eK1vKffywyY7v4i6q1450ZuR6QW4NArXg7JpbMGgKU8di3HQ==}
-    cpu: [ppc64]
-    os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-ppc64-gnu@4.68.8':
     resolution: {integrity: sha512-EBCu3uDFaGwSodUl+XR8yubvVFUkSo6QK9YAIOV1vljqntzTF2/mXLM6utgLaSGf/8oM+qEe8Ai0Jd4+tyMoIQ==}
@@ -6411,12 +6027,6 @@ packages:
     os: [linux]
     libc: [glibc]
 
-  '@rollup/rollup-linux-ppc64-musl@4.64.12':
-    resolution: {integrity: sha512-VTQYUhMjl8kv999VuYqScgv7P9cR9KuxI/6bkUsEa3bsswqG0+otFjuLZmJ1U+ffEP4IAz0jxOeV0DX6NRBhjg==}
-    cpu: [ppc64]
-    os: [linux]
-    libc: [musl]
-
   '@rollup/rollup-linux-ppc64-musl@4.68.8':
     resolution: {integrity: sha512-hRC0jWdsLBckCijx2wiUfk7zW1SqEW47yMsCNoDGmQfoqq0AjW+9UYZqxg3LTmG76PyHNdNGBSuspB3CqrhGIA==}
     cpu: [ppc64]
@@ -6428,12 +6038,6 @@ packages:
     cpu: [ppc64]
     os: [linux]
     libc: [musl]
-
-  '@rollup/rollup-linux-riscv64-gnu@4.64.12':
-    resolution: {integrity: sha512-ppsKwpSjNrzJ8hge3Z3uiCcoRgAAQk2tU7auy3MFF348ffWRldFPnWIT/a/enK7huijlTfnwn4DYpDoapEb45A==}
-    cpu: [riscv64]
-    os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-riscv64-gnu@4.68.8':
     resolution: {integrity: sha512-OZKrTRWyGnLITUTipbeXDdtb2dxQPyFk/Fbw9qER8pIvd2Ja9hHELkY0Fv5p9yYYkimqtzVhApKKXGv0cWGQGw==}
@@ -6447,12 +6051,6 @@ packages:
     os: [linux]
     libc: [glibc]
 
-  '@rollup/rollup-linux-riscv64-musl@4.64.12':
-    resolution: {integrity: sha512-Gc3cVRC1trFH+GFWWTsJz6YuD4u75fzr/q99jqQGimonN/zvN6Wecck5WGzllOHj+XYXHcq0Ibor0tanGjfI6A==}
-    cpu: [riscv64]
-    os: [linux]
-    libc: [musl]
-
   '@rollup/rollup-linux-riscv64-musl@4.68.8':
     resolution: {integrity: sha512-HmhSRSQ+dOeOntPfmYux4rCpOQLtsGbcGLQu4nm8ig3tuVqe/bKfDHorg36LKAqYq4X/nwFr79ImtaFHHsn4ug==}
     cpu: [riscv64]
@@ -6465,12 +6063,6 @@ packages:
     os: [linux]
     libc: [musl]
 
-  '@rollup/rollup-linux-s390x-gnu@4.64.12':
-    resolution: {integrity: sha512-pjmDTFStvwFE3shTeUDvSDiSp8/qAf5bQXejcEUDDavWz4jEhTIpCdpS06G0PEwSCSNK0Lngjz2v9l4hk3Z74A==}
-    cpu: [s390x]
-    os: [linux]
-    libc: [glibc]
-
   '@rollup/rollup-linux-s390x-gnu@4.68.8':
     resolution: {integrity: sha512-wk1Ci1hsMREaBELoKPSnzRAh1oUULI+8kfb2F5vVmTD2IcfR9AKMskCusizZhIAvojOtPZihPj4OdKy6ifZwhQ==}
     cpu: [s390x]
@@ -6480,12 +6072,6 @@ packages:
   '@rollup/rollup-linux-s390x-gnu@4.70.0':
     resolution: {integrity: sha512-zNXbjDyPVtiM+OhLZnBEw461kAGzO8CsxZZFtA3R3jNRcS2h7mRicnyk55q7opfmc4PtoRlx6sVXdgdmQvFVjQ==}
     cpu: [s390x]
-    os: [linux]
-    libc: [glibc]
-
-  '@rollup/rollup-linux-x64-gnu@4.64.12':
-    resolution: {integrity: sha512-mkbjxPqpR91u1JD7xY4aLZhr/Mqka4/RqGcG4WNGgN/lC1o7TzyCyqJoSJXp9qVVxMwpJGFlEF1VlERb+Ghw1Q==}
-    cpu: [x64]
     os: [linux]
     libc: [glibc]
 
@@ -6501,12 +6087,6 @@ packages:
     os: [linux]
     libc: [glibc]
 
-  '@rollup/rollup-linux-x64-musl@4.64.12':
-    resolution: {integrity: sha512-vIeut2LkuVc3gcsawLJPahNAzvzBcFRhu2O+yVb//BuQKz7PIItMF0piXRbN/lIDO3d68TSDd368Vg6YwgTybw==}
-    cpu: [x64]
-    os: [linux]
-    libc: [musl]
-
   '@rollup/rollup-linux-x64-musl@4.68.8':
     resolution: {integrity: sha512-7EGVL9rYRYQZe3UC8JQzfBN9rxk484Rfs4u/yGWumTYKUdJt6tmdP+0Y3qHvAvzJCQ+JQM5rSqZbVyrJARlGpA==}
     cpu: [x64]
@@ -6519,11 +6099,6 @@ packages:
     os: [linux]
     libc: [musl]
 
-  '@rollup/rollup-openbsd-x64@4.64.12':
-    resolution: {integrity: sha512-3Sx+D3r9oPkTdNUcPrIRM2Am+vzEV6VGWoImHG4ZVK2jJeOW+eDjLeTm6nvu/z/m0fiX2YmGLXIypblc336MXg==}
-    cpu: [x64]
-    os: [openbsd]
-
   '@rollup/rollup-openbsd-x64@4.68.8':
     resolution: {integrity: sha512-Umklz+QSGwKWQVlVrsMJrwFx1oNRYHgrxSGiZM8pJCMpzWnMDMinDhPILf0BvRXfA1QOArsDcs+AE7Jd6dQxvA==}
     cpu: [x64]
@@ -6533,11 +6108,6 @@ packages:
     resolution: {integrity: sha512-f/xN0d7KOwybHd+LJ7lABmQJj8K3TMYe84abAtFedKU4zEf4YKtTfmvoXoBdj0mUJNg8B4WAz5XFwHTMYxiP0Q==}
     cpu: [x64]
     os: [openbsd]
-
-  '@rollup/rollup-openharmony-arm64@4.64.12':
-    resolution: {integrity: sha512-Nn2xh0teFnl71EiiUrKvECWcdGXtWF8q0uGclYwXGVw6QClGAcME0/bJSGdK+xIvd6MLEKYmjkTUvCBV+7m5Kw==}
-    cpu: [arm64]
-    os: [openharmony]
 
   '@rollup/rollup-openharmony-arm64@4.68.8':
     resolution: {integrity: sha512-BlRp6uzQDK5rczAdaXQ8dlSIRFRlkDRBqpb8GGtv8iwZxQdOjoigdFU5t5dcxpnpU0caMoT9mH27MyAl4dWwKw==}
@@ -6549,11 +6119,6 @@ packages:
     cpu: [arm64]
     os: [openharmony]
 
-  '@rollup/rollup-win32-arm64-msvc@4.64.12':
-    resolution: {integrity: sha512-n1/0H9TS+kBa4xp6n9aV7yiynBNfmerjkj2nAMIfY0ZHv1zShWRXnsAuAPAH0sfEK4ZSMK+z24q2RjAPFLCN1w==}
-    cpu: [arm64]
-    os: [win32]
-
   '@rollup/rollup-win32-arm64-msvc@4.68.8':
     resolution: {integrity: sha512-Sc8Mkf/fVfcV0hBJNDRIM82BjS4kJn2Of0jP8dgQ+TodquxtCZ/5D6FgSsY3uN5IBmNi8Zrb/OHd60IEYKaw+Q==}
     cpu: [arm64]
@@ -6562,11 +6127,6 @@ packages:
   '@rollup/rollup-win32-arm64-msvc@4.70.0':
     resolution: {integrity: sha512-WkPg4vzUws5LV+o9jOHwAxNgHvUlER87LLzjJTIs1cjDMedNLDr7t10SK3FzY6c+MkV9EttBlPNas1CFiDPF7Q==}
     cpu: [arm64]
-    os: [win32]
-
-  '@rollup/rollup-win32-ia32-msvc@4.64.12':
-    resolution: {integrity: sha512-AdlDbQpsLfGlsHr1NfLZFtdnvxCKNp9TwlYVYExs8JJLWjLafUQEKJk0r9zUbmU57mw9nglMEvzqPHuLWYmaKw==}
-    cpu: [ia32]
     os: [win32]
 
   '@rollup/rollup-win32-ia32-msvc@4.68.8':
@@ -6579,11 +6139,6 @@ packages:
     cpu: [ia32]
     os: [win32]
 
-  '@rollup/rollup-win32-x64-gnu@4.64.12':
-    resolution: {integrity: sha512-u5SSUJBHod51UamjkigSr+JPre6xMy5vaWTTV2K0SnFG4RuKyYpf66dTSLFKX2cwaldpwyBurXPUCxq8riQMEg==}
-    cpu: [x64]
-    os: [win32]
-
   '@rollup/rollup-win32-x64-gnu@4.68.8':
     resolution: {integrity: sha512-63dWiHgvpWcienfdr465lT3SIn4u3535vbDfaLKhSn0F2KJ06bbcUsewDGJZUPZCbJ67qESrPDhb85UnWdb5ew==}
     cpu: [x64]
@@ -6591,11 +6146,6 @@ packages:
 
   '@rollup/rollup-win32-x64-gnu@4.70.0':
     resolution: {integrity: sha512-oKaMayyw9uPCMepkkX86Czsi6vIIxcR97LaHbquMj/ZyofuIzZh9775SKrZ2qlOv1GaWn26xVMjY6UTDaNRWyw==}
-    cpu: [x64]
-    os: [win32]
-
-  '@rollup/rollup-win32-x64-msvc@4.64.12':
-    resolution: {integrity: sha512-j5rXD4R/4DM5+V991AA9xOnG2Rwu2g3p5TPgu1Eu7apju0NUrLl+Bn/KpWc6wYJtlXqzwz1r+LNV1JeBU4VGvw==}
     cpu: [x64]
     os: [win32]
 
@@ -6905,9 +6455,6 @@ packages:
 
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
-
-  '@types/estree@1.0.9':
-    resolution: {integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==}
 
   '@types/hast@3.0.5':
     resolution: {integrity: sha512-rp/ezSWaD1m44dPKICGhiskI13nVr7qTloFwDa/IYkhhf5nzwP+zIQcIJh3WIFSBOy/H1PzB40jPjMDksN4F+g==}
@@ -7467,13 +7014,6 @@ packages:
   auto-console-group@1.3.0:
     resolution: {integrity: sha512-W/G5jy1ZPeVYPyqOVGND7EjbzrsLgRD3s+1QegXfJ7bYlphFxjqG60rviFXWw0d2YCj0Clc7hU5/nTqrBEhBIw==}
 
-  autoprefixer@10.6.1:
-    resolution: {integrity: sha512-cL1Qz6ADZhcEbny/8HPfe99J6HhNoYtpX2LFLIbhgGE7Q1hlQVkYFdetDN7Id3KiQxhDrHwzlHr/YQCnZ8+xSA==}
-    engines: {node: ^10 || ^12 || >=14}
-    hasBin: true
-    peerDependencies:
-      postcss: '>=8.4.31'
-
   autoprefixer@10.7.0:
     resolution: {integrity: sha512-M4rWhYFPp8YSAfqLDT/wRN9trfe/Z/aZLPxrLQJUQRTPrChss2T+hmgaV5770J52bLuGOMzt6Hjl8tEb6YWv5Q==}
     engines: {node: ^10 || ^12 || >=14}
@@ -7662,9 +7202,6 @@ packages:
 
   boolbase@1.0.0:
     resolution: {integrity: sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==}
-
-  bowser@2.14.1:
-    resolution: {integrity: sha512-tzPjzCxygAKWFOJP011oxFHs57HzIhOEracIgAePE4pqB3LikALKnSzUyU4MGs9/iCEUuHlAJTjTc5M+u7YEGg==}
 
   bowser@2.15.1:
     resolution: {integrity: sha512-ma47ABeUiTsmG4McKDtGCgQSiTCatM97Mlbn13K42N1kPSFE14oN3WFMjtyL4KubhGvQTqYheKl4Qx2bJtMXLQ==}
@@ -8020,10 +7557,6 @@ packages:
   commander@14.0.3:
     resolution: {integrity: sha512-H+y0Jo/T1RZ9qPP4Eh1pkcQcLRglraJaSLoyOtHxu6AapkjWVCy2Sit1QQ4x3Dng8qDlSsZEet7g5Pq06MvTgw==}
     engines: {node: '>=20'}
-
-  commander@15.0.0:
-    resolution: {integrity: sha512-z67u4ZhzCL/Tydu1lJARtEZYWbWaN7oYLHbsuzocr6y4N6WZAagG3RQ4FW61V1/0+jImpj293XfrcYnd1qxtPg==}
-    engines: {node: '>=22.12.0'}
 
   commander@15.1.0:
     resolution: {integrity: sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==}
@@ -9077,9 +8610,6 @@ packages:
 
   fn.name@1.1.0:
     resolution: {integrity: sha512-GRnmB5gPyJpAhTQdSZTSp9uaPSvl09KoYcMQtsB9rQoOmzs9dH6ffeccH+Z+cv6P68Hu5bC6JjRh4Ah/mHSNRw==}
-
-  focus-trap@8.2.3:
-    resolution: {integrity: sha512-LTNHZwcFM7bSdU1cG1ExoaTEzoGmdjw+EzDotolZmLTCbm0ll2k6J3NL+WfqP14nGLxAp+XDJgwlT2DtNhcukA==}
 
   focus-trap@8.2.6:
     resolution: {integrity: sha512-4V7uTf/7Ax3ynfbey6K3o8NOfIz+go9atKNtFU+KCP5NWhyvn2M/Qk4HY+9kOi8NWujpglRGe0y6G3r/L5M/Pw==}
@@ -11868,19 +11398,6 @@ packages:
   rollup-plugin-svg@2.0.0:
     resolution: {integrity: sha512-DmE7dSQHo1SC5L2uH2qul3Mjyd5oV6U1aVVkyvTLX/mUsRink7f1b1zaIm+32GEBA6EHu8H/JJi3DdWqM53ySQ==}
 
-  rollup-plugin-visualizer@7.1.1:
-    resolution: {integrity: sha512-ThaGiHTU8XW02OkK80TrTHATraJmM9OAduU4otal+7gyXLpYEtmGBLfx5kW+EHvvLwn03YGW2NnwKUIqsYlJAA==}
-    engines: {node: '>=22'}
-    hasBin: true
-    peerDependencies:
-      rolldown: 1.x || ^1.0.0-beta || ^1.0.0-rc
-      rollup: 2.x || 3.x || 4.x
-    peerDependenciesMeta:
-      rolldown:
-        optional: true
-      rollup:
-        optional: true
-
   rollup-plugin-visualizer@7.1.3:
     resolution: {integrity: sha512-P7G0p9RowDd0ahXXBtx4MOHlSVzclyW5pDeZ2Z0HensWSI9vJdu2bqdZDsD375g+0AxND8VJzWYuKD9yH38etw==}
     engines: {node: '>=22'}
@@ -11900,11 +11417,6 @@ packages:
   rollup@2.80.0:
     resolution: {integrity: sha512-cIFJOD1DESzpjOBl763Kp1AH7UE/0fcdHe6rZXUdQ9c50uvgigvW97u3IcSeBwOkgqL/PXPBktBCh0KEu5L8XQ==}
     engines: {node: '>=10.0.0'}
-    hasBin: true
-
-  rollup@4.64.12:
-    resolution: {integrity: sha512-GhAu8ZglZ61VWSX/ZW3K/qkazgURBIQL0/Yy51QsS8DPyebR5Cf/Z2PANJFpTU0aVZ9byJcyqR6xvBbkXhdGYQ==}
-    engines: {node: '>=18.0.0', npm: '>=8.0.0'}
     hasBin: true
 
   rollup@4.68.8:
@@ -11969,11 +11481,6 @@ packages:
 
   safer-buffer@2.1.2:
     resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
-
-  sass@1.105.2:
-    resolution: {integrity: sha512-KxW6ZKZiBKWK3ziQ4YZ3cpqo8/1TlHXE8t9nBNvGDZFoBFbk2MD7RacxYFs8zy8hzeFwpFYkVyAhboi47uYPEQ==}
-    engines: {node: '>=20.19.0'}
-    hasBin: true
 
   sass@1.108.2:
     resolution: {integrity: sha512-kugK8djotnG9HQRPTOf36asKYlxg8rWWsNLYHOgWDIVOiZQqlRfKBgF4XXM6kfw146kIDMvm57B4GIkvDSyTzA==}
@@ -14247,133 +13754,12 @@ snapshots:
     dependencies:
       '@stencil/core': 2.22.3
 
-  '@ecl/accordion@5.4.0':
-    dependencies:
-      '@ecl/icon': 5.4.0
-
-  '@ecl/add-to-calendar@5.4.0':
-    dependencies:
-      '@ecl/icon': 5.4.0
-
-  '@ecl/animated-numbers@5.4.0':
-    dependencies:
-      '@ecl/icon': 5.4.0
-      '@ecl/link': 5.4.0
-
-  '@ecl/banner@5.4.0':
-    dependencies:
-      '@ecl/button': 5.4.0
-      '@ecl/dom-utils': 5.4.0
-      '@ecl/event-manager': 5.4.0
-      '@ecl/link': 5.4.0
-      '@ecl/picture': 5.4.0
-      '@ecl/video': 5.4.0
-
-  '@ecl/blockquote@5.4.0':
-    dependencies:
-      '@ecl/picture': 5.4.0
-
-  '@ecl/breadcrumb@5.4.0':
-    dependencies:
-      '@ecl/button': 5.4.0
-      '@ecl/dom-utils': 5.4.0
-      '@ecl/icon': 5.4.0
-      '@ecl/link': 5.4.0
-
-  '@ecl/builder@5.4.0(@types/babel__core@7.20.5)(debug@4.4.3(supports-color@10.2.2))(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.4.0)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 7.29.7(supports-color@10.2.2)
-      '@babel/eslint-parser': 7.29.9(@babel/core@7.29.7(supports-color@10.2.2))(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))
-      '@babel/plugin-transform-runtime': 7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)
-      '@babel/preset-env': 7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)
-      '@babel/runtime': 7.29.7
-      '@rollup/plugin-babel': 7.1.0(@babel/core@7.29.7(supports-color@10.2.2))(@types/babel__core@7.20.5)(rollup@4.64.12)(supports-color@10.2.2)
-      '@rollup/plugin-commonjs': 29.0.3(rollup@4.64.12)
-      '@rollup/plugin-node-resolve': 16.0.3(rollup@4.64.12)
-      '@rollup/plugin-replace': 6.0.3(rollup@4.64.12)
-      '@rollup/plugin-terser': 1.0.0(rollup@4.64.12)
-      autoprefixer: 10.6.1(postcss@8.5.34)
-      browser-sync: 3.0.4(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
-      browserslist: 4.29.6
-      commander: 15.0.0
-      cssnano: 7.1.7(postcss@8.5.34)
-      fs-extra: 11.4.1
-      globby: 14.1.0
-      postcss: 8.5.34
-      postcss-banner: 4.0.1
-      postcss-input-range: 6.0.0(postcss@8.5.34)
-      rollup: 4.64.12
-      rollup-plugin-external-globals: 0.13.0(rollup@4.64.12)
-      rollup-plugin-svg: 2.0.0
-      rollup-plugin-visualizer: 7.1.1(rolldown@1.4.0)(rollup@4.64.12)
-      sass: 1.105.2
-    transitivePeerDependencies:
-      - '@types/babel__core'
-      - bufferutil
-      - debug
-      - eslint
-      - rolldown
-      - supports-color
-      - utf-8-validate
-
   '@ecl/button@5.1.0':
     dependencies:
       '@ecl/icon': 5.1.0
       '@ecl/indicator': 5.1.0
 
-  '@ecl/button@5.4.0':
-    dependencies:
-      '@ecl/icon': 5.4.0
-      '@ecl/indicator': 5.4.0
-
-  '@ecl/card@5.4.0':
-    dependencies:
-      '@ecl/content-block': 5.4.0
-      '@ecl/picture': 5.4.0
-
-  '@ecl/carousel@5.4.0':
-    dependencies:
-      '@ecl/banner': 5.4.0
-      '@ecl/button': 5.4.0
-
-  '@ecl/category-filter@5.4.0':
-    dependencies:
-      '@ecl/dom-utils': 5.4.0
-      '@ecl/icon': 5.4.0
-
-  '@ecl/checkbox@5.4.0':
-    dependencies:
-      '@ecl/icon': 5.4.0
-
-  '@ecl/color-modes@5.4.0': {}
-
-  '@ecl/content-block@5.4.0':
-    dependencies:
-      '@ecl/description-list': 5.4.0
-      '@ecl/dom-utils': 5.4.0
-      '@ecl/icon': 5.4.0
-      '@ecl/label': 5.4.0
-      '@ecl/link': 5.4.0
-
-  '@ecl/content-item@5.4.0':
-    dependencies:
-      '@ecl/content-block': 5.4.0
-      '@ecl/date-block': 5.4.0
-      '@ecl/picture': 5.4.0
-
-  '@ecl/date-block@5.4.0': {}
-
-  '@ecl/datepicker@5.4.0': {}
-
-  '@ecl/description-list@5.4.0':
-    dependencies:
-      '@ecl/dom-utils': 5.4.0
-      '@ecl/link': 5.4.0
-      '@ecl/tag': 5.4.0
-
   '@ecl/dom-utils@5.1.0': {}
-
-  '@ecl/dom-utils@5.4.0': {}
 
   '@ecl/etrans@5.1.0':
     dependencies:
@@ -14383,189 +13769,14 @@ snapshots:
 
   '@ecl/event-manager@5.1.0': {}
 
-  '@ecl/event-manager@5.4.0': {}
-
-  '@ecl/expandable@5.4.0':
-    dependencies:
-      '@ecl/button': 5.4.0
-      '@ecl/dom-utils': 5.4.0
-      '@ecl/event-manager': 5.4.0
-
-  '@ecl/fact-figures@5.4.0':
-    dependencies:
-      '@ecl/icon': 5.4.0
-      '@ecl/link': 5.4.0
-
-  '@ecl/featured-item@5.4.0':
-    dependencies:
-      '@ecl/link': 5.4.0
-      '@ecl/media-container': 5.4.0
-
-  '@ecl/file-upload@5.4.0':
-    dependencies:
-      '@ecl/dom-utils': 5.4.0
-      '@ecl/event-manager': 5.4.0
-
-  '@ecl/file@5.4.0':
-    dependencies:
-      '@ecl/button': 5.4.0
-      '@ecl/description-list': 5.4.0
-      '@ecl/dom-utils': 5.4.0
-      '@ecl/icon': 5.4.0
-      '@ecl/label': 5.4.0
-      '@ecl/link': 5.4.0
-      '@ecl/picture': 5.4.0
-
-  '@ecl/form-group@5.4.0(@types/babel__core@7.20.5)(debug@4.4.3(supports-color@10.2.2))(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.4.0)(supports-color@10.2.2)':
-    dependencies:
-      '@ecl/checkbox': 5.4.0
-      '@ecl/datepicker': 5.4.0
-      '@ecl/file-upload': 5.4.0
-      '@ecl/icon': 5.4.0
-      '@ecl/radio': 5.4.0
-      '@ecl/range': 5.4.0
-      '@ecl/rating-field': 5.4.0
-      '@ecl/select': 5.4.0(@types/babel__core@7.20.5)(debug@4.4.3(supports-color@10.2.2))(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.4.0)(supports-color@10.2.2)
-      '@ecl/text-area': 5.4.0
-      '@ecl/text-input': 5.4.0
-    transitivePeerDependencies:
-      - '@types/babel__core'
-      - bufferutil
-      - debug
-      - eslint
-      - rolldown
-      - supports-color
-      - utf-8-validate
-
-  '@ecl/gallery@5.4.0':
-    dependencies:
-      '@ecl/button': 5.4.0
-      '@ecl/dom-utils': 5.4.0
-      '@ecl/icon': 5.4.0
-      '@ecl/link': 5.4.0
-      '@ecl/picture': 5.4.0
-      '@ecl/video': 5.4.0
-      focus-trap: 8.2.3
-
-  '@ecl/grid@5.4.0': {}
-
-  '@ecl/highlight-box@5.4.0':
-    dependencies:
-      '@ecl/icon': 5.4.0
-
-  '@ecl/highlighted-search@5.4.0(@types/babel__core@7.20.5)(debug@4.4.3(supports-color@10.2.2))(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.4.0)(supports-color@10.2.2)':
-    dependencies:
-      '@ecl/button': 5.4.0
-      '@ecl/form-group': 5.4.0(@types/babel__core@7.20.5)(debug@4.4.3(supports-color@10.2.2))(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.4.0)(supports-color@10.2.2)
-      '@ecl/icon': 5.4.0
-      '@ecl/tag': 5.4.0
-    transitivePeerDependencies:
-      - '@types/babel__core'
-      - bufferutil
-      - debug
-      - eslint
-      - rolldown
-      - supports-color
-      - utf-8-validate
-
   '@ecl/icon@5.1.0': {}
 
-  '@ecl/icon@5.4.0': {}
-
   '@ecl/indicator@5.1.0': {}
-
-  '@ecl/indicator@5.4.0': {}
-
-  '@ecl/inpage-navigation@5.4.0':
-    dependencies:
-      '@ecl/dom-utils': 5.4.0
-      '@ecl/event-manager': 5.4.0
-      '@ecl/icon': 5.4.0
-      '@ecl/link': 5.4.0
-      gumshoejs: 5.1.2
-      stickyfilljs: 2.1.0
-
-  '@ecl/label@5.4.0': {}
-
-  '@ecl/layout-form@5.4.0':
-    dependencies:
-      '@ecl/grid': 5.4.0
-
-  '@ecl/layout-wrapper@5.4.0':
-    dependencies:
-      '@ecl/card': 5.4.0
-      '@ecl/content-item': 5.4.0
-      '@ecl/file': 5.4.0
-      '@ecl/link': 5.4.0
-      '@ecl/list-illustration': 5.4.0
-      '@ecl/navigation-list': 5.4.0
 
   '@ecl/link@5.1.0':
     dependencies:
       '@ecl/icon': 5.1.0
       '@ecl/indicator': 5.1.0
-
-  '@ecl/link@5.4.0':
-    dependencies:
-      '@ecl/icon': 5.4.0
-      '@ecl/indicator': 5.4.0
-
-  '@ecl/list-illustration@5.4.0':
-    dependencies:
-      '@ecl/icon': 5.4.0
-      '@ecl/picture': 5.4.0
-
-  '@ecl/media-container@5.4.0':
-    dependencies:
-      '@ecl/button': 5.4.0
-      '@ecl/dom-utils': 5.4.0
-      '@ecl/event-manager': 5.4.0
-      '@ecl/expandable': 5.4.0
-      '@ecl/picture': 5.4.0
-      '@ecl/video': 5.4.0
-
-  '@ecl/mega-menu@5.4.0':
-    dependencies:
-      '@ecl/button': 5.4.0
-      '@ecl/dom-utils': 5.4.0
-      '@ecl/event-manager': 5.4.0
-      '@ecl/link': 5.4.0
-      '@ecl/picture': 5.4.0
-      focus-trap: 8.2.3
-
-  '@ecl/menu@5.4.0':
-    dependencies:
-      '@ecl/button': 5.4.0
-      '@ecl/dom-utils': 5.4.0
-      '@ecl/event-manager': 5.4.0
-      '@ecl/link': 5.4.0
-      bowser: 2.14.1
-      focus-trap: 8.2.3
-
-  '@ecl/mixins-color@5.4.0': {}
-
-  '@ecl/mixins-typography@5.4.0':
-    dependencies:
-      '@ecl/grid': 5.4.0
-
-  '@ecl/modal@5.4.0':
-    dependencies:
-      '@ecl/button': 5.4.0
-      '@ecl/dom-utils': 5.4.0
-      '@ecl/icon': 5.4.0
-      focus-trap: 8.2.3
-
-  '@ecl/navigation-list@5.4.0':
-    dependencies:
-      '@ecl/content-block': 5.4.0
-      '@ecl/picture': 5.4.0
-
-  '@ecl/news-ticker@5.4.0':
-    dependencies:
-      '@ecl/button': 5.4.0
-      '@ecl/icon': 5.4.0
-      '@ecl/link': 5.4.0
-      '@ecl/slider': 5.4.0
 
   '@ecl/notification@5.1.0':
     dependencies:
@@ -14575,363 +13786,11 @@ snapshots:
       '@ecl/icon': 5.1.0
       '@ecl/link': 5.1.0
 
-  '@ecl/notification@5.4.0':
-    dependencies:
-      '@ecl/button': 5.4.0
-      '@ecl/dom-utils': 5.4.0
-      '@ecl/event-manager': 5.4.0
-      '@ecl/icon': 5.4.0
-      '@ecl/link': 5.4.0
-
-  '@ecl/ordered-list@5.4.0': {}
-
-  '@ecl/page-header@5.4.0':
-    dependencies:
-      '@ecl/breadcrumb': 5.4.0
-      '@ecl/button': 5.4.0
-      '@ecl/dom-utils': 5.4.0
-      '@ecl/event-manager': 5.4.0
-      '@ecl/icon': 5.4.0
-      '@ecl/picture': 5.4.0
-
-  '@ecl/page-information@5.4.0': {}
-
-  '@ecl/page-summary@5.4.0':
-    dependencies:
-      '@ecl/icon': 5.4.0
-
-  '@ecl/pagination@5.4.0':
-    dependencies:
-      '@ecl/link': 5.4.0
-
-  '@ecl/picture@5.4.0': {}
-
-  '@ecl/popover@5.4.0':
-    dependencies:
-      '@ecl/button': 5.4.0
-      '@ecl/dom-utils': 5.4.0
-      '@ecl/event-manager': 5.4.0
-      '@ecl/link': 5.4.0
-
-  '@ecl/preset-ec@5.4.0(@types/babel__core@7.20.5)(debug@4.4.3(supports-color@10.2.2))(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.4.0)(supports-color@10.2.2)':
-    dependencies:
-      '@ecl/accordion': 5.4.0
-      '@ecl/add-to-calendar': 5.4.0
-      '@ecl/animated-numbers': 5.4.0
-      '@ecl/banner': 5.4.0
-      '@ecl/blockquote': 5.4.0
-      '@ecl/breadcrumb': 5.4.0
-      '@ecl/button': 5.4.0
-      '@ecl/card': 5.4.0
-      '@ecl/carousel': 5.4.0
-      '@ecl/category-filter': 5.4.0
-      '@ecl/checkbox': 5.4.0
-      '@ecl/color-modes': 5.4.0
-      '@ecl/content-block': 5.4.0
-      '@ecl/content-item': 5.4.0
-      '@ecl/date-block': 5.4.0
-      '@ecl/datepicker': 5.4.0
-      '@ecl/description-list': 5.4.0
-      '@ecl/dom-utils': 5.4.0
-      '@ecl/expandable': 5.4.0
-      '@ecl/fact-figures': 5.4.0
-      '@ecl/featured-item': 5.4.0
-      '@ecl/file': 5.4.0
-      '@ecl/file-upload': 5.4.0
-      '@ecl/form-group': 5.4.0(@types/babel__core@7.20.5)(debug@4.4.3(supports-color@10.2.2))(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.4.0)(supports-color@10.2.2)
-      '@ecl/gallery': 5.4.0
-      '@ecl/grid': 5.4.0
-      '@ecl/highlight-box': 5.4.0
-      '@ecl/highlighted-search': 5.4.0(@types/babel__core@7.20.5)(debug@4.4.3(supports-color@10.2.2))(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.4.0)(supports-color@10.2.2)
-      '@ecl/icon': 5.4.0
-      '@ecl/indicator': 5.4.0
-      '@ecl/inpage-navigation': 5.4.0
-      '@ecl/label': 5.4.0
-      '@ecl/layout-form': 5.4.0
-      '@ecl/layout-wrapper': 5.4.0
-      '@ecl/link': 5.4.0
-      '@ecl/list-illustration': 5.4.0
-      '@ecl/media-container': 5.4.0
-      '@ecl/mega-menu': 5.4.0
-      '@ecl/menu': 5.4.0
-      '@ecl/mixins-color': 5.4.0
-      '@ecl/mixins-typography': 5.4.0
-      '@ecl/modal': 5.4.0
-      '@ecl/navigation-list': 5.4.0
-      '@ecl/news-ticker': 5.4.0
-      '@ecl/notification': 5.4.0
-      '@ecl/ordered-list': 5.4.0
-      '@ecl/page-header': 5.4.0
-      '@ecl/page-information': 5.4.0
-      '@ecl/page-summary': 5.4.0
-      '@ecl/pagination': 5.4.0
-      '@ecl/picture': 5.4.0
-      '@ecl/popover': 5.4.0
-      '@ecl/quiz': 5.4.0
-      '@ecl/radio': 5.4.0
-      '@ecl/range': 5.4.0
-      '@ecl/rating-field': 5.4.0
-      '@ecl/search-form': 5.4.0(@types/babel__core@7.20.5)(debug@4.4.3(supports-color@10.2.2))(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.4.0)(supports-color@10.2.2)
-      '@ecl/select': 5.4.0(@types/babel__core@7.20.5)(debug@4.4.3(supports-color@10.2.2))(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.4.0)(supports-color@10.2.2)
-      '@ecl/separator': 5.4.0
-      '@ecl/site-footer': 5.4.0
-      '@ecl/site-header': 5.4.0(@types/babel__core@7.20.5)(debug@4.4.3(supports-color@10.2.2))(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.4.0)(supports-color@10.2.2)
-      '@ecl/skip-link': 5.4.0
-      '@ecl/slider': 5.4.0
-      '@ecl/slogan-ticker': 5.4.0
-      '@ecl/social-media-follow': 5.4.0
-      '@ecl/spinner': 5.4.0
-      '@ecl/splash-page': 5.4.0
-      '@ecl/spotlight': 5.4.0
-      '@ecl/story-card': 5.4.0
-      '@ecl/table': 5.4.0(@types/babel__core@7.20.5)(debug@4.4.3(supports-color@10.2.2))(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.4.0)(supports-color@10.2.2)
-      '@ecl/tabs': 5.4.0
-      '@ecl/tag': 5.4.0
-      '@ecl/text-area': 5.4.0
-      '@ecl/text-input': 5.4.0
-      '@ecl/text-media': 5.4.0
-      '@ecl/theme-ec': 5.4.0
-      '@ecl/timeline': 5.4.0
-      '@ecl/tooltip': 5.4.0
-      '@ecl/unordered-list': 5.4.0
-      '@ecl/utility-background': 5.4.0
-      '@ecl/utility-border': 5.4.0
-      '@ecl/utility-clearfix': 5.4.0
-      '@ecl/utility-dimension': 5.4.0
-      '@ecl/utility-disablescroll': 5.4.0
-      '@ecl/utility-display': 5.4.0
-      '@ecl/utility-flex': 5.4.0
-      '@ecl/utility-float': 5.4.0
-      '@ecl/utility-media': 5.4.0
-      '@ecl/utility-print': 5.4.0
-      '@ecl/utility-screen-reader': 5.4.0
-      '@ecl/utility-shadow': 5.4.0
-      '@ecl/utility-spacing': 5.4.0
-      '@ecl/utility-typography': 5.4.0
-      '@ecl/utility-z-index': 5.4.0
-      '@ecl/video': 5.4.0
-      normalize.css: 8.0.1
-    transitivePeerDependencies:
-      - '@types/babel__core'
-      - bufferutil
-      - debug
-      - eslint
-      - rolldown
-      - supports-color
-      - utf-8-validate
-
-  '@ecl/quiz@5.4.0':
-    dependencies:
-      '@ecl/dom-utils': 5.4.0
-      '@ecl/event-manager': 5.4.0
-      '@ecl/slider': 5.4.0
-      embla-carousel: 9.0.0-rc04
-      embla-carousel-accessibility: 9.0.0-rc04(embla-carousel@9.0.0-rc04)
-
-  '@ecl/radio@5.4.0': {}
-
-  '@ecl/range@5.4.0':
-    dependencies:
-      '@ecl/dom-utils': 5.4.0
-
-  '@ecl/rating-field@5.4.0':
-    dependencies:
-      '@ecl/icon': 5.4.0
-
   '@ecl/resources-ec-social-icons@5.0.0-alpha.10': {}
 
   '@ecl/resources-flag-icons@5.0.0-alpha.10': {}
 
   '@ecl/resources-social-media-icons@5.0.0-alpha.10': {}
-
-  '@ecl/search-form@5.4.0(@types/babel__core@7.20.5)(debug@4.4.3(supports-color@10.2.2))(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.4.0)(supports-color@10.2.2)':
-    dependencies:
-      '@ecl/button': 5.4.0
-      '@ecl/form-group': 5.4.0(@types/babel__core@7.20.5)(debug@4.4.3(supports-color@10.2.2))(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.4.0)(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - '@types/babel__core'
-      - bufferutil
-      - debug
-      - eslint
-      - rolldown
-      - supports-color
-      - utf-8-validate
-
-  '@ecl/select@5.4.0(@types/babel__core@7.20.5)(debug@4.4.3(supports-color@10.2.2))(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.4.0)(supports-color@10.2.2)':
-    dependencies:
-      '@ecl/builder': 5.4.0(@types/babel__core@7.20.5)(debug@4.4.3(supports-color@10.2.2))(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.4.0)(supports-color@10.2.2)
-      '@ecl/button': 5.4.0
-      '@ecl/dom-utils': 5.4.0
-      '@ecl/event-manager': 5.4.0
-    transitivePeerDependencies:
-      - '@types/babel__core'
-      - bufferutil
-      - debug
-      - eslint
-      - rolldown
-      - supports-color
-      - utf-8-validate
-
-  '@ecl/separator@5.4.0': {}
-
-  '@ecl/site-footer@5.4.0':
-    dependencies:
-      '@ecl/link': 5.4.0
-      '@ecl/picture': 5.4.0
-      '@ecl/social-media-follow': 5.4.0
-
-  '@ecl/site-header@5.4.0(@types/babel__core@7.20.5)(debug@4.4.3(supports-color@10.2.2))(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.4.0)(supports-color@10.2.2)':
-    dependencies:
-      '@ecl/button': 5.4.0
-      '@ecl/dom-utils': 5.4.0
-      '@ecl/icon': 5.4.0
-      '@ecl/link': 5.4.0
-      '@ecl/mega-menu': 5.4.0
-      '@ecl/menu': 5.4.0
-      '@ecl/notification': 5.4.0
-      '@ecl/picture': 5.4.0
-      '@ecl/search-form': 5.4.0(@types/babel__core@7.20.5)(debug@4.4.3(supports-color@10.2.2))(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.4.0)(supports-color@10.2.2)
-      focus-trap: 8.2.3
-    transitivePeerDependencies:
-      - '@types/babel__core'
-      - bufferutil
-      - debug
-      - eslint
-      - rolldown
-      - supports-color
-      - utf-8-validate
-
-  '@ecl/skip-link@5.4.0':
-    dependencies:
-      '@ecl/link': 5.4.0
-
-  '@ecl/slider@5.4.0':
-    dependencies:
-      '@ecl/button': 5.4.0
-
-  '@ecl/slogan-ticker@5.4.0':
-    dependencies:
-      '@ecl/button': 5.4.0
-      '@ecl/dom-utils': 5.4.0
-      embla-carousel: 9.0.0-rc04
-      embla-carousel-auto-scroll: 9.0.0-rc04(embla-carousel@9.0.0-rc04)
-
-  '@ecl/social-media-follow@5.4.0':
-    dependencies:
-      '@ecl/link': 5.4.0
-
-  '@ecl/spinner@5.4.0': {}
-
-  '@ecl/splash-page@5.4.0':
-    dependencies:
-      '@ecl/link': 5.4.0
-      '@ecl/picture': 5.4.0
-
-  '@ecl/spotlight@5.4.0':
-    dependencies:
-      '@ecl/picture': 5.4.0
-
-  '@ecl/story-card@5.4.0':
-    dependencies:
-      '@ecl/slider': 5.4.0
-
-  '@ecl/table@5.4.0(@types/babel__core@7.20.5)(debug@4.4.3(supports-color@10.2.2))(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.4.0)(supports-color@10.2.2)':
-    dependencies:
-      '@ecl/builder': 5.4.0(@types/babel__core@7.20.5)(debug@4.4.3(supports-color@10.2.2))(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))(rolldown@1.4.0)(supports-color@10.2.2)
-      '@ecl/dom-utils': 5.4.0
-    transitivePeerDependencies:
-      - '@types/babel__core'
-      - bufferutil
-      - debug
-      - eslint
-      - rolldown
-      - supports-color
-      - utf-8-validate
-
-  '@ecl/tabs@5.4.0':
-    dependencies:
-      '@ecl/button': 5.4.0
-      '@ecl/dom-utils': 5.4.0
-      '@ecl/event-manager': 5.4.0
-      '@ecl/link': 5.4.0
-      '@ecl/slider': 5.4.0
-      embla-carousel: 9.0.0-rc04
-
-  '@ecl/tag@5.4.0':
-    dependencies:
-      '@ecl/icon': 5.4.0
-
-  '@ecl/text-area@5.4.0': {}
-
-  '@ecl/text-input@5.4.0': {}
-
-  '@ecl/text-media@5.4.0':
-    dependencies:
-      '@ecl/link': 5.4.0
-      '@ecl/media-container': 5.4.0
-      '@ecl/mixins-typography': 5.4.0
-      '@ecl/picture': 5.4.0
-
-  '@ecl/theme-ec@5.4.0': {}
-
-  '@ecl/timeline@5.4.0':
-    dependencies:
-      '@ecl/button': 5.4.0
-      '@ecl/dom-utils': 5.4.0
-
-  '@ecl/tooltip@5.4.0':
-    dependencies:
-      '@ecl/dom-utils': 5.4.0
-
-  '@ecl/unordered-list@5.4.0': {}
-
-  '@ecl/utility-background@5.4.0':
-    dependencies:
-      '@ecl/mixins-color': 5.4.0
-
-  '@ecl/utility-border@5.4.0':
-    dependencies:
-      '@ecl/mixins-color': 5.4.0
-
-  '@ecl/utility-clearfix@5.4.0': {}
-
-  '@ecl/utility-dimension@5.4.0': {}
-
-  '@ecl/utility-disablescroll@5.4.0': {}
-
-  '@ecl/utility-display@5.4.0':
-    dependencies:
-      '@ecl/grid': 5.4.0
-
-  '@ecl/utility-flex@5.4.0':
-    dependencies:
-      '@ecl/grid': 5.4.0
-
-  '@ecl/utility-float@5.4.0': {}
-
-  '@ecl/utility-media@5.4.0':
-    dependencies:
-      '@ecl/grid': 5.4.0
-
-  '@ecl/utility-print@5.4.0': {}
-
-  '@ecl/utility-screen-reader@5.4.0': {}
-
-  '@ecl/utility-shadow@5.4.0': {}
-
-  '@ecl/utility-spacing@5.4.0':
-    dependencies:
-      '@ecl/grid': 5.4.0
-
-  '@ecl/utility-typography@5.4.0':
-    dependencies:
-      '@ecl/grid': 5.4.0
-      '@ecl/mixins-color': 5.4.0
-      '@ecl/mixins-typography': 5.4.0
-
-  '@ecl/utility-z-index@5.4.0': {}
-
-  '@ecl/video@5.4.0': {}
 
   '@emnapi/core@1.11.0':
     dependencies:
@@ -15471,9 +14330,6 @@ snapshots:
       vfile: 6.0.3
     transitivePeerDependencies:
       - supports-color
-
-  '@napi-rs/lzma-linux-x64-gnu@1.5.1':
-    optional: true
 
   '@napi-rs/wasm-runtime@0.2.4':
     dependencies:
@@ -16073,18 +14929,6 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.1': {}
 
-  '@rollup/plugin-babel@7.1.0(@babel/core@7.29.7(supports-color@10.2.2))(@types/babel__core@7.20.5)(rollup@4.64.12)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 7.29.7(supports-color@10.2.2)
-      '@babel/helper-module-imports': 7.29.17(supports-color@10.2.2)
-      '@rollup/pluginutils': 5.6.0(rollup@4.64.12)
-      workerpool: 9.3.4
-    optionalDependencies:
-      '@types/babel__core': 7.20.5
-      rollup: 4.64.12
-    transitivePeerDependencies:
-      - supports-color
-
   '@rollup/plugin-babel@7.1.0(@babel/core@7.29.7(supports-color@10.2.2))(@types/babel__core@7.20.5)(rollup@4.68.8)(supports-color@10.2.2)':
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
@@ -16096,18 +14940,6 @@ snapshots:
       rollup: 4.68.8
     transitivePeerDependencies:
       - supports-color
-
-  '@rollup/plugin-commonjs@29.0.3(rollup@4.64.12)':
-    dependencies:
-      '@rollup/pluginutils': 5.6.0(rollup@4.64.12)
-      commondir: 1.0.1
-      estree-walker: 2.0.2
-      fdir: 6.5.0(picomatch@4.0.7)
-      is-reference: 1.2.1
-      magic-string: 0.30.21
-      picomatch: 4.0.7
-    optionalDependencies:
-      rollup: 4.64.12
 
   '@rollup/plugin-commonjs@29.0.3(rollup@4.68.8)':
     dependencies:
@@ -16129,16 +14961,6 @@ snapshots:
     optionalDependencies:
       rollup: 4.70.0
 
-  '@rollup/plugin-node-resolve@16.0.3(rollup@4.64.12)':
-    dependencies:
-      '@rollup/pluginutils': 5.6.0(rollup@4.64.12)
-      '@types/resolve': 1.20.2
-      deepmerge: 4.3.1
-      is-module: 1.0.0
-      resolve: 1.22.14
-    optionalDependencies:
-      rollup: 4.64.12
-
   '@rollup/plugin-node-resolve@16.0.3(rollup@4.68.8)':
     dependencies:
       '@rollup/pluginutils': 5.6.0(rollup@4.68.8)
@@ -16149,27 +14971,12 @@ snapshots:
     optionalDependencies:
       rollup: 4.68.8
 
-  '@rollup/plugin-replace@6.0.3(rollup@4.64.12)':
-    dependencies:
-      '@rollup/pluginutils': 5.6.0(rollup@4.64.12)
-      magic-string: 0.30.21
-    optionalDependencies:
-      rollup: 4.64.12
-
   '@rollup/plugin-replace@6.0.3(rollup@4.68.8)':
     dependencies:
       '@rollup/pluginutils': 5.6.0(rollup@4.68.8)
       magic-string: 0.30.21
     optionalDependencies:
       rollup: 4.68.8
-
-  '@rollup/plugin-terser@1.0.0(rollup@4.64.12)':
-    dependencies:
-      serialize-javascript: 7.1.5
-      smob: 1.6.2
-      terser: 5.51.4
-    optionalDependencies:
-      rollup: 4.64.12
 
   '@rollup/plugin-terser@1.0.2(rollup@4.68.8)':
     dependencies:
@@ -16183,14 +14990,6 @@ snapshots:
     dependencies:
       estree-walker: 2.0.2
       picomatch: 2.3.2
-
-  '@rollup/pluginutils@5.6.0(rollup@4.64.12)':
-    dependencies:
-      '@types/estree': 1.0.11
-      estree-walker: 2.0.2
-      picomatch: 4.0.7
-    optionalDependencies:
-      rollup: 4.64.12
 
   '@rollup/pluginutils@5.6.0(rollup@4.68.8)':
     dependencies:
@@ -16208,16 +15007,10 @@ snapshots:
     optionalDependencies:
       rollup: 4.70.0
 
-  '@rollup/rollup-android-arm-eabi@4.64.12':
-    optional: true
-
   '@rollup/rollup-android-arm-eabi@4.68.8':
     optional: true
 
   '@rollup/rollup-android-arm-eabi@4.70.0':
-    optional: true
-
-  '@rollup/rollup-android-arm64@4.64.12':
     optional: true
 
   '@rollup/rollup-android-arm64@4.68.8':
@@ -16232,16 +15025,10 @@ snapshots:
   '@rollup/rollup-android-x64@4.70.0':
     optional: true
 
-  '@rollup/rollup-darwin-arm64@4.64.12':
-    optional: true
-
   '@rollup/rollup-darwin-arm64@4.68.8':
     optional: true
 
   '@rollup/rollup-darwin-arm64@4.70.0':
-    optional: true
-
-  '@rollup/rollup-darwin-x64@4.64.12':
     optional: true
 
   '@rollup/rollup-darwin-x64@4.68.8':
@@ -16250,16 +15037,10 @@ snapshots:
   '@rollup/rollup-darwin-x64@4.70.0':
     optional: true
 
-  '@rollup/rollup-freebsd-arm64@4.64.12':
-    optional: true
-
   '@rollup/rollup-freebsd-arm64@4.68.8':
     optional: true
 
   '@rollup/rollup-freebsd-arm64@4.70.0':
-    optional: true
-
-  '@rollup/rollup-freebsd-x64@4.64.12':
     optional: true
 
   '@rollup/rollup-freebsd-x64@4.68.8':
@@ -16268,16 +15049,10 @@ snapshots:
   '@rollup/rollup-freebsd-x64@4.70.0':
     optional: true
 
-  '@rollup/rollup-linux-arm-gnueabihf@4.64.12':
-    optional: true
-
   '@rollup/rollup-linux-arm-gnueabihf@4.68.8':
     optional: true
 
   '@rollup/rollup-linux-arm-gnueabihf@4.70.0':
-    optional: true
-
-  '@rollup/rollup-linux-arm-musleabihf@4.64.12':
     optional: true
 
   '@rollup/rollup-linux-arm-musleabihf@4.68.8':
@@ -16286,16 +15061,10 @@ snapshots:
   '@rollup/rollup-linux-arm-musleabihf@4.70.0':
     optional: true
 
-  '@rollup/rollup-linux-arm64-gnu@4.64.12':
-    optional: true
-
   '@rollup/rollup-linux-arm64-gnu@4.68.8':
     optional: true
 
   '@rollup/rollup-linux-arm64-gnu@4.70.0':
-    optional: true
-
-  '@rollup/rollup-linux-arm64-musl@4.64.12':
     optional: true
 
   '@rollup/rollup-linux-arm64-musl@4.68.8':
@@ -16304,16 +15073,10 @@ snapshots:
   '@rollup/rollup-linux-arm64-musl@4.70.0':
     optional: true
 
-  '@rollup/rollup-linux-loong64-gnu@4.64.12':
-    optional: true
-
   '@rollup/rollup-linux-loong64-gnu@4.68.8':
     optional: true
 
   '@rollup/rollup-linux-loong64-gnu@4.70.0':
-    optional: true
-
-  '@rollup/rollup-linux-loong64-musl@4.64.12':
     optional: true
 
   '@rollup/rollup-linux-loong64-musl@4.68.8':
@@ -16322,16 +15085,10 @@ snapshots:
   '@rollup/rollup-linux-loong64-musl@4.70.0':
     optional: true
 
-  '@rollup/rollup-linux-ppc64-gnu@4.64.12':
-    optional: true
-
   '@rollup/rollup-linux-ppc64-gnu@4.68.8':
     optional: true
 
   '@rollup/rollup-linux-ppc64-gnu@4.70.0':
-    optional: true
-
-  '@rollup/rollup-linux-ppc64-musl@4.64.12':
     optional: true
 
   '@rollup/rollup-linux-ppc64-musl@4.68.8':
@@ -16340,16 +15097,10 @@ snapshots:
   '@rollup/rollup-linux-ppc64-musl@4.70.0':
     optional: true
 
-  '@rollup/rollup-linux-riscv64-gnu@4.64.12':
-    optional: true
-
   '@rollup/rollup-linux-riscv64-gnu@4.68.8':
     optional: true
 
   '@rollup/rollup-linux-riscv64-gnu@4.70.0':
-    optional: true
-
-  '@rollup/rollup-linux-riscv64-musl@4.64.12':
     optional: true
 
   '@rollup/rollup-linux-riscv64-musl@4.68.8':
@@ -16358,16 +15109,10 @@ snapshots:
   '@rollup/rollup-linux-riscv64-musl@4.70.0':
     optional: true
 
-  '@rollup/rollup-linux-s390x-gnu@4.64.12':
-    optional: true
-
   '@rollup/rollup-linux-s390x-gnu@4.68.8':
     optional: true
 
   '@rollup/rollup-linux-s390x-gnu@4.70.0':
-    optional: true
-
-  '@rollup/rollup-linux-x64-gnu@4.64.12':
     optional: true
 
   '@rollup/rollup-linux-x64-gnu@4.68.8':
@@ -16376,16 +15121,10 @@ snapshots:
   '@rollup/rollup-linux-x64-gnu@4.70.0':
     optional: true
 
-  '@rollup/rollup-linux-x64-musl@4.64.12':
-    optional: true
-
   '@rollup/rollup-linux-x64-musl@4.68.8':
     optional: true
 
   '@rollup/rollup-linux-x64-musl@4.70.0':
-    optional: true
-
-  '@rollup/rollup-openbsd-x64@4.64.12':
     optional: true
 
   '@rollup/rollup-openbsd-x64@4.68.8':
@@ -16394,16 +15133,10 @@ snapshots:
   '@rollup/rollup-openbsd-x64@4.70.0':
     optional: true
 
-  '@rollup/rollup-openharmony-arm64@4.64.12':
-    optional: true
-
   '@rollup/rollup-openharmony-arm64@4.68.8':
     optional: true
 
   '@rollup/rollup-openharmony-arm64@4.70.0':
-    optional: true
-
-  '@rollup/rollup-win32-arm64-msvc@4.64.12':
     optional: true
 
   '@rollup/rollup-win32-arm64-msvc@4.68.8':
@@ -16412,25 +15145,16 @@ snapshots:
   '@rollup/rollup-win32-arm64-msvc@4.70.0':
     optional: true
 
-  '@rollup/rollup-win32-ia32-msvc@4.64.12':
-    optional: true
-
   '@rollup/rollup-win32-ia32-msvc@4.68.8':
     optional: true
 
   '@rollup/rollup-win32-ia32-msvc@4.70.0':
     optional: true
 
-  '@rollup/rollup-win32-x64-gnu@4.64.12':
-    optional: true
-
   '@rollup/rollup-win32-x64-gnu@4.68.8':
     optional: true
 
   '@rollup/rollup-win32-x64-gnu@4.70.0':
-    optional: true
-
-  '@rollup/rollup-win32-x64-msvc@4.64.12':
     optional: true
 
   '@rollup/rollup-win32-x64-msvc@4.68.8':
@@ -16757,8 +15481,6 @@ snapshots:
       '@types/estree': 1.0.11
 
   '@types/estree@1.0.11': {}
-
-  '@types/estree@1.0.9': {}
 
   '@types/hast@3.0.5':
     dependencies:
@@ -17286,15 +16008,6 @@ snapshots:
 
   auto-console-group@1.3.0: {}
 
-  autoprefixer@10.6.1(postcss@8.5.34):
-    dependencies:
-      browserslist: 4.29.6
-      caniuse-lite: 1.0.30001830
-      fraction.js: 5.3.4
-      picocolors: 1.1.1
-      postcss: 8.5.34
-      postcss-value-parser: 4.2.0
-
   autoprefixer@10.7.0(postcss@8.5.34):
     dependencies:
       browserslist: 4.29.6
@@ -17504,8 +16217,6 @@ snapshots:
       - supports-color
 
   boolbase@1.0.0: {}
-
-  bowser@2.14.1: {}
 
   bowser@2.15.1: {}
 
@@ -17939,8 +16650,6 @@ snapshots:
   commander@12.0.0: {}
 
   commander@14.0.3: {}
-
-  commander@15.0.0: {}
 
   commander@15.1.0: {}
 
@@ -19278,10 +17987,6 @@ snapshots:
   flatted@3.6.1: {}
 
   fn.name@1.1.0: {}
-
-  focus-trap@8.2.3:
-    dependencies:
-      tabbable: 6.5.3
 
   focus-trap@8.2.6:
     dependencies:
@@ -22838,14 +21543,6 @@ snapshots:
       '@rolldown/binding-win32-arm64-msvc': 1.4.0
       '@rolldown/binding-win32-x64-msvc': 1.4.0
 
-  rollup-plugin-external-globals@0.13.0(rollup@4.64.12):
-    dependencies:
-      '@rollup/pluginutils': 5.6.0(rollup@4.64.12)
-      estree-walker: 3.0.3
-      is-reference: 3.0.3
-      magic-string: 0.30.21
-      rollup: 4.64.12
-
   rollup-plugin-external-globals@0.13.0(rollup@4.68.8):
     dependencies:
       '@rollup/pluginutils': 5.6.0(rollup@4.68.8)
@@ -22857,16 +21554,6 @@ snapshots:
   rollup-plugin-svg@2.0.0:
     dependencies:
       rollup-pluginutils: 1.5.2
-
-  rollup-plugin-visualizer@7.1.1(rolldown@1.4.0)(rollup@4.64.12):
-    dependencies:
-      open: 11.0.4
-      picomatch: 4.0.7
-      source-map: 0.8.0
-      yargs: 18.2.0
-    optionalDependencies:
-      rolldown: 1.4.0
-      rollup: 4.64.12
 
   rollup-plugin-visualizer@7.1.3(rolldown@1.4.0)(rollup@4.68.8):
     dependencies:
@@ -22885,38 +21572,6 @@ snapshots:
 
   rollup@2.80.0:
     optionalDependencies:
-      fsevents: 2.3.3
-
-  rollup@4.64.12:
-    dependencies:
-      '@types/estree': 1.0.9
-    optionalDependencies:
-      '@napi-rs/lzma-linux-x64-gnu': 1.5.1
-      '@rollup/rollup-android-arm-eabi': 4.64.12
-      '@rollup/rollup-android-arm64': 4.64.12
-      '@rollup/rollup-darwin-arm64': 4.64.12
-      '@rollup/rollup-darwin-x64': 4.64.12
-      '@rollup/rollup-freebsd-arm64': 4.64.12
-      '@rollup/rollup-freebsd-x64': 4.64.12
-      '@rollup/rollup-linux-arm-gnueabihf': 4.64.12
-      '@rollup/rollup-linux-arm-musleabihf': 4.64.12
-      '@rollup/rollup-linux-arm64-gnu': 4.64.12
-      '@rollup/rollup-linux-arm64-musl': 4.64.12
-      '@rollup/rollup-linux-loong64-gnu': 4.64.12
-      '@rollup/rollup-linux-loong64-musl': 4.64.12
-      '@rollup/rollup-linux-ppc64-gnu': 4.64.12
-      '@rollup/rollup-linux-ppc64-musl': 4.64.12
-      '@rollup/rollup-linux-riscv64-gnu': 4.64.12
-      '@rollup/rollup-linux-riscv64-musl': 4.64.12
-      '@rollup/rollup-linux-s390x-gnu': 4.64.12
-      '@rollup/rollup-linux-x64-gnu': 4.64.12
-      '@rollup/rollup-linux-x64-musl': 4.64.12
-      '@rollup/rollup-openbsd-x64': 4.64.12
-      '@rollup/rollup-openharmony-arm64': 4.64.12
-      '@rollup/rollup-win32-arm64-msvc': 4.64.12
-      '@rollup/rollup-win32-ia32-msvc': 4.64.12
-      '@rollup/rollup-win32-x64-gnu': 4.64.12
-      '@rollup/rollup-win32-x64-msvc': 4.64.12
       fsevents: 2.3.3
 
   rollup@4.68.8:
@@ -23029,14 +21684,6 @@ snapshots:
   safe-stable-stringify@2.5.0: {}
 
   safer-buffer@2.1.2: {}
-
-  sass@1.105.2:
-    dependencies:
-      chokidar: 5.0.0
-      immutable: 5.2.1
-      source-map-js: 1.3.0
-    optionalDependencies:
-      '@parcel/watcher': 2.6.0
 
   sass@1.108.2:
     dependencies:
