@@ -51,10 +51,11 @@ class CMTokenAnalyzer:
             # Skip binary files
             return
 
-        for token in self.tokens:
-            count = len(re.findall(re.escape(token), content))
-            if count > 0:
-                self.token_usage[token][component_name] += count
+        # Match whole token names only, so --cm-on-surface-1 is not counted
+        # inside --cm-on-surface-1-page-summary.
+        for found in re.findall(r'--cm-[a-zA-Z0-9-]+', content):
+            if found in self.tokens:
+                self.token_usage[found][component_name] += 1
 
     def scan_directories(self):
         """Scan variables and components directories for token usage."""
@@ -76,6 +77,15 @@ class CMTokenAnalyzer:
 
         print(f"   Analyzed {len(self.component_files)} components")
 
+    @staticmethod
+    def token_category(token):
+        """Return 'border', 'surface' or 'on-surface' (base tokens included)."""
+        for category in ('on-surface', 'surface', 'border'):
+            prefix = f'--cm-{category}'
+            if token == prefix or token.startswith(prefix + '-'):
+                return category
+        return None
+
     def categorize_tokens(self):
         """Categorize tokens by type (border, surface, on-surface)."""
         categories = {
@@ -85,12 +95,9 @@ class CMTokenAnalyzer:
         }
 
         for token in sorted(self.tokens):
-            if '--cm-border-' in token:
-                categories['border'].append(token)
-            elif '--cm-surface-' in token:
-                categories['surface'].append(token)
-            elif '--cm-on-surface-' in token:
-                categories['on-surface'].append(token)
+            category = self.token_category(token)
+            if category:
+                categories[category].append(token)
 
         return categories
 
@@ -240,12 +247,9 @@ class CMTokenAnalyzer:
         # Group unused tokens by category
         unused_by_category = defaultdict(list)
         for token in unused_tokens:
-            if '--cm-border-' in token:
-                unused_by_category['Border'].append(token)
-            elif '--cm-surface-' in token:
-                unused_by_category['Surface'].append(token)
-            elif '--cm-on-surface-' in token:
-                unused_by_category['On-surface'].append(token)
+            category = self.token_category(token)
+            if category:
+                unused_by_category[category.capitalize()].append(token)
 
         for category, tokens in unused_by_category.items():
             report += f"\n**{category} tokens ({len(tokens)} unused):**\n"
@@ -263,12 +267,9 @@ These tokens are used only once in the codebase and may be candidates for consol
         # Group single-use tokens by category
         single_use_by_category = defaultdict(list)
         for token in single_use_tokens:
-            if '--cm-border-' in token:
-                single_use_by_category['Border'].append(token)
-            elif '--cm-surface-' in token:
-                single_use_by_category['Surface'].append(token)
-            elif '--cm-on-surface-' in token:
-                single_use_by_category['On-surface'].append(token)
+            category = self.token_category(token)
+            if category:
+                single_use_by_category[category.capitalize()].append(token)
 
         for category, tokens in single_use_by_category.items():
             report += f"\n**{category} tokens ({len(tokens)} used once):**\n"
