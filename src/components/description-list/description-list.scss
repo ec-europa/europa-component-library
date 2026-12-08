@@ -81,7 +81,13 @@ $description-list: null !default;
     border: 0;
     cursor: pointer;
     font: inherit;
+    min-height: auto;
     padding: 0;
+
+    // Popover toggle is a button, drop its hover shadow (EU)
+    &:hover {
+      box-shadow: none;
+    }
   }
 }
 
@@ -199,6 +205,19 @@ $description-list: null !default;
   }
 }
 
+// Consecutive definitions (no term in between) stack instead of sitting inline
+.ecl-description-list__definition + .ecl-description-list__definition {
+  margin-top: map.get($description-list, 'definition-spacing');
+}
+
+// Links keep their flex layout
+.ecl-description-list__definition
+  + .ecl-description-list__definition:not(
+    .ecl-description-list__definition--link
+  ) {
+  display: block;
+}
+
 // Horizontal description lists
 
 @mixin horizontal($term, $definition) {
@@ -258,5 +277,18 @@ $description-list: null !default;
       '%ecl-description-list__term',
       '%ecl-description-list__definition'
     );
+  }
+
+  // Fluid label width: the term column fits the longest term, capped by a max width
+  .ecl-description-list--fluid-label .ecl-description-list__content,
+  %ecl-description-list--fluid-label {
+    grid-template-columns:
+      fit-content(33%)
+      fit-content(var(--max-w));
+
+    // No terms: drop the empty first column's gap
+    &:not(:has(> dt)) {
+      column-gap: 0;
+    }
   }
 }
