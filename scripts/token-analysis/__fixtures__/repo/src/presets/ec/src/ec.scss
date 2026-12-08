@@ -1,0 +1,6 @@
+@use '../../../themes/ec/custom-properties';
+@use '../../../themes/ec/variables' as var;
+@use '../../../components/summary/summary' with (
+  $summary: var.$summary
+);
+@use '../../../components/divider/divider';

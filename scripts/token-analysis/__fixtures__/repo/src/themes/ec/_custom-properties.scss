@@ -1,0 +1,40 @@
+// Fixture: every token below is a deliberate trap for the token analysis.
+:root {
+  // Base token, and a prefix of the two tokens after it.
+  --cm-border: red;
+  --cm-border-low: red;
+
+  // Only used through a shared mixin.
+  --cm-border-mixin: red;
+
+  // Prefix of --cm-on-surface-1-summary: must not be counted when only that one is used.
+  --cm-on-surface-1: red;
+  --cm-on-surface-1-summary: red;
+
+  // Held by a theme map key that the component never reads.
+  --cm-on-surface-unread: red;
+
+  // Only mentioned in comments.
+  --cm-on-surface-commented: red;
+
+  // Prefixes of --cm-surface-lowest-1-summary.
+  --cm-surface-low: red;
+  --cm-surface-lowest: red;
+  --cm-surface-lowest-1-summary: red;
+
+  // Only used through a global alias below.
+  --cm-surface-alias: red;
+
+  // Only used by a utility class (token name built by Sass).
+  --cm-surface-utility: red;
+
+  // Only used inside an @if branch that EC never takes.
+  --cm-surface-eu-only: red;
+
+  // Read through a dynamic key: one variant is emitted, the other is not.
+  --cm-surface-dynamic: red;
+  --cm-surface-dynamic-unused: red;
+
+  // Global alias: a usage, not a definition.
+  --ecl-link-color: var(--cm-surface-alias);
+}
