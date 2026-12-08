@@ -55,6 +55,7 @@ overrides:
   inquirer: 12.2.0
   nanoid: 3.3.8
 linkWorkspacePackages: deep
+minimumReleaseAgeExcludePrune: true
 allowBuilds:
   '@parcel/watcher': true
   core-js: true
@@ -62,40 +63,10 @@ allowBuilds:
   nx: false
   postinstall-postinstall: false
 minimumReleaseAgeExclude:
-  - '@storybook/addon-a11y@10.6.7 || 11.0.2'
-  - '@storybook/addon-docs@10.6.7 || 11.0.0 || 11.0.2'
-  - '@storybook/addon-vitest@10.6.7 || 11.0.2'
-  - '@storybook/builder-vite@10.6.7 || 11.0.2'
-  - '@storybook/html-vite@10.6.7 || 11.0.2'
-  - '@storybook/html@10.6.7 || 11.0.2'
-  - '@storybook/react-dom-shim@10.6.7'
-  - chromatic@18.14.3 || 18.15.0
-  - marked@18.2.0
-  - storybook@10.6.7 || 11.0.0 || 11.0.2
-  - '@rollup/rollup-android-arm-eabi@4.68.7'
-  - '@rollup/rollup-android-arm64@4.68.7'
-  - '@rollup/rollup-android-x64@4.68.7'
-  - '@rollup/rollup-darwin-arm64@4.68.7'
-  - '@rollup/rollup-darwin-x64@4.68.7'
-  - '@rollup/rollup-freebsd-arm64@4.68.7'
-  - '@rollup/rollup-freebsd-x64@4.68.7'
-  - '@rollup/rollup-linux-arm-gnueabihf@4.68.7'
-  - '@rollup/rollup-linux-arm-musleabihf@4.68.7'
-  - '@rollup/rollup-linux-arm64-gnu@4.68.7'
-  - '@rollup/rollup-linux-arm64-musl@4.68.7'
-  - '@rollup/rollup-linux-loong64-gnu@4.68.7'
-  - '@rollup/rollup-linux-loong64-musl@4.68.7'
-  - '@rollup/rollup-linux-ppc64-gnu@4.68.7'
-  - '@rollup/rollup-linux-ppc64-musl@4.68.7'
-  - '@rollup/rollup-linux-riscv64-gnu@4.68.7'
-  - '@rollup/rollup-linux-riscv64-musl@4.68.7'
-  - '@rollup/rollup-linux-s390x-gnu@4.68.7'
-  - '@rollup/rollup-linux-x64-gnu@4.68.7'
-  - '@rollup/rollup-linux-x64-musl@4.68.7'
-  - '@rollup/rollup-openbsd-x64@4.68.7'
-  - '@rollup/rollup-openharmony-arm64@4.68.7'
-  - '@rollup/rollup-win32-arm64-msvc@4.68.7'
-  - '@rollup/rollup-win32-ia32-msvc@4.68.7'
-  - '@rollup/rollup-win32-x64-gnu@4.68.7'
-  - '@rollup/rollup-win32-x64-msvc@4.68.7'
-  - rollup@4.68.7
+  - '@storybook/addon-a11y@11.0.2'
+  - '@storybook/addon-docs@11.0.2'
+  - '@storybook/addon-vitest@11.0.2'
+  - '@storybook/builder-vite@11.0.2'
+  - '@storybook/html-vite@11.0.2'
+  - '@storybook/html@11.0.2'
+  - storybook@11.0.2
