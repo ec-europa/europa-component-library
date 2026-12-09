@@ -127,6 +127,10 @@ export default {
       to: path.resolve(outputFolder, 'images/logo'),
     },
     {
+      from: path.resolve(__dirname, 'node_modules/@ecl/resources-eu-logo/dist'),
+      to: path.resolve(outputFolder, 'images/logo-eu'),
+    },
+    {
       from: path.resolve(ecPreset, 'fonts/'),
       to: path.resolve(outputFolder, 'fonts'),
     },

@@ -2,8 +2,24 @@
 
 {#
   Parameters:
-  - "title" (string) (default: '') Site name
-  - "url" (string) (default: '/') Link of the site name
+  - "color_mode" (string) (default: '') Name of the color mode
+  - "logo" (associative array) (default: {}) Logo image settings. format:
+    {
+      "alt": (string) (default: '') Logo alternative text
+      "title": (string) (default: '') Logo title attribute
+      "path": (string) (default: '') Logo link URL
+      "src_desktop": (string) (default: '') Desktop logo image file path
+      "src_mobile": (string) (default: '') Mobile logo image file path
+      "breakpoint": (string) (default: 'l') Breakpoint from which the desktop logo is displayed
+    }
+  - "tagline" (string) (default: '') Tagline displayed next to the logo
+  - "language_selector" (associative array) (default: {}) Language switcher settings,
+    same structure as in the ECL site header (see `@ecl/site-header`)
+  - "search_link" (associative array) (default: {}) Link to the search page. format:
+    {
+      "label": (string) (default: '') Link label, eg. 'Search'
+      "path": (string) (default: '') Link URL
+    }
   - "extra_classes" (string) (default: '') Extra classes (space separated) for the header
   - "extra_attributes" (optional) (array) (default: []) Extra attributes for the header
     - "name" (string) Attribute name, eg. 'data-test'
@@ -12,12 +28,23 @@
 
 {# Internal properties #}
 
-{% set _title = title|default('') %}
-{% set _url = url|default('/') %}
+{% set _color_mode = color_mode|default('') %}
+{% set _logo = logo|default({}) %}
+{% set _tagline = tagline|default('') %}
+{% set _language_selector = language_selector|default({}) %}
+{% set _search_link = search_link|default({}) %}
 {% set _css_class = 'ecl-site-header-compact' %}
 {% set _extra_attributes = '' %}
 
 {# Internal logic - Process properties #}
+
+{% if _language_selector is not empty %}
+  {% set _extra_attributes = ' data-ecl-auto-init="SiteHeader"' %}
+{% endif %}
+
+{% if _color_mode is not empty %}
+  {% set _css_class = _css_class ~ ' ecl-color-mode--' ~ _color_mode %}
+{% endif %}
 
 {% if extra_classes is defined and extra_classes is not empty %}
   {% set _css_class = _css_class ~ ' ' ~ extra_classes %}
@@ -39,8 +66,68 @@
   class="{{ _css_class }}"
   {{ _extra_attributes|raw }}
 >
-  <div class="ecl-container ecl-site-header-compact__container">
-    <a href="{{ _url }}" class="ecl-site-header-compact__title">{{- _title -}}</a>
+  <div class="ecl-container">
+    <div class="ecl-site-header-compact__inner" data-ecl-site-header-top>
+      {# Logo #}
+      {% if _logo.src_desktop is not empty %}
+        {% set _picture = {
+          sources: [{ src: _logo.src_desktop, media: _logo.breakpoint|default('l') }],
+          img: {
+            src: _logo.src_mobile|default(_logo.src_desktop),
+            alt: _logo.alt|default(''),
+          },
+        } %}
+        {% set _logo_label %}
+          {% include '@ecl/picture/picture.html.twig' with {
+            picture: _picture,
+            extra_classes: 'ecl-site-header-compact__picture',
+            extra_image_classes: 'ecl-site-header-compact__logo-image',
+            extra_attributes: _logo.title is not empty ? [{ name: 'title', value: _logo.title }] : [],
+          } only %}
+        {% endset %}
+        {% include '@ecl/link/link.html.twig' with {
+          link: {
+            path: _logo.path|default(''),
+            label: _logo_label,
+            type: 'standalone',
+          },
+          extra_classes: 'ecl-site-header-compact__logo-link',
+        } only %}
+      {% endif %}
+
+      {# Tagline #}
+      {% if _tagline is not empty %}
+        <p class="ecl-site-header-compact__tagline">{{- _tagline -}}</p>
+      {% endif %}
+
+      {# Actions #}
+      {% if _language_selector is not empty or _search_link is not empty %}
+        <div class="ecl-site-header-compact__action">
+          {% if _language_selector is not empty %}
+            {% include '@ecl/site-header/site-header-language-switcher.html.twig' with {
+              language_selector: _language_selector,
+            } only %}
+          {% endif %}
+
+          {% if _search_link.path is not empty %}
+            {% include '@ecl/link/link.html.twig' with {
+              link: {
+                path: _search_link.path,
+                label: _search_link.label|default(''),
+                type: 'tertiary-neutral',
+                icon_position: 'before',
+              },
+              icon: {
+                name: 'magnifying-glass',
+                family: 'phosphor',
+                size: 'm',
+              },
+              extra_classes: 'ecl-site-header-compact__search-link',
+            } only %}
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
   </div>
 </header>
 

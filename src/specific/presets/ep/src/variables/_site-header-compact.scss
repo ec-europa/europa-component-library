@@ -2,9 +2,17 @@
 @use '@ecl/theme-ec/theme' as theme;
 
 $site-header-compact: (
-  background: var(--cm-surface-inverted),
-  border-bottom: 1px solid var(--cm-border-low),
-  color: var(--cm-on-surface),
-  font: map.get(theme.$font, 'l'),
-  height: 4rem,
+  background-color: var(--cm-surface-color-mode-low),
+  padding-block: var(--s-xl),
+  inner-background-color: var(--ecl-color-white-alpha-700),
+  inner-border-radius: map.get(theme.$border-radius, 'l'),
+  inner-shadow: var(--sh-1),
+  inner-padding-mobile: var(--s-m),
+  inner-padding-desktop: var(--s-m) var(--s-xl) var(--s-m) var(--s-m),
+  separator-color: var(--cm-border-neutral-high),
+  logo-height-mobile: 2.5rem,
+  logo-height-desktop: 2.75rem,
+  tagline-color: var(--cm-on-surface-brand),
+  tagline-font: 'body-l',
+  tagline-spacing-desktop: var(--s-5xl),
 );

@@ -4,31 +4,101 @@
  */
 
 @use 'sass:map';
-@use '@ecl/mixins-color/mixins' as mixins-color;
+@use '@ecl/grid/mixins/breakpoints';
+@use '@ecl/mixins-typography/mixins';
+@use '@ecl/utility-screen-reader/screen-reader';
 
 // Exposed variables
 $theme: null !default;
 $site-header-compact: null !default;
 
 .ecl-site-header-compact {
-  background: map.get($site-header-compact, 'background');
-  border-bottom: map.get($site-header-compact, 'border-bottom');
+  background-color: map.get($site-header-compact, 'background-color');
+  padding-block: map.get($site-header-compact, 'padding-block');
+  position: relative;
+  z-index: map.get($theme, 'z-index', 'modal');
 }
 
-.ecl-site-header-compact__container {
-  display: flex;
+.ecl-site-header-compact__inner {
   align-items: center;
-  min-height: map.get($site-header-compact, 'height');
+  background-color: map.get($site-header-compact, 'inner-background-color');
+  border-radius: map.get($site-header-compact, 'inner-border-radius');
+  box-shadow: map.get($site-header-compact, 'inner-shadow');
+  display: grid;
+  grid-template-areas:
+    'logo action'
+    'tagline tagline';
+  grid-template-columns: 1fr auto;
+  padding: map.get($site-header-compact, 'inner-padding-mobile');
 }
 
-.ecl-site-header-compact__title {
-  color: map.get($site-header-compact, 'color');
-  font: map.get($site-header-compact, 'font');
-  text-decoration: none;
+.ecl-site-header-compact__logo-link {
+  grid-area: logo;
+  justify-self: start;
+}
 
-  &:hover {
-    text-decoration: underline;
+.ecl-site-header-compact__logo-image {
+  display: block;
+  height: map.get($site-header-compact, 'logo-height-mobile');
+}
+
+.ecl-site-header-compact__tagline {
+  border-top: 1px solid map.get($site-header-compact, 'separator-color');
+  color: map.get($site-header-compact, 'tagline-color');
+  grid-area: tagline;
+  margin: var(--s-s) 0 0;
+  padding-top: var(--s-s);
+
+  @include mixins.responsive-font(
+    map.get($site-header-compact, 'tagline-font')
+  );
+}
+
+.ecl-site-header-compact__action {
+  align-items: center;
+  display: flex;
+  grid-area: action;
+}
+
+.ecl-site-header-compact__search-link {
+  margin-inline-start: var(--s-xs);
+}
+
+@include breakpoints.down('l') {
+  .ecl-site-header-compact__search-link .ecl-link__label {
+    @include screen-reader.sr-only;
+  }
+}
+
+@include breakpoints.up('l') {
+  .ecl-site-header-compact__inner {
+    grid-template-areas: 'logo tagline action';
+    grid-template-columns: auto 1fr auto;
+    padding: map.get($site-header-compact, 'inner-padding-desktop');
   }
 
-  @include mixins-color.focus-default;
+  .ecl-site-header-compact__logo-image {
+    height: map.get($site-header-compact, 'logo-height-desktop');
+  }
+
+  .ecl-site-header-compact__tagline {
+    align-items: center;
+    align-self: stretch;
+    border-inline-start: 1px solid
+      map.get($site-header-compact, 'separator-color');
+    border-top: 0;
+    display: flex;
+    margin-block: 0;
+    margin-inline: map.get($site-header-compact, 'tagline-spacing-desktop')
+      var(--s-m);
+    padding-block: 0;
+    padding-inline-start: map.get(
+      $site-header-compact,
+      'tagline-spacing-desktop'
+    );
+  }
+
+  .ecl-site-header-compact__search-link {
+    font: var(--f-s);
+  }
 }

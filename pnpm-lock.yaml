@@ -2902,15 +2902,37 @@ importers:
 
   src/specific/components/specific-site-header-compact:
     dependencies:
-      '@ecl/mixins-color':
+      '@ecl/link':
         specifier: 5.5.0
-        version: link:../../../mixins/color
+        version: link:../../../components/link
+      '@ecl/picture':
+        specifier: 5.5.0
+        version: link:../../../components/picture
+      '@ecl/site-header':
+        specifier: 5.5.0
+        version: link:../../../components/site-header
+    devDependencies:
+      '@ecl/grid':
+        specifier: 5.5.0
+        version: link:../../../layout/grid
+      '@ecl/mixins-typography':
+        specifier: 5.5.0
+        version: link:../../../mixins/typography
+      '@ecl/resources-eu-logo':
+        specifier: 5.5.0
+        version: link:../../../resources/logo-eu
+      '@ecl/utility-screen-reader':
+        specifier: 5.5.0
+        version: link:../../../utilities/screen-reader
 
   src/specific/presets/ep:
     dependencies:
       '@ecl/preset-ec':
         specifier: 5.5.0
         version: link:../../../presets/ec
+      '@ecl/resources-eu-logo':
+        specifier: 5.5.0
+        version: link:../../../resources/logo-eu
       '@ecl/specific-site-header-compact':
         specifier: 5.5.0
         version: link:../../components/specific-site-header-compact
