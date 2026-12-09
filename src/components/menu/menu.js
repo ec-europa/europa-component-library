@@ -991,7 +991,7 @@ export class Menu {
     // Update label
     const closeLabel = this.element.getAttribute(this.labelCloseAttribute);
     if (this.toggleLabel && closeLabel) {
-      this.toggleLabel.innerHTML = closeLabel;
+      this.toggleLabel.textContent = closeLabel;
     }
 
     // Focus first element
@@ -1027,7 +1027,7 @@ export class Menu {
     // Update label
     const openLabel = this.element.getAttribute(this.labelOpenAttribute);
     if (this.toggleLabel && openLabel) {
-      this.toggleLabel.innerHTML = openLabel;
+      this.toggleLabel.textContent = openLabel;
     }
 
     // Set focus to hamburger button

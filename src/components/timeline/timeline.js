@@ -150,13 +150,13 @@ export class Timeline {
       !isExpanded &&
       this.button.hasAttribute(this.labelExpanded)
     ) {
-      this.label.innerHTML = this.button.getAttribute(this.labelExpanded);
+      this.label.textContent = this.button.getAttribute(this.labelExpanded);
     } else if (
       this.label &&
       isExpanded &&
       this.button.hasAttribute(this.labelCollapsed)
     ) {
-      this.label.innerHTML = this.button.getAttribute(this.labelCollapsed);
+      this.label.textContent = this.button.getAttribute(this.labelCollapsed);
     }
 
     this.adjustLabelHeights();

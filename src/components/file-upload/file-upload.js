@@ -153,31 +153,35 @@ export class FileUpload {
   handleChange(e) {
     if (!('files' in e.target)) {
       if (this.fileUploadButton.hasAttribute(this.labelChoose)) {
-        this.fileUploadButton.innerHTML = this.fileUploadButton.getAttribute(
+        this.fileUploadButton.textContent = this.fileUploadButton.getAttribute(
           this.labelChoose,
         );
       }
       return;
     }
 
-    let fileList = '';
-
-    // Get file names
-    Array.prototype.forEach.call(e.target.files, (file) => {
+    // Build the file list with DOM nodes: file names are user input.
+    const items = Array.from(e.target.files, (file) => {
       const fileSize = formatBytes(file.size, 1);
       const fileExtension = file.name.split('.').pop();
-      fileList += `<li class="ecl-file-upload__item">
-      <span class="ecl-file-upload__item-name">${file.name}</span>
-      <span class="ecl-file-upload__item-meta">(${fileSize} - ${fileExtension})</span>
-      </li>`;
+      const item = document.createElement('li');
+      item.classList.add('ecl-file-upload__item');
+      const name = document.createElement('span');
+      name.classList.add('ecl-file-upload__item-name');
+      name.textContent = file.name;
+      const meta = document.createElement('span');
+      meta.classList.add('ecl-file-upload__item-meta');
+      meta.textContent = `(${fileSize} - ${fileExtension})`;
+      item.append(name, ' ', meta);
+      return item;
     });
 
     // Update file list
-    this.fileUploadList.innerHTML = fileList;
+    this.fileUploadList.replaceChildren(...items);
 
     // Update button label
     if (this.fileUploadButton.hasAttribute(this.labelReplace)) {
-      this.fileUploadButton.innerHTML = this.fileUploadButton.getAttribute(
+      this.fileUploadButton.textContent = this.fileUploadButton.getAttribute(
         this.labelReplace,
       );
     }
