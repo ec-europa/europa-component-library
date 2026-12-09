@@ -83,7 +83,7 @@ export class DescriptionList {
             button = document.createElement('button');
             button.classList.add('ecl-link', 'ecl-link--standalone');
             button.type = 'button';
-            button.innerHTML = this.moreItemLabel;
+            button.textContent = this.moreItemLabel;
             listItem.appendChild(button);
             list.appendChild(listItem);
           } else {

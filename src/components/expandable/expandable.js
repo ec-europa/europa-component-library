@@ -175,13 +175,13 @@ export class Expandable {
       !isExpanded &&
       this.toggle.hasAttribute(this.labelExpanded)
     ) {
-      this.label.innerHTML = this.toggle.getAttribute(this.labelExpanded);
+      this.label.textContent = this.toggle.getAttribute(this.labelExpanded);
     } else if (
       this.label &&
       isExpanded &&
       this.toggle.hasAttribute(this.labelCollapsed)
     ) {
-      this.label.innerHTML = this.toggle.getAttribute(this.labelCollapsed);
+      this.label.textContent = this.toggle.getAttribute(this.labelCollapsed);
     }
     const eventData = { expanded: !isExpanded, e };
     this.trigger('onToggle', eventData);

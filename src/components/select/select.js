@@ -179,6 +179,34 @@ export class Select {
   }
 
   /**
+   * Static method to wrap keyword occurrences in <b> without parsing HTML.
+   *
+   * @static
+   * @private
+   * @param {HTMLElement} element
+   * @param {String} keyword Lowercase search term.
+   */
+  static #highlightKeyword(element, keyword) {
+    const text = element.textContent;
+    const lowerText = text.toLowerCase();
+    // Some characters change length when lowercased; indexes would drift.
+    if (lowerText.length !== text.length) return;
+    const fragment = document.createDocumentFragment();
+    let start = 0;
+    let index = lowerText.indexOf(keyword);
+    while (index !== -1) {
+      fragment.append(text.slice(start, index));
+      const bold = document.createElement('b');
+      bold.textContent = text.slice(index, index + keyword.length);
+      fragment.append(bold);
+      start = index + keyword.length;
+      index = lowerText.indexOf(keyword, start);
+    }
+    fragment.append(text.slice(start));
+    element.replaceChildren(fragment);
+  }
+
+  /**
    * Static method to create an svg icon.
    *
    * @static
@@ -250,7 +278,7 @@ export class Select {
     );
     label.appendChild(box);
     labelText.classList.add('ecl-checkbox__label-text');
-    labelText.innerHTML = text;
+    labelText.textContent = text;
     label.appendChild(labelText);
     checkbox.appendChild(label);
     return checkbox;
@@ -545,32 +573,25 @@ export class Select {
           let optgroup = '';
           let checkbox = '';
           if (option.parentNode.tagName === 'OPTGROUP') {
-            if (
-              !queryOne(
-                `fieldset[data-ecl-multiple-group="${option.parentNode.getAttribute(
-                  'label',
-                )}"]`,
-                this.optionsContainer,
-              )
-            ) {
+            const groupLabel = option.parentNode.getAttribute('label');
+            // Avoid building a selector from the label: quotes or backslashes would break it.
+            optgroup = Array.from(
+              this.optionsContainer.querySelectorAll(
+                'fieldset[data-ecl-multiple-group]',
+              ),
+            ).find(
+              (fieldset) =>
+                fieldset.getAttribute('data-ecl-multiple-group') === groupLabel,
+            );
+            if (!optgroup) {
               optgroup = document.createElement('fieldset');
               const title = document.createElement('legend');
               title.classList.add('ecl-select__multiple-group__title');
-              title.innerHTML = option.parentNode.getAttribute('label');
+              title.textContent = groupLabel;
               optgroup.appendChild(title);
-              optgroup.setAttribute(
-                'data-ecl-multiple-group',
-                option.parentNode.getAttribute('label'),
-              );
+              optgroup.setAttribute('data-ecl-multiple-group', groupLabel);
               optgroup.classList.add('ecl-select__multiple-group');
               this.optionsContainer.appendChild(optgroup);
-            } else {
-              optgroup = queryOne(
-                `fieldset[data-ecl-multiple-group="${option.parentNode.getAttribute(
-                  'label',
-                )}"]`,
-                this.optionsContainer,
-              );
             }
           }
 
@@ -827,9 +848,9 @@ export class Select {
       (option) => option.selected,
     ).length;
     if (selectedOptionsCount > 0) {
-      this.selectionCount.querySelector('span').innerHTML =
+      this.selectionCount.querySelector('span').textContent =
         selectedOptionsCount;
-      this.selectionCount.querySelector('div').innerHTML = this.textCounter;
+      this.selectionCount.querySelector('div').textContent = this.textCounter;
       this.selectionCount.classList.add(
         'ecl-select-multiple-selections-counter--visible',
       );
@@ -895,7 +916,7 @@ export class Select {
       .map((option) => option.text)
       .join('|');
 
-    this.input.innerHTML = optionSelected || this.textDefault || '';
+    this.input.textContent = optionSelected || this.textDefault || '';
 
     this.trigger('onSelection', { selected: optionSelected });
     // Dispatch a change event once the value of the select has changed.
@@ -1090,10 +1111,7 @@ export class Select {
           '',
         );
         if (keyword) {
-          checkboxLabelText.innerHTML = checkboxLabelText.textContent.replace(
-            new RegExp(`${keyword}(?!([^<]+)?<)`, 'gi'),
-            '<b>$&</b>',
-          );
+          Select.#highlightKeyword(checkboxLabelText, keyword);
         }
         this.visibleOptions.push(checkbox);
       }
@@ -1139,7 +1157,7 @@ export class Select {
       const noResultsContainer = document.createElement('div');
       const noResultsLabel = document.createElement('span');
       noResultsContainer.classList.add('ecl-select__multiple-no-results');
-      noResultsLabel.innerHTML = this.textNoResults;
+      noResultsLabel.textContent = this.textNoResults;
       noResultsContainer.appendChild(noResultsLabel);
       this.optionsContainer.appendChild(noResultsContainer);
     } else if (this.visibleOptions.length > 0 && noResultsElement !== null) {
@@ -1166,7 +1184,7 @@ export class Select {
         let label = null;
         const labelEl = queryOne('.ecl-checkbox__label-text', option);
         if (labelEl) {
-          label = labelEl.innerHTML.replace(/<\/?b>/g, '');
+          label = labelEl.textContent;
         }
         return label || '';
       });
