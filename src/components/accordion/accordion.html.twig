@@ -14,6 +14,7 @@
       },
       ...
     ]
+    - "no_max_width" (boolean) (default: false) Unsets the max width for the item's content
     - "sidebar" (boolean) (default: false) If true, the accordion will be styled for use in a sidebar
     - "sidebar_media_query" (default: '') Media query to be matched for expanding the accordion
     - "icon" (array) OR (object) (default: phosphor 'plus' / 'minus' pair) Two icons in an array that will be toggled (open/close)
@@ -35,6 +36,7 @@
 {% set _extra_attributes = '' %}
 {% set _items = items|default([]) %}
 {% set _name = name|default('') %}
+{% set _no_max_width = no_max_width|default(false) %}
 {% set _default_icons = [
   { name: 'plus', family: 'phosphor' },
   { name: 'minus', family: 'phosphor' },
@@ -61,6 +63,10 @@
 
 {% if _sidebar %}
   {% set _css_class = _css_class ~ ' ' ~ 'ecl-accordion--sidebar' %}
+{% endif %}
+
+{% if _no_max_width %}
+  {% set _css_class = _css_class ~ ' ' ~ 'ecl-accordion--no-max-width' %}
 {% endif %}
 
 {% if extra_classes is defined and extra_classes is not empty %}
