@@ -69,8 +69,11 @@ $accordion: null !default;
   color: map.get($accordion, 'text-color');
   font: var(--f-m);
   margin-inline-start: 0;
-  max-width: var(--max-w);
   padding: map.get($accordion, 'content-padding');
+
+  &:not(.ecl-accordion--no-max-width &) {
+    max-width: var(--max-w);
+  }
 }
 
 .ecl-accordion__item {
