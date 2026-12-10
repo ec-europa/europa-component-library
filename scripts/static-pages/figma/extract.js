@@ -1,0 +1,459 @@
+#!/usr/bin/env node
+/**
+ * Turns a Figma REST export (GET /v1/files/:key/nodes?ids=…) into a page model:
+ * layout, components with their properties and displayed content, and flags.
+ * It doesn't decide ECL parameters or content slots: the AI does that from the
+ * model and the components' READMEs.
+ *
+ * Only what is displayed counts: a node is ignored when it or any ancestor is
+ * hidden (visible: false or opacity 0).
+ *
+ * Usage: node scripts/static-pages/figma/extract.js <export.json> [--node <id>] [--out <model.json>]
+ */
+const fs = require('fs');
+const path = require('path');
+
+const KNOWN = require('./known-components.json');
+
+// Override fields that are content or sizing, not a deviation from the component.
+const BENIGN_OVERRIDES = new Set([
+  'characters',
+  'characterStyleOverrides',
+  'styleOverrideTable',
+  'lineIndentations',
+  'lineTypes',
+  'componentProperties',
+  'width',
+  'height',
+  'layoutAlign',
+  'layoutGrow',
+  'counterAxisSizingMode',
+  'primaryAxisSizingMode',
+  'transitionNodeID',
+  'transitionDuration',
+  'transitionEasing',
+  'explicitVariableModes', // kept on the model, meaning unknown without mode names
+  'pluginData', // plugin bookkeeping (html-to-figma captures)
+  'sharedPluginData',
+]);
+const ICON_MAX_SIZE = 32;
+
+function parseArgs(argv) {
+  const args = { input: null, node: null, out: null };
+  for (let i = 0; i < argv.length; i += 1) {
+    if (argv[i] === '--node') {
+      args.node = argv[(i += 1)];
+    } else if (argv[i] === '--out') {
+      args.out = argv[(i += 1)];
+    } else {
+      args.input = argv[i];
+    }
+  }
+  if (!args.input) {
+    console.error(
+      'Usage: extract.js <export.json> [--node <id>] [--out <model.json>]',
+    );
+    process.exit(1);
+  }
+  return args;
+}
+
+const isShown = (n) => n.visible !== false && (n.opacity ?? 1) > 0;
+const isWhite = ({ r, g, b }) => r === 1 && g === 1 && b === 1;
+const toHex = ({ r, g, b }) =>
+  `#${[r, g, b]
+    .map((c) =>
+      Math.round(c * 255)
+        .toString(16)
+        .padStart(2, '0'),
+    )
+    .join('')}`;
+const isIcon = (n) =>
+  n.type === 'INSTANCE' &&
+  n.absoluteBoundingBox &&
+  n.absoluteBoundingBox.width <= ICON_MAX_SIZE &&
+  n.absoluteBoundingBox.height <= ICON_MAX_SIZE;
+const hasImageFill = (n) =>
+  (n.fills || []).some((f) => f.type === 'IMAGE' && f.visible !== false);
+// Fills are painted in order: the last visible image is on top.
+function imageInfo(node) {
+  const box = node.absoluteBoundingBox;
+  const fill = node.fills
+    .filter((f) => f.type === 'IMAGE' && f.visible !== false)
+    .at(-1);
+  return {
+    width: Math.round(box.width),
+    height: Math.round(box.height),
+    imageRef: fill.imageRef,
+    scaleMode: fill.scaleMode,
+  };
+}
+
+function createContext(entry) {
+  const { components = {}, componentSets = {}, styles = {} } = entry;
+  const flags = [];
+  const notesReported = new Set();
+
+  const componentInfo = (instance) => {
+    const comp = components[instance.componentId] || {};
+    const set = comp.componentSetId ? componentSets[comp.componentSetId] : null;
+    return {
+      key: (set && set.key) || comp.key,
+      name: (set && set.name) || comp.name || instance.name,
+      variant: comp.name,
+    };
+  };
+
+  const flag = (category, kind, node, message, extra = {}) =>
+    flags.push({
+      category,
+      kind,
+      figmaId: node.id,
+      figmaName: node.name,
+      message,
+      ...extra,
+    });
+
+  return { styles, flags, notesReported, componentInfo, flag };
+}
+
+function textInfo(node, ctx) {
+  const style = node.style || {};
+  const textStyle =
+    node.styles && node.styles.text && ctx.styles[node.styles.text];
+  return {
+    text: node.characters.trim(),
+    fontSize: style.fontSize,
+    fontWeight: style.fontWeight,
+    textStyle: textStyle ? textStyle.name : null,
+    tokenised: Boolean(
+      textStyle ||
+      (node.boundVariables && Object.keys(node.boundVariables).length),
+    ),
+  };
+}
+
+// Displayed text, icons and images of an instance, in document order, with
+// their layer-name path relative to it (context for the AI, not a contract).
+function instanceContent(instance, ctx) {
+  const content = [];
+  const nodes = [];
+  const walk = (node, parts) => {
+    (node.children || []).forEach((child) => {
+      if (!isShown(child)) {
+        return;
+      }
+      const p = [...parts, child.name];
+      nodes.push({ node: child, path: p.join('/') });
+      if (child.type === 'TEXT') {
+        const info = textInfo(child, ctx);
+        if (info.text) {
+          delete info.tokenised;
+          content.push({ kind: 'text', path: p.join('/'), ...info });
+        }
+      } else if (hasImageFill(child)) {
+        content.push({ kind: 'image', path: p.join('/'), ...imageInfo(child) });
+      } else if (isIcon(child)) {
+        content.push({
+          kind: 'icon',
+          path: p.join('/'),
+          name: ctx.componentInfo(child).name,
+        });
+        return;
+      }
+      walk(child, p);
+    });
+  };
+  walk(instance, []);
+  return { content, nodes };
+}
+
+function checkOverrides(instance, nodes, ctx) {
+  const byId = new Map(nodes.map((d) => [d.node.id, d]));
+  byId.set(instance.id, { node: instance, path: '' });
+  const collect = (node) => {
+    (node.overrides || []).forEach((o) => {
+      const target = byId.get(o.id);
+      if (!target) {
+        return; // hidden node
+      }
+      o.overriddenFields
+        .filter((f) => !BENIGN_OVERRIDES.has(f))
+        .filter(
+          (f) =>
+            !(
+              f === 'fills' &&
+              (target.node.fills || []).every((fill) => fill.type === 'IMAGE')
+            ),
+        )
+        .forEach((field) =>
+          ctx.flag('page', 'override', instance, `'${field}' is overridden.`, {
+            path: target.path,
+            field,
+          }),
+        );
+    });
+  };
+  byId.forEach(({ node }) => node.type === 'INSTANCE' && collect(node));
+}
+
+function propertiesOf(instance) {
+  const properties = {};
+  Object.entries(instance.componentProperties || {}).forEach(([k, p]) => {
+    if (p.type !== 'INSTANCE_SWAP') {
+      properties[k.split('#')[0]] = p.value;
+    }
+  });
+  return properties;
+}
+
+function mapInstance(instance, ctx) {
+  const info = ctx.componentInfo(instance);
+  const known = KNOWN[info.key] || null;
+  const box = instance.absoluteBoundingBox;
+  const properties = propertiesOf(instance);
+  const { content, nodes } = instanceContent(instance, ctx);
+  // Inner building blocks often carry the display settings (theme, text size…).
+  const nested = nodes
+    .filter(({ node }) => node.type === 'INSTANCE' && !isIcon(node))
+    .map(({ node, path: p }) => ({
+      path: p,
+      component: ctx.componentInfo(node).name,
+      properties: propertiesOf(node),
+    }))
+    .filter((n) => Object.keys(n.properties).length);
+
+  if (!known) {
+    ctx.flag(
+      'identify',
+      'unknown-component',
+      instance,
+      `'${info.name}' is not a known component: the AI must identify it.`,
+      { key: info.key },
+    );
+  }
+  ((known && known.notes) || []).forEach((note) => {
+    if (!ctx.notesReported.has(note)) {
+      ctx.notesReported.add(note);
+      ctx.flag('library', 'library-drift', instance, note);
+    }
+  });
+  checkOverrides(instance, nodes, ctx);
+
+  return {
+    type: 'component',
+    figmaId: instance.id,
+    figmaComponent: info.name,
+    figmaVariant: info.variant,
+    figmaKey: info.key,
+    ecl: known ? known.ecl : null,
+    width: Math.round(box.width),
+    height: Math.round(box.height),
+    properties,
+    nested,
+    ...(instance.explicitVariableModes && {
+      variableModes: instance.explicitVariableModes,
+    }),
+    content,
+  };
+}
+
+// White counts as no background. Returns the background hex, if any.
+function checkFrameFill(node, ctx) {
+  const fill = (node.fills || []).find(
+    (f) => f.type === 'SOLID' && f.visible !== false && !isWhite(f.color),
+  );
+  if (!fill) {
+    return null;
+  }
+  const bound =
+    (fill.boundVariables && fill.boundVariables.color) ||
+    (node.boundVariables && node.boundVariables.fills);
+  if (!bound) {
+    ctx.flag(
+      'page',
+      'unbound-colour',
+      node,
+      `Background colour ${toHex(fill.color)} is not bound to a token.`,
+    );
+  }
+  return toHex(fill.color);
+}
+
+function mapText(node, ctx) {
+  const info = textInfo(node, ctx);
+  if (!info.tokenised) {
+    ctx.flag(
+      'page',
+      'untokenised-text',
+      node,
+      'Text has no text style or bound variable.',
+    );
+  }
+  delete info.tokenised;
+  return { type: 'text', figmaId: node.id, ...info };
+}
+
+// 12-column span from the item's share of the row, gaps included.
+function mapRow(node, children, ctx) {
+  const gap = node.itemSpacing || 0;
+  const widths = children.map((c) => c.absoluteBoundingBox.width);
+  const total = widths.reduce((a, b) => a + b, 0) + gap * (children.length - 1);
+  const columns = children.map((child, i) => ({
+    span: Math.round((12 * (widths[i] + gap)) / (total + gap)),
+    blocks: mapNode(child, ctx),
+  }));
+  const spans = columns.map((c) => c.span);
+  if (spans.reduce((a, b) => a + b, 0) !== 12) {
+    ctx.flag(
+      'page',
+      'grid',
+      node,
+      `Row widths do not fit the 12-column grid (spans: ${spans.join('+')}).`,
+    );
+  }
+  return { type: 'row', figmaId: node.id, figmaName: node.name, gap, columns };
+}
+
+function mapNode(node, ctx) {
+  if (!isShown(node)) {
+    return [];
+  }
+  if (node.type === 'INSTANCE') {
+    return [mapInstance(node, ctx)];
+  }
+  if (node.type === 'TEXT') {
+    return node.characters.trim() ? [mapText(node, ctx)] : [];
+  }
+  if (node.type !== 'FRAME' && node.type !== 'GROUP') {
+    ctx.flag(
+      'page',
+      'loose-shape',
+      node,
+      `Loose ${node.type} outside any component.`,
+    );
+    return [];
+  }
+  checkFrameFill(node, ctx);
+  const image = hasImageFill(node)
+    ? [
+        {
+          type: 'image',
+          figmaId: node.id,
+          figmaName: node.name,
+          ...imageInfo(node),
+        },
+      ]
+    : [];
+  const children = (node.children || []).filter(isShown);
+  if (node.layoutMode === 'HORIZONTAL' && children.length > 1) {
+    return [...image, mapRow(node, children, ctx)];
+  }
+  const blocks = [...image, ...children.flatMap((c) => mapNode(c, ctx))];
+  // Keep the frame (and its name, an identification hint) around several blocks.
+  return blocks.length > 1
+    ? [{ type: 'group', figmaId: node.id, figmaName: node.name, blocks }]
+    : blocks;
+}
+
+function checkViewports(sections, ctx) {
+  const byViewport = new Map();
+  const visit = (block) => {
+    const viewport = Object.entries(block.properties || {}).find(([k]) =>
+      /viewport/i.test(k),
+    );
+    if (viewport) {
+      if (!byViewport.has(viewport[1])) {
+        byViewport.set(viewport[1], new Set());
+      }
+      byViewport.get(viewport[1]).add(block.figmaComponent);
+    }
+    (block.blocks || []).forEach(visit);
+    (block.columns || []).forEach((c) => c.blocks.forEach(visit));
+  };
+  sections.forEach(visit);
+  if (byViewport.size > 1) {
+    const detail = [...byViewport]
+      .map(([v, names]) => `${v}: ${[...names].join(', ')}`)
+      .join(' | ');
+    ctx.flags.push({
+      category: 'advisory',
+      kind: 'mixed-viewports',
+      message: `Components use different Viewport variants (${detail}).`,
+    });
+  }
+}
+
+function extract(data, nodeId) {
+  const id = nodeId || Object.keys(data.nodes)[0];
+  const entry = data.nodes[id];
+  if (!entry) {
+    throw new Error(`Node ${id} not found in export`);
+  }
+  const root = entry.document;
+  const ctx = createContext(entry);
+
+  const sections = (root.children || []).filter(isShown).map((child) => {
+    if (child.type === 'INSTANCE') {
+      return mapInstance(child, ctx);
+    }
+    const background = checkFrameFill(child, ctx);
+    return {
+      type: 'section',
+      figmaId: child.id,
+      figmaName: child.name,
+      ...(background && { background }),
+      blocks: (child.children || []).flatMap((c) => mapNode(c, ctx)),
+    };
+  });
+  checkViewports(sections, ctx);
+
+  return {
+    source: {
+      file: data.name,
+      lastModified: data.lastModified,
+      nodeId: id,
+      frame: root.name,
+      width: root.absoluteBoundingBox.width,
+    },
+    sections,
+    flags: ctx.flags,
+  };
+}
+
+function summary(model) {
+  const lines = [
+    `${model.source.frame}: ${model.sections.length} top-level blocks, ${model.flags.length} flags`,
+  ];
+  const byCategory = {};
+  model.flags.forEach((f) => {
+    (byCategory[f.category] ||= []).push(f);
+  });
+  Object.entries(byCategory).forEach(([category, flags]) => {
+    lines.push(`\n[${category}] ${flags.length}`);
+    const grouped = new Map();
+    flags.forEach((f) => {
+      const k = `${f.kind}: ${f.message}`;
+      grouped.set(k, (grouped.get(k) || 0) + 1);
+    });
+    grouped.forEach((n, k) => lines.push(`  ${n > 1 ? `${n}× ` : ''}${k}`));
+  });
+  return lines.join('\n');
+}
+
+if (require.main === module) {
+  const args = parseArgs(process.argv.slice(2));
+  const model = extract(
+    JSON.parse(fs.readFileSync(path.resolve(args.input), 'utf8')),
+    args.node,
+  );
+  const json = `${JSON.stringify(model, null, 2)}\n`;
+  if (args.out) {
+    fs.writeFileSync(path.resolve(args.out), json);
+  } else {
+    process.stdout.write(json);
+  }
+  console.error(summary(model));
+}
+
+module.exports = { extract };

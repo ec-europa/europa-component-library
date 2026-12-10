@@ -93,11 +93,11 @@ function standardSiteHeader(req, clone, suffix, system) {
   return siteHeader;
 }
 
-// Mega-menu's rarely-used blocks (info/featured/promotional) appear at every
-// nesting level, so strip them recursively.
+// Mega-menu's rarely-used blocks (info/featured/promotional, and the demo's
+// raw-HTML container) appear at every nesting level, so strip them recursively.
 function stripMegaMenu(items) {
   return items.map((item) => {
-    const { info, featured, promotional, ...rest } = item;
+    const { info, featured, promotional, container, ...rest } = item;
     if (rest.children) rest.children = stripMegaMenu(rest.children);
     return rest;
   });
