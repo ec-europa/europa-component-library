@@ -19,11 +19,6 @@ $list: null !default;
   padding-inline-start: map.get($list, 'ordered', 'padding-start');
 
   @include mixins.responsive-font(map.get($list, 'ordered', 'font'));
-
-  // Remove spacing in some situation
-  .ecl-featured-item__item & {
-    padding-inline-start: 0;
-  }
 }
 
 .ecl-ordered-list .ecl-ordered-list,
