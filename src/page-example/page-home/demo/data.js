@@ -33,9 +33,9 @@ banner.link = {
     icon_position: 'after',
   },
   icon: {
-    name: 'corner-arrow',
+    name: 'arrow-right',
+    family: 'phosphor',
     size: 'xs',
-    transform: 'rotate-90',
   },
 };
 banner.picture.img.src =
@@ -100,7 +100,6 @@ const system = getSystem();
 
 const data = {
   system,
-  icon_path: '/icons.svg',
   site_header: system === 'eu' ? dataSiteHeaderEU : dataSiteHeaderEC,
   site_footer: system === 'eu' ? dataSiteFooterEU : dataSiteFooterEC,
   page_header: pageHeader,

@@ -30,6 +30,7 @@
     "stop": "pkill -f 'ecl-builder' ; pkill -f 'STORYBOOK_SYSTEM' ; true",
     "test": "run-p test:*",
     "test:components": "vitest run --config vitest.config.mjs",
+    "test:static-pages": "node scripts/static-pages/smoke.js",
     "test:coding-conventions": "pnpm run lint && pnpm run pretty-check",
     "test:token-analysis": "vitest run --config scripts/token-analysis/vitest.config.mjs",
     "update-deps": "npm-check-updates -i -ws",
