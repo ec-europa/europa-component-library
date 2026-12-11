@@ -91,7 +91,7 @@ const getArgs = (data) => {
     args.description = data.description;
     args.description_position = 'top';
   }
-  if (data.picture_background.img.src) {
+  if (data.picture_background?.img?.src) {
     args.background_image_url = data.picture_background.img.src;
     args.picture_position = 'top';
   }
@@ -298,7 +298,7 @@ const prepareData = (data, args) => {
     clone.description_position = args.description_position;
   }
 
-  if (!args.show_picture) {
+  if (!args.show_picture || !args.background_image_url) {
     delete clone.picture_background;
   } else if (args.background_image_url) {
     clone.picture_position = args.picture_position;
