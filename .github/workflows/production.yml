@@ -1,5 +1,8 @@
 name: ECL v5 release
 
+permissions:
+  contents: read
+
 on:
   push:
     branches:
@@ -10,16 +13,18 @@ jobs:
   deploy-release:
     runs-on: ubuntu-latest
     name: build and deploy the release
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24.22.2
       - name: Install pnpm
         run: npm install -g pnpm@12.18.0
       - name: Get tag
         id: tag
-        uses: dawidd6/action-get-tag@v1
+        uses: dawidd6/action-get-tag@727a6f0a561be04e09013531e73a3983a65e3479 # v1
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Build presets
@@ -37,7 +42,7 @@ jobs:
       - name: Set commit
         run: echo ${{ github.sha }} > dist/website/.commit
       - name: Deploy to cdn
-        uses: keithweaver/aws-s3-github-action@v1.0.0
+        uses: keithweaver/aws-s3-github-action@46dd0263ee582cbb2e81ad88209198d26d7a67c6 # v1.0.0
         with:
           command: cp
           source: ./dist/packages
@@ -47,7 +52,7 @@ jobs:
           aws_region: ${{ secrets.AWS_DEFAULT_REGION }}
           flags: --recursive
       - name: Install zip
-        uses: montudor/action-zip@v1
+        uses: montudor/action-zip@a8e75c9faefcd80fac3baf53ef40b9b119d5b702 # v1
       - name: Create the package
         run: zip -r -qq europa-component-library-${{ steps.tag.outputs.tag }}.zip .
         working-directory: dist/website
@@ -60,7 +65,7 @@ jobs:
       - name: Create the list of packages
         run: sh ./scripts/packagesList.sh
       - name: Deploy packages to github
-        uses: AButler/upload-release-assets@v2.0
+        uses: AButler/upload-release-assets@ec6d3263266dc57eb6645b5f75e827987f7c217d # v2.0
         with:
           files: 'dist/website/europa-component-library-*.zip;dist/packages/europa-component-library-*-sri.json;dist/packages/ec/*.zip;dist/packages/eu/*.zip;ECL-npm-packages'
           repo-token: ${{ secrets.GITHUB_TOKEN }}
@@ -72,12 +77,12 @@ jobs:
       - name: Set commit
         run: echo ${{ github.sha }} > dist/website/.commit
       - name: Install zip
-        uses: montudor/action-zip@v1
+        uses: montudor/action-zip@a8e75c9faefcd80fac3baf53ef40b9b119d5b702 # v1
       - name: Create the package for the archive
         run: zip -r -qq europa-component-library-${{ steps.tag.outputs.tag }}-archive.zip .
         working-directory: dist/website
       - name: Deploy archive to github
-        uses: AButler/upload-release-assets@v2.0
+        uses: AButler/upload-release-assets@ec6d3263266dc57eb6645b5f75e827987f7c217d # v2.0
         with:
           files: 'dist/website/europa-component-library-*.zip'
           repo-token: ${{ secrets.GITHUB_TOKEN }}

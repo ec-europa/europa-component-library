@@ -1,5 +1,8 @@
 name: CI
 
+permissions:
+  contents: read
+
 on:
   pull_request:
     types: [opened, synchronize]
@@ -12,16 +15,19 @@ jobs:
     name: Validate PR title
     runs-on: ubuntu-latest
     if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
-      - uses: amannn/action-semantic-pull-request@v5
+      - uses: amannn/action-semantic-pull-request@e32d7e603df1aa1ba07e981f2a23455dee596825 # v5
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   audit:
     name: audit
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24.22.2
       - name: Install pnpm
@@ -32,8 +38,8 @@ jobs:
     name: tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24.22.2
       - name: Install pnpm
@@ -50,8 +56,8 @@ jobs:
     name: size
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24.22.2
       - name: Install pnpm
@@ -68,11 +74,16 @@ jobs:
     name: deploy preview
     runs-on: ubuntu-latest
     if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      deployments: write
+      issues: write
+      statuses: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24.22.2
       - name: Install pnpm
@@ -83,13 +94,17 @@ jobs:
         run: pnpm build:icons
       - name: Package application
         run: pnpm dist
-      - uses: jpoehnelt/reusable-workspace/save@v1
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ github.workspace }}
+          key: -reusable-workspace-${{ runner.os }}-${{ github.workflow_sha }}-${{ github.sha }}
       - name: Deploy to Netlify
-        uses: nwtgck/actions-netlify@v2.0
+        uses: nwtgck/actions-netlify@5da65c9f74c7961c5501a3ba329b8d0912f39c03 # v2.0
         with:
           alias: ecl-preview-${{ github.event.number }}
           publish-dir: 'dist/website'
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          enable-commit-comment: false
         env:
           NETLIFY: true
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
@@ -100,8 +115,12 @@ jobs:
     needs: deploy-pull-request-preview
     runs-on: ubuntu-latest
     steps:
-      - uses: jpoehnelt/reusable-workspace/restore@v1
-      - uses: chromaui/action@latest
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ github.workspace }}
+          key: -reusable-workspace-${{ runner.os }}-${{ github.workflow_sha }}-${{ github.sha }}
+          fail-on-cache-miss: true
+      - uses: chromaui/action@eebcb78905f6b78acdca530daa021bce5502cb90 # v18.19.1
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           storybookBuildDir: dist/website/playground/ec
@@ -111,8 +130,12 @@ jobs:
     needs: deploy-pull-request-preview
     runs-on: ubuntu-latest
     steps:
-      - uses: jpoehnelt/reusable-workspace/restore@v1
-      - uses: chromaui/action@latest
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ github.workspace }}
+          key: -reusable-workspace-${{ runner.os }}-${{ github.workflow_sha }}-${{ github.sha }}
+          fail-on-cache-miss: true
+      - uses: chromaui/action@eebcb78905f6b78acdca530daa021bce5502cb90 # v18.19.1
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN_EU }}
           storybookBuildDir: dist/website/playground/eu
@@ -120,11 +143,15 @@ jobs:
     name: deploy release branch
     runs-on: ubuntu-latest
     if: github.event_name == 'push' && endsWith(github.ref, '-dev')
+    permissions:
+      contents: read
+      deployments: write
+      statuses: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24.22.2
       - name: Install pnpm
@@ -135,13 +162,17 @@ jobs:
         run: pnpm build:icons
       - name: Package application
         run: pnpm dist
-      - uses: jpoehnelt/reusable-workspace/save@v1
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ github.workspace }}
+          key: -reusable-workspace-${{ runner.os }}-${{ github.workflow_sha }}-${{ github.sha }}
       - name: Deploy to Netlify
-        uses: nwtgck/actions-netlify@v2.0
+        uses: nwtgck/actions-netlify@5da65c9f74c7961c5501a3ba329b8d0912f39c03 # v2.0
         with:
           alias: ${{ github.ref_name }}
           publish-dir: 'dist/website'
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          enable-commit-comment: false
         env:
           NETLIFY: true
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
@@ -151,8 +182,12 @@ jobs:
     needs: deploy-release-branch
     runs-on: ubuntu-latest
     steps:
-      - uses: jpoehnelt/reusable-workspace/restore@v1
-      - uses: chromaui/action@latest
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ github.workspace }}
+          key: -reusable-workspace-${{ runner.os }}-${{ github.workflow_sha }}-${{ github.sha }}
+          fail-on-cache-miss: true
+      - uses: chromaui/action@eebcb78905f6b78acdca530daa021bce5502cb90 # v18.19.1
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           storybookBuildDir: dist/website/playground/ec
@@ -161,8 +196,12 @@ jobs:
     needs: deploy-release-branch
     runs-on: ubuntu-latest
     steps:
-      - uses: jpoehnelt/reusable-workspace/restore@v1
-      - uses: chromaui/action@latest
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ github.workspace }}
+          key: -reusable-workspace-${{ runner.os }}-${{ github.workflow_sha }}-${{ github.sha }}
+          fail-on-cache-miss: true
+      - uses: chromaui/action@eebcb78905f6b78acdca530daa021bce5502cb90 # v18.19.1
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN_EU }}
           storybookBuildDir: dist/website/playground/eu
