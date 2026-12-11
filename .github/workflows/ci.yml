@@ -77,7 +77,7 @@ jobs:
     permissions:
       contents: read
       deployments: write
-      issues: write
+      pull-requests: write
       statuses: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -104,6 +104,7 @@ jobs:
           alias: ecl-preview-${{ github.event.number }}
           publish-dir: 'dist/website'
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          enable-pull-request-comment: true
           enable-commit-comment: false
         env:
           NETLIFY: true
