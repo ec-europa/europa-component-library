@@ -99,7 +99,7 @@ jobs:
           path: ${{ github.workspace }}
           key: workspace-${{ runner.os }}-${{ github.workflow_sha }}-${{ github.sha }}
       - name: Deploy to Netlify
-        uses: nwtgck/actions-netlify@5da65c9f74c7961c5501a3ba329b8d0912f39c03 # v2.0
+        uses: nwtgck/actions-netlify@d22a32a27c918fe470bbc562e984f80ec48c2668 # v4.0.0
         with:
           alias: ecl-preview-${{ github.event.number }}
           publish-dir: 'dist/website'
@@ -174,7 +174,7 @@ jobs:
           path: ${{ github.workspace }}
           key: workspace-${{ runner.os }}-${{ github.workflow_sha }}-${{ github.sha }}
       - name: Deploy to Netlify
-        uses: nwtgck/actions-netlify@5da65c9f74c7961c5501a3ba329b8d0912f39c03 # v2.0
+        uses: nwtgck/actions-netlify@d22a32a27c918fe470bbc562e984f80ec48c2668 # v4.0.0
         with:
           alias: ${{ github.ref_name }}
           publish-dir: 'dist/website'
