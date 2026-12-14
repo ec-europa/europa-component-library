@@ -47,8 +47,11 @@ $accordion-print: null !default;
   display: block;
   font: map.get($accordion-print, 'content-font');
   margin-top: map.get($theme, 'spacing-print', 'm');
-  max-width: var(--max-w);
   break-inside: avoid;
+
+  &:not(.ecl-accordion--no-max-width &) {
+    max-width: var(--max-w);
+  }
 }
 
 .ecl-accordion__item::details-content {
