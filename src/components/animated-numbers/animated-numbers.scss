@@ -50,6 +50,23 @@ $animated-numbers: null !default;
   .ecl-animated-numbers--with-background.ecl-animated-numbers--border & {
     gap: 3rem;
   }
+
+  // Align header and content rows across items when at least one has a header
+  &:has(.ecl-animated-number__header) {
+    .ecl-animated-number {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+
+    .ecl-animated-number__header {
+      grid-row: 1;
+    }
+
+    .ecl-animated-number__content {
+      grid-row: 2;
+    }
+  }
 }
 
 .ecl-animated-number {
@@ -107,6 +124,7 @@ $animated-numbers: null !default;
 }
 
 .ecl-animated-number__icon {
+  flex-shrink: 0;
   margin-inline-start: auto;
 
   .ecl-animated-numbers--counter-color & {
@@ -122,7 +140,6 @@ $animated-numbers: null !default;
 .ecl-animated-number__content {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   gap: var(--s-m);
   align-self: stretch;
 }
