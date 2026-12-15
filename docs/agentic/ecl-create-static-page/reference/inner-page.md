@@ -17,7 +17,7 @@ Use the examples as a reference, but don't copy them as they are.
 
 ## Structure
 
-- **page-header**: title visible and breadcrumb filled. Use `lib-inner.js`'s
+- **page-header**: title visible and breadcrumb filled. Use `lib/inner.js`'s
   `innerPageHeader()`, then set `title` and `breadcrumb.links`.
 - **No hero.** A single-column Banner is content below the page-header, without
   `full_width`.

@@ -22,30 +22,58 @@ node scripts/static-pages/serve.js              # preview on http://localhost:80
 `build.js` expects `dist/{page}/{page}.html.twig` and `dist/{page}/{page}.data.js` to
 exist. Writing them is the skill's job.
 
-## Files
+## Layout
 
-| File              | Purpose                                                                                                                                                                                                                                    |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `build.js`        | Renders `{page}.html.twig` with `{page}.data.js` through the repo's Twing setup, copies the preset assets next to it and wraps the result in an HTML skeleton (Webtools icons, `ECL.autoInit()`, optional stylesheets in the right order). |
-| `verify.js`       | Checks a built page. It fails on `[object Object]` in the output, missing local assets, or a wrong HTTP status or `Content-Type` when served. It also lists the page's headings and icons for a manual check.                              |
-| `serve.js`        | Dependency-free local server. Pages must be served over `http://`: from `file://`, module scripts and the icon script are blocked, so JS and icons don't work.                                                                             |
-| `screenshot.js`   | Full-page screenshot of a built page with the system's Chromium; with a Figma render, side-by-side slices to compare them (`source/compare-{n}.png`).                                                                                      |
-| `lib.js`          | Helpers shared by every page type: preset asset copy, loader for components' `demo/data*.js`, standard site header and footer, mega-menu trimming, stock and picsum images.                                                                |
-| `lib-homepage.js` | Page-header data for a homepage: title visually hidden, no breadcrumb.                                                                                                                                                                     |
-| `lib-inner.js`    | Page-header data for an inner page: title and breadcrumb shown.                                                                                                                                                                            |
-| `lib-figma.js`    | Reads a Figma page model by node id (text, icons, images, row spans) for a page built from a Figma export.                                                                                                                                 |
-| `figma/`          | Figma export tools: `extract.js` (page model, flags), `inspect.js` (model outline), `fetch-images.js`, `catalogue.js` (components to match), `color-modes.js` (EC colour modes), `known-components.json`.                                  |
-| `smoke.js`        | Copies each `fixtures/{page}/` into `dist/` and builds and verifies it for EC and EU. Run as `pnpm test:static-pages`, part of `pnpm test` in CI.                                                                                          |
-| `fixtures/`       | Minimal homepage and inner page built only from demo data, used by `smoke.js` and as working examples.                                                                                                                                     |
+```
+scripts/static-pages/
+├── build.js, verify.js, serve.js   # commands: build, check, preview a page
+├── screenshot.js                   # command: full-page screenshot (+ Figma comparison)
+├── smoke.js                        # command: pnpm test:static-pages
+├── lib/                            # helpers required by {page}.data.js
+├── figma/                          # commands and data for a page built from Figma
+├── fixtures/                       # minimal example pages, used by smoke.js
+└── dist/                           # generated pages (not tracked)
+```
 
-A new page type gets its own `lib-{type}.js` and its own
+### Commands
+
+| File            | Purpose                                                                                                                                                                                                                                    |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `build.js`      | Renders `{page}.html.twig` with `{page}.data.js` through the repo's Twing setup, copies the preset assets next to it and wraps the result in an HTML skeleton (Webtools icons, `ECL.autoInit()`, optional stylesheets in the right order). |
+| `verify.js`     | Checks a built page. It fails on `[object Object]` in the output, missing local assets, or a wrong HTTP status or `Content-Type` when served. It also lists the page's headings and icons, and warns about unknown icon names.             |
+| `serve.js`      | Dependency-free local server. Pages must be served over `http://`: from `file://`, module scripts and the icon script are blocked, so JS and icons don't work.                                                                             |
+| `screenshot.js` | Full-page screenshot of a built page with the system's Chromium; with a Figma render, side-by-side slices to compare them (`source/compare-{n}.png`).                                                                                      |
+| `smoke.js`      | Copies each `fixtures/{page}/` into `dist/` and builds and verifies it for EC and EU. Run as `pnpm test:static-pages`, part of `pnpm test` in CI.                                                                                          |
+
+### `lib/`
+
+| File          | Purpose                                                                                                                                                                     |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `common.js`   | Helpers shared by every page type: preset asset copy, loader for components' `demo/data*.js`, standard site header and footer, mega-menu trimming, stock and picsum images. |
+| `homepage.js` | Page-header data for a homepage: title visually hidden, no breadcrumb.                                                                                                      |
+| `inner.js`    | Page-header data for an inner page: title and breadcrumb shown.                                                                                                             |
+| `figma.js`    | Reads a Figma page model by node id (text, icons, images, repeated parts, row spans).                                                                                       |
+
+A new page type gets its own `lib/{type}.js` and its own
 `docs/agentic/ecl-create-static-page/reference/{type}.md`.
+
+### `figma/`
+
+| File                    | Purpose                                                               |
+| ----------------------- | --------------------------------------------------------------------- |
+| `extract.js`            | Figma export → page model (`source/model.json`) and flags.            |
+| `inspect.js`            | Prints the page model as an outline, with node ids and layer paths.   |
+| `fetch-images.js`       | Downloads the images the page uses from an image-fill export.         |
+| `catalogue.js`          | ECL components with their display options, to match blocks against.   |
+| `color-modes.js`        | EC colour mode of each block, and its background utility.             |
+| `report.js`             | `figma-report.md` → shareable HTML report (`--standalone`: one file). |
+| `known-components.json` | Confirmed Figma component → ECL matches.                              |
 
 ## Smoke test
 
 If the smoke test fails after a component change, the change probably broke a demo data file
-that `lib.js` relies on (site-header, site-footer, page-header, menu, mega-menu). Fix the helper
-in `lib.js` or the fixture rather than the component.
+that `lib/common.js` relies on (site-header, site-footer, page-header, menu, mega-menu). Fix
+the helper or the fixture rather than the component.
 
 ## Output
 

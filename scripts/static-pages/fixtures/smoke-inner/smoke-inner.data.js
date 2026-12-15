@@ -3,8 +3,8 @@ const {
   standardSiteHeader,
   standardSiteFooter,
   stripMegaMenu,
-} = require('../../lib.js');
-const { innerPageHeader } = require('../../lib-inner.js');
+} = require('../../lib/common.js');
+const { innerPageHeader } = require('../../lib/inner.js');
 
 module.exports = function buildData({ SYSTEM, req, clone }) {
   const siteHeader = standardSiteHeader(req, clone, SYSTEM, SYSTEM);

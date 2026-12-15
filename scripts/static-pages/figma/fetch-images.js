@@ -5,7 +5,7 @@
  * in that export are pre-signed: this script needs no token.
  *
  * Images are saved as assets/figma/{imageRef}.{ext} in the page folder, and
- * listed in source/images.json (imageRef -> relative path) for lib-figma.js.
+ * listed in source/images.json (imageRef -> relative path) for lib/figma.js.
  *
  * Usage: node scripts/static-pages/figma/fetch-images.js <images-export.json> <page>
  */

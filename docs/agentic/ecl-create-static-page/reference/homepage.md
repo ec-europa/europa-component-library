@@ -5,7 +5,7 @@ Step 1 rules for a homepage. Return to [`SKILL.md`](../SKILL.md) for Step 2.
 ## Structure
 
 - **page-header**: always present but visually hidden, because it holds the page's
-  only `<h1>`. Use `lib-homepage.js`'s `homepagePageHeader()` and set `title`.
+  only `<h1>`. Use `lib/homepage.js`'s `homepagePageHeader()` and set `title`.
 - **Hero**: Banner, Carousel, or nothing (only the hidden page-header). Never
   Spotlight: it is a content callout, even though it looks like a hero (guidance from
   the ECL team). Set `full_width: true` on a Banner or Carousel hero.

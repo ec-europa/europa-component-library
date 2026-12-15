@@ -94,7 +94,7 @@ the repo.
      the render and flag what ECL can't follow. A mode whose block has no colour
      changing with it has nothing to apply: leave it out.
 4. **Write.** `{page}.data.js` reads the content from `source/model.json` by Figma
-   node id with `lib-figma.js`: never retype Figma text.
+   node id with `lib/figma.js`: never retype Figma text.
    - `indexModel(model)` → `node(id)`; `texts(block)` and `images(block)` read a
      block and everything in it; `textsWhere(block, /path/)`, `icons(block)`;
      `contentOf(block)` for all items in order; `splitAt(items, isStart)` cuts
@@ -123,6 +123,15 @@ the repo.
      the design, open question).
    - Not from Figma: links, demo content, invented options.
    - Images, with no alt text (Figma has none).
+
+   Readers include designers and managers: plain words, one point per item.
+   Then make the HTML version, with the summary, the side-by-side view and the
+   flags grouped by who acts (`--standalone` embeds the images in one file to
+   send):
+
+   ```bash
+   node scripts/static-pages/figma/report.js {page} [--standalone]
+   ```
 
 ## Rules
 

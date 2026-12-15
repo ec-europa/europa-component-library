@@ -43,7 +43,7 @@ Then open the reference file for the chosen type. It may ask a follow-up questio
 
 Rules for every page type:
 
-- `site-header` first, `site-footer` last. Start from `lib.js`'s
+- `site-header` first, `site-footer` last. Start from `lib/common.js`'s
   `standardSiteHeader()` / `standardSiteFooter()` (logos wired, login and custom
   action removed). Use `site-footer-{ec|eu}.html.twig` for the system.
 - The nav is not in site-header's demo data. Take it from `menu/demo/data--{ec,eu}.js`
@@ -132,7 +132,7 @@ Create in `scripts/static-pages/dist/{page}/`:
 - `{page}.html.twig`: the Step 1 composition.
 - `{page}.data.js`:
   `module.exports = function buildData({ REPO, PAGE_DIR, ASSETS_DIR, SYSTEM, req, clone }) { … return data; }`.
-  Require `../../lib.js` and only the `lib-{type}.js` of the page's type.
+  Require `../../lib/common.js` and only the `lib/{type}.js` of the page's type.
 
 The `fixtures/` folder has two minimal working examples.
 

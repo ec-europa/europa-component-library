@@ -1,6 +1,9 @@
 // Smoke-test fixture: homepage built from component demo data only.
-const { standardSiteHeader, standardSiteFooter } = require('../../lib.js');
-const { homepagePageHeader } = require('../../lib-homepage.js');
+const {
+  standardSiteHeader,
+  standardSiteFooter,
+} = require('../../lib/common.js');
+const { homepagePageHeader } = require('../../lib/homepage.js');
 
 module.exports = function buildData({ SYSTEM, req, clone }) {
   const siteHeader = standardSiteHeader(req, clone, SYSTEM, SYSTEM);

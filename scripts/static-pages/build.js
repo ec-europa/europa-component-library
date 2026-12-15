@@ -17,13 +17,13 @@
 // preset assets, not a shared top-level dist/assets/) — that's what makes
 // `dist/{page}/` deployable standalone by itself, matching this whole
 // pipeline's actual goal (see the skill doc's intro). Only
-// build.js/lib.js/serve.js (the reusable pipeline itself) are tracked for
+// the scripts and lib/ (the reusable pipeline itself) are tracked for
 // now; this is still a PoC, so no per-page content is kept in the repo
 // yet — check what's in dist/ before wiping it.
 
 const path = require('path');
 const fs = require('fs');
-const { copyPresetAssets, clone, makeReq } = require('./lib');
+const { copyPresetAssets, clone, makeReq } = require('./lib/common');
 
 const PAGE = process.argv[2] || 'homepage';
 const SYSTEM = process.argv[3] || 'ec';
