@@ -1,0 +1,7 @@
+$keys: ('surface-utility');
+
+@each $key in $keys {
+  .ecl-u-bg-#{$key} {
+    background-color: var(--cm-#{$key}) !important;
+  }
+}

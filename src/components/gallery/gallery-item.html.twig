@@ -75,10 +75,6 @@
   {% set _media_share_path = _item.share_path %}
 
   {% if _item.video is not empty or _item.embedded_video is not empty %}
-    {% set _item = _item|merge({
-      title_always_visible: true 
-    }) %}
-
     {% if _item.title is not empty %}
       {% set _video_title = _item.title %}
     {% endif %}

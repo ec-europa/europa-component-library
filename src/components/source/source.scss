@@ -31,7 +31,7 @@ $source: null !default;
 .ecl-source__item {
   display: inline;
 
-  &:not(:last-child)::after {
+  &:not(.is-last)::after {
     color: map.get($source, 'separator-color');
     content: '\00a0| ';
     display: inline;
@@ -62,7 +62,7 @@ $source: null !default;
 .ecl-source--inverted {
   color: map.get($source, 'color-inverted');
 
-  .ecl-source__item:not(:last-child)::after {
+  .ecl-source__item:not(.is-last)::after {
     color: map.get($source, 'color-inverted');
   }
 }
