@@ -12,12 +12,13 @@
 //      a flattened/misshapen nested field (that doc's Step 2). Silent at
 //      build time, only visible in the rendered output.
 //   2. Every local href/src/srcset="assets/..." resolves on disk.
-//   3. Dumps <h1>/<h2> text for a human skim — including a homepage's
+//   3. Dumps <h1>–<h6> text for a human skim — including a homepage's
 //      visually-hidden <h1>, which is exactly where the page-header
 //      title-shape bug (Step 2) shows up: build succeeds, <h1> silently
 //      keeps its placeholder text.
-//   4. Dumps the distinct wt-icon-* classes rendered, warning on any icon
-//      without a family segment (wt-icon--name vs wt-icon-{family}--name):
+//   4. Dumps the distinct wt-icon-* classes rendered, warns on names missing
+//      from their Webtools family's list (skipped when offline), and on any
+//      icon without a family segment (wt-icon--name vs wt-icon-{family}--name):
 //      ECL components all set a family themselves now, so one of those is
 //      almost always a page-authored icon missing `family: 'phosphor'`.
 //   5. Starts serve.js on a scratch port, requests the page, its module
@@ -87,8 +88,12 @@ if (missingAssets.length > 0) {
 }
 
 // --- 3. heading dump (informational) ---
-const headings = [...html.matchAll(/<h([1-2])[^>]*>([^<]*)/g)].map(
-  (m) => `h${m[1]}: ${m[2].trim()}`,
+const headings = [...html.matchAll(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/g)].map(
+  (m) =>
+    `h${m[1]}: ${m[2]
+      .replace(/<[^>]+>/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()}`,
 );
 info(
   `${headings.length} heading(s) found — skim for the real page title/section labels`,
@@ -115,10 +120,41 @@ const noFamily = iconClasses.filter(
   (c) => /^wt-icon--/.test(c) && !STYLE_MODIFIERS.includes(c),
 );
 info(`${iconClasses.length} distinct icon class(es) rendered`);
+console.log(`      ${iconClasses.join(' ')}`);
 if (noFamily.length > 0) {
   info(
     `  WARN ${noFamily.length} without a family segment — likely a missing family: 'phosphor' (renders nothing if the name is Phosphor-only): ${noFamily.join(', ')}`,
   );
+}
+
+// Names missing from their family on Webtools render nothing. Offline: skipped.
+async function checkIconNames() {
+  const byFamily = {};
+  iconClasses.forEach((c) => {
+    const m = c.match(/^wt-icon-([a-z]+)--([a-z0-9-]+)$/);
+    if (m) {
+      (byFamily[m[1]] ||= []).push(m[2]);
+    }
+  });
+  for (const [family, names] of Object.entries(byFamily)) {
+    let known;
+    try {
+      const res = await fetch(
+        `https://webtools.europa.eu/rest/wshape?family=${family}`,
+        { signal: AbortSignal.timeout(10000) },
+      );
+      known = (await res.json()).data[family].name;
+    } catch {
+      info(`  icon names not checked (Webtools '${family}' list unavailable)`);
+      continue;
+    }
+    const missing = names.filter((n) => !known.includes(n));
+    if (missing.length) {
+      info(
+        `  WARN not in the Webtools '${family}' family (renders nothing): ${missing.join(', ')}`,
+      );
+    }
+  }
 }
 
 // --- 5. serve + request ---
@@ -190,8 +226,12 @@ async function checkServed() {
   }
 }
 
-checkServed().then(() => {
-  console.log('');
-  console.log(failed ? 'RESULT: FAIL — see FAIL lines above' : 'RESULT: PASS');
-  process.exit(failed ? 1 : 0);
-});
+checkIconNames()
+  .then(checkServed)
+  .then(() => {
+    console.log('');
+    console.log(
+      failed ? 'RESULT: FAIL — see FAIL lines above' : 'RESULT: PASS',
+    );
+    process.exit(failed ? 1 : 0);
+  });

@@ -10,8 +10,9 @@
  *   colours in the active mode. A colour is evidence for an ECL mode when one
  *   of that mode's tokens takes it and the default doesn't
  *   (ecl-ec-color-modes.css against ecl-ec.css). No such colour: neutral.
- * When both exist and disagree, a collection the variables export doesn't name
- * overrides the named mode there: the colours are the better guide.
+ * Semi-transparent paints are left out: their displayed colour isn't a token's.
+ * Each part's own background is matched to the ecl-u-bg-* utilities that give
+ * it in that mode.
  *
  * Usage: node scripts/static-pages/figma/color-modes.js <export.json>
  *   [--variables <variables.json>] [--node <id>]
@@ -123,6 +124,7 @@ const walk = (node, part, inherited, depth) => {
   }
   [...(node.fills || []), ...(node.strokes || [])]
     .filter((p) => p.type === 'SOLID' && p.visible !== false)
+    .filter((p) => (p.opacity ?? 1) === 1 && (p.color.a ?? 1) === 1)
     .filter((p) => p.boundVariables && p.boundVariables.color)
     .forEach((p) => current.colours.add(toHex(p.color)));
   (node.children || []).forEach((c) => walk(c, current, modeIds, depth + 1));
@@ -174,6 +176,41 @@ const eclMode = (name) => {
   return slug === 'default' || modes.has(slug) ? slug : null;
 };
 
+// Background utilities (ecl-u-bg-*) and the token each one sets.
+const utilities = [
+  ...fs
+    .readFileSync(
+      path.join(
+        REPO,
+        'src/presets/ec/dist/styles/optional/ecl-ec-utilities.css',
+      ),
+      'utf8',
+    )
+    .matchAll(/\.(ecl-u-bg-[\w-]+)\{background-color:var\((--cm-[\w-]+)\)/g),
+].map(([, cls, token]) => [cls, token]);
+// The part's own opaque background, and the utilities giving it in `mode`.
+const background = (node, mode) => {
+  const fill = (node.fills || []).find(
+    (p) =>
+      p.type === 'SOLID' &&
+      p.visible !== false &&
+      (p.opacity ?? 1) === 1 &&
+      (p.color.a ?? 1) === 1,
+  );
+  if (!fill) {
+    return '';
+  }
+  const hex = toHex(fill.color);
+  if (hex === '#ffffff') {
+    return '';
+  }
+  const own = modes.get(mode) || defaults;
+  const classes = utilities
+    .filter(([, token]) => own.get(token) === hex)
+    .map(([cls]) => cls);
+  return ` bg ${hex}${classes.length ? ` = ${classes.join(', ')}` : ''}`;
+};
+
 // Mode ids the variables export doesn't name, for reference.
 const unnamedModes = (ids) =>
   Object.entries(ids)
@@ -189,17 +226,19 @@ parts.forEach(({ node, modeIds, colours }) => {
     .map(([k, v]) => modeName(k, v))
     .map((name) => name && eclMode(name))
     .find(Boolean);
+  let mode = best && !tie ? best[0] : null;
   let verdict = !best
     ? 'neutral'
     : `${best[0]}${tie ? ` or ${second[0]}` : ''} (inferred)`;
   if (named) {
+    mode = named;
     verdict =
       best && best[0] !== named && !tie
-        ? `${named} (named), but the colours look ${best[0]}: an unnamed collection overrides it`
+        ? `${named} (named), but some colours are ${best[0]}'s: part of it uses another mode, check the render`
         : `${named} (named)`;
   }
   const unnamed = unnamedModes(modeIds);
-  const line = `${node.name}: ${verdict}${
+  const line = `${node.name}: ${verdict}${background(node, mode)}${
     evidence.length ? ` [${evidence.join(' ')}]` : ''
   }${unnamed.length ? ` {${unnamed.join(' ')}}` : ''}`;
   const seen = lines.get(line);
@@ -209,6 +248,9 @@ parts.forEach(({ node, modeIds, colours }) => {
     lines.set(line, { id: node.id, count: 1 });
   }
 });
+console.log(
+  'Per part: mode [colour(the only mode with it, or how many modes have it)] bg = utility {unnamed mode ids}',
+);
 lines.forEach(({ id, count }, line) =>
   console.log(`${id} ${line}${count > 1 ? ` (×${count})` : ''}`),
 );

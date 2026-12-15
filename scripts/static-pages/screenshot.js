@@ -1,11 +1,17 @@
 #!/usr/bin/env node
-// Full-page screenshot of a built page, for comparing with its design.
+// Full-page screenshot of a built page, compared with its Figma render.
 // Serves the page with serve.js on a scratch port, drives a headless
 // Chromium over the DevTools protocol (Node's built-in WebSocket, no
 // dependency), and saves dist/{page}/source/page-screenshot.png.
+// When dist/{page}/source/figma-render.png exists, it also writes side-by-side
+// slices (Figma left, page right, half size) to source/compare-{n}.png, with
+// ImageMagick's convert. Before the page is built, it only slices the render
+// (source/render-{n}.png), to read the design while mapping it.
 //
-// Run: node scripts/static-pages/screenshot.js {page} [width]
+// Run: node scripts/static-pages/screenshot.js {page} [width] [--render <render.json>]
 //   width defaults to 1280 (match the Figma frame's width).
+//   --render: the user's GET /v1/images/:key?ids=… reply; the PNG it links to
+//   (pre-signed, no token) is saved as source/figma-render.png first.
 //   CHROMIUM=/path/to/chrome overrides the browser lookup.
 
 const fs = require('fs');
@@ -13,13 +19,121 @@ const path = require('path');
 const http = require('http');
 const { spawn, execFileSync } = require('child_process');
 
-const [PAGE, WIDTH = '1280'] = process.argv.slice(2);
+const argv = process.argv.slice(2);
+const renderIndex = argv.indexOf('--render');
+const RENDER_JSON = renderIndex >= 0 ? argv[renderIndex + 1] : null;
+const [PAGE, WIDTH = '1280'] = argv.filter(
+  (a, i) => renderIndex < 0 || (i !== renderIndex && i !== renderIndex + 1),
+);
 if (!PAGE) {
-  console.error('Usage: screenshot.js {page} [width]');
+  console.error('Usage: screenshot.js {page} [width] [--render <render.json>]');
   process.exit(1);
 }
 const PAGE_DIR = path.join(__dirname, 'dist', PAGE);
-const OUT = path.join(PAGE_DIR, 'source', 'page-screenshot.png');
+const SOURCE = path.join(PAGE_DIR, 'source');
+const OUT = path.join(SOURCE, 'page-screenshot.png');
+const RENDER = path.join(SOURCE, 'figma-render.png');
+
+async function downloadRender() {
+  const { images = {}, err } = JSON.parse(fs.readFileSync(RENDER_JSON, 'utf8'));
+  const url = Object.values(images)[0];
+  if (!url) {
+    throw new Error(`No image link in ${RENDER_JSON}${err ? `: ${err}` : ''}`);
+  }
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`Render: HTTP ${res.status} (links expire: export again)`);
+  }
+  fs.mkdirSync(SOURCE, { recursive: true });
+  fs.writeFileSync(RENDER, Buffer.from(await res.arrayBuffer()));
+  console.log(`Saved ${path.relative(process.cwd(), RENDER)}`);
+}
+
+function hasConvert() {
+  try {
+    execFileSync('which', ['convert']);
+    return true;
+  } catch {
+    console.log('No ImageMagick convert: view the images yourself.');
+    return false;
+  }
+}
+
+// The render alone, full size, in slices.
+function sliceRender() {
+  if (!hasConvert()) {
+    return;
+  }
+  fs.readdirSync(SOURCE)
+    .filter((f) => /^render-\d+\.png$/.test(f))
+    .forEach((f) => fs.unlinkSync(path.join(SOURCE, f)));
+  execFileSync('convert', [
+    RENDER,
+    '-crop',
+    `${WIDTH}x1000`,
+    '+repage',
+    path.join(SOURCE, 'render-%d.png'),
+  ]);
+  const n = fs
+    .readdirSync(SOURCE)
+    .filter((f) => /^render-\d+\.png$/.test(f)).length;
+  console.log(
+    `Render: ${n} slices, ${path.relative(process.cwd(), SOURCE)}/render-0.png … render-${n - 1}.png (page not built yet)`,
+  );
+}
+
+// Figma render and page side by side at half size, cut in slices small
+// enough to view one at a time.
+function compare() {
+  const run = (args) => execFileSync('convert', args, { stdio: 'pipe' });
+  if (!hasConvert()) {
+    return;
+  }
+  fs.readdirSync(SOURCE)
+    .filter((f) => /^compare-\d+\.png$/.test(f))
+    .forEach((f) => fs.unlinkSync(path.join(SOURCE, f)));
+  const height = Math.max(
+    ...[RENDER, OUT].map((f) =>
+      Number(execFileSync('identify', ['-format', '%h', f]).toString()),
+    ),
+  );
+  const joined = path.join(SOURCE, 'compare.png');
+  run([
+    '(',
+    RENDER,
+    '-resize',
+    '50%',
+    ')',
+    '(',
+    '-size',
+    `8x${Math.ceil(height / 2)}`,
+    'xc:red',
+    ')',
+    '(',
+    OUT,
+    '-resize',
+    '50%',
+    ')',
+    '-background',
+    'white',
+    '+append',
+    joined,
+  ]);
+  run([
+    joined,
+    '-crop',
+    `${Number(WIDTH) + 8}x780`,
+    '+repage',
+    path.join(SOURCE, 'compare-%d.png'),
+  ]);
+  fs.unlinkSync(joined);
+  const slices = fs
+    .readdirSync(SOURCE)
+    .filter((f) => /^compare-\d+\.png$/.test(f));
+  console.log(
+    `Compare: ${slices.length} slices, ${path.relative(process.cwd(), SOURCE)}/compare-0.png … compare-${slices.length - 1}.png (Figma left, page right)`,
+  );
+}
 const PORT = 20000 + (process.pid % 10000);
 const DEBUG_PORT = PORT + 1;
 
@@ -101,7 +215,14 @@ function connect(wsUrl) {
 }
 
 async function main() {
+  if (RENDER_JSON) {
+    await downloadRender();
+  }
   if (!fs.existsSync(path.join(PAGE_DIR, `${PAGE}.html`))) {
+    if (fs.existsSync(RENDER)) {
+      sliceRender();
+      return;
+    }
     throw new Error(
       `Build the page first: node scripts/static-pages/build.js ${PAGE}`,
     );
@@ -175,6 +296,9 @@ async function main() {
   } finally {
     browser.kill();
     server.kill();
+  }
+  if (fs.existsSync(RENDER)) {
+    compare();
   }
 }
 

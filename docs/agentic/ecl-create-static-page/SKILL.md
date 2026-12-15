@@ -31,7 +31,8 @@ the request already answers ("inner page about batteries" answers type and conte
    - Themed: invented, illustrative content on a topic. Ask for the topic if missing.
    - Real: material the user supplies (sitemap, content export, documents).
    - Figma export: a mockup to reproduce. Follow
-     [`reference/figma-export.md`](./reference/figma-export.md) instead of Steps 1–2.
+     [`reference/figma-export.md`](./reference/figma-export.md) instead of Step 1;
+     Step 2's traps still apply.
 3. **Page name, last.** Propose a slug (`homepage-batteries`, `inner-batteries`,
    plain `homepage` for a placeholder pass). Say so now if `dist/{page}/` exists.
 
@@ -73,13 +74,14 @@ Traps that build without errors and only show in the output:
   is no visual state. With real content, derive it from the source's snapshot date.
 - **Don't copy a parameter between look-alike components** without checking the
   README (Banner has `full_width`, Spotlight doesn't).
-- **External `<h2>` above a component**:
-  - Skip it for Story-card, Add-to-calendar and Highlight-box: they render their
-    own title, so the `<h2>` duplicates it.
-  - Keep it for Featured-item: it renders a title, but the section still needs a
-    heading.
-  - Always add one for Card, Content-item, Navigation-list, Fact-figures,
-    List-illustration, Gallery, Table, Timeline and Tabs.
+- **Headings come from the page, not from component titles.** Most components
+  render their title as a `<div>` or `<span>`, so a section built from one has no
+  heading. Check the title element in the template (`figma/catalogue.js` lists
+  it): when it isn't a heading, add an `<h2>` before the component, or give the
+  component a heading tag if it has an option for it. Skip the `<h2>` when the
+  component's title is itself a heading. From a design that shows the title
+  inside the component, don't repeat it in an `<h2>`: flag the missing heading
+  instead.
 - **List-illustration `zebra`** only works with `column: 1`. Set `zebra: false` for
   any other column count.
 - **Every body `<p>` needs `ecl-u-type-paragraph`** (or `-paragraph-lead`). Don't rely
@@ -129,7 +131,7 @@ Create in `scripts/static-pages/dist/{page}/`:
 
 - `{page}.html.twig`: the Step 1 composition.
 - `{page}.data.js`:
-  `module.exports = function buildData({ REPO, ASSETS_DIR, SYSTEM, req, clone }) { … return data; }`.
+  `module.exports = function buildData({ REPO, PAGE_DIR, ASSETS_DIR, SYSTEM, req, clone }) { … return data; }`.
   Require `../../lib.js` and only the `lib-{type}.js` of the page's type.
 
 The `fixtures/` folder has two minimal working examples.

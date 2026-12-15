@@ -58,7 +58,10 @@ const OVERRIDE_GROUPS = [
 ];
 const overrideGroup = (field) =>
   (OVERRIDE_GROUPS.find(([, re]) => re.test(field)) || [field])[0];
-const ICON_MAX_SIZE = 32;
+// Library icons go up to 48 px (quiz cards); hand-drawn shapes above 32 px
+// are illustrations or logos.
+const ICON_MAX_SIZE = 48;
+const DRAWN_ICON_MAX_SIZE = 32;
 
 function parseArgs(argv) {
   const args = { input: null, node: null, out: null };
@@ -106,8 +109,8 @@ const isIcon = (n) =>
 const isDrawnIcon = (n) =>
   (n.type === 'FRAME' || n.type === 'GROUP') &&
   n.absoluteBoundingBox &&
-  n.absoluteBoundingBox.width <= ICON_MAX_SIZE &&
-  n.absoluteBoundingBox.height <= ICON_MAX_SIZE &&
+  n.absoluteBoundingBox.width <= DRAWN_ICON_MAX_SIZE &&
+  n.absoluteBoundingBox.height <= DRAWN_ICON_MAX_SIZE &&
   (n.children || []).length > 0 &&
   (n.children || []).every((c) =>
     ['VECTOR', 'BOOLEAN_OPERATION', 'ELLIPSE', 'STAR', 'POLYGON'].includes(
@@ -129,6 +132,29 @@ function imageInfo(node) {
     scaleMode: fill.scaleMode,
   };
 }
+
+// Children and later siblings paint over a node: an image fully covered by a
+// later image isn't displayed. Boxes are only used here.
+function dropCovered(content) {
+  const covers = (a, b) =>
+    a.x <= b.x + 1 &&
+    a.y <= b.y + 1 &&
+    a.x + a.width >= b.x + b.width - 1 &&
+    a.y + a.height >= b.y + b.height - 1;
+  return content
+    .filter(
+      (c, i) =>
+        c.kind !== 'image' ||
+        !content
+          .slice(i + 1)
+          .some((d) => d.kind === 'image' && covers(d.box, c.box)),
+    )
+    .map(({ box, ...c }) => c);
+}
+
+// Private building blocks ('.Base_Tag', '_Item') and utility layers
+// ('🎛 Spacer') carry no display setting a designer picks.
+const isUtility = (name) => /^[^A-Za-z0-9]/.test(name) || /spacer/i.test(name);
 
 function createContext(entry) {
   const { components = {}, componentSets = {}, styles = {} } = entry;
@@ -194,7 +220,19 @@ function instanceContent(instance, ctx) {
           content.push({ kind: 'text', path: p.join('/'), ...info });
         }
       } else if (hasImageFill(child)) {
-        content.push({ kind: 'image', path: p.join('/'), ...imageInfo(child) });
+        content.push({
+          kind: 'image',
+          path: p.join('/'),
+          ...imageInfo(child),
+          // Position in the instance: paint order isn't reading order.
+          x: Math.round(
+            child.absoluteBoundingBox.x - instance.absoluteBoundingBox.x,
+          ),
+          y: Math.round(
+            child.absoluteBoundingBox.y - instance.absoluteBoundingBox.y,
+          ),
+          box: child.absoluteBoundingBox,
+        });
       } else if (isIcon(child)) {
         content.push({
           kind: 'icon',
@@ -222,7 +260,7 @@ function instanceContent(instance, ctx) {
     });
   };
   walk(instance, []);
-  return { content, nodes };
+  return { content: dropCovered(content), nodes };
 }
 
 // One flag per instance: how many displayed layers each kind of override
@@ -305,14 +343,24 @@ function mapInstance(instance, ctx) {
   const properties = propertiesOf(instance, ctx);
   const { content, nodes } = instanceContent(instance, ctx);
   // Inner building blocks often carry the display settings (theme, text size…).
-  const nested = nodes
+  // Identical ones (the links of repeated cards) are listed once, with a count.
+  const nested = new Map();
+  nodes
     .filter(({ node }) => node.type === 'INSTANCE' && !isIcon(node))
     .map(({ node, path: p }) => ({
       path: p,
       component: ctx.componentInfo(node).name,
       properties: propertiesOf(node, ctx),
     }))
-    .filter((n) => Object.keys(n.properties).length);
+    .filter((n) => Object.keys(n.properties).length && !isUtility(n.component))
+    .forEach((n) => {
+      const k = JSON.stringify([n.component, n.properties]);
+      if (nested.has(k)) {
+        nested.get(k).count = (nested.get(k).count || 1) + 1;
+      } else {
+        nested.set(k, n);
+      }
+    });
 
   if (!known) {
     ctx.flag(
@@ -341,7 +389,7 @@ function mapInstance(instance, ctx) {
     width: Math.round(box.width),
     height: Math.round(box.height),
     properties,
-    nested,
+    nested: [...nested.values()],
     ...fullBleed(instance, ctx),
     ...(instance.explicitVariableModes && {
       variableModes: instance.explicitVariableModes,
@@ -551,6 +599,7 @@ if (require.main === module) {
   );
   const json = `${JSON.stringify(model, null, 2)}\n`;
   if (args.out) {
+    fs.mkdirSync(path.dirname(path.resolve(args.out)), { recursive: true });
     fs.writeFileSync(path.resolve(args.out), json);
   } else {
     process.stdout.write(json);

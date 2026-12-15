@@ -53,6 +53,22 @@ const textsWhere = (block, pathPattern) =>
 const icons = (block) => contentOf(block).filter((c) => c.kind === 'icon');
 const images = (block) => contentOf(block).filter((c) => c.kind === 'image');
 
+// Content items split into repeated parts (cards, slides), each starting at an
+// item that passes `isStart` (each card's image, say). Items before the first
+// start are left out: read them by order.
+function splitAt(items, isStart) {
+  const parts = [];
+  items.forEach((c) => {
+    if (isStart(c)) {
+      parts.push([]);
+    }
+    if (parts.length) {
+      parts.at(-1).push(c);
+    }
+  });
+  return parts;
+}
+
 // Downloaded Figma image (figma/fetch-images.js) when there is one, else picsum
 // at the Figma size.
 function imageSource(pageDir, image, seed) {
@@ -92,4 +108,5 @@ module.exports = {
   imageSource,
   phosphor,
   rowItems,
+  splitAt,
 };

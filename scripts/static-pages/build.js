@@ -64,7 +64,14 @@ copyPresetAssets(REPO, ASSETS_DIR, SYSTEM);
 
 // --- 2. assemble placeholder data (page-specific) ---
 const buildData = require(dataPath);
-const data = buildData({ REPO, ASSETS_DIR, SYSTEM, req: makeReq(REPO), clone });
+const data = buildData({
+  REPO,
+  PAGE_DIR: OUT_DIR,
+  ASSETS_DIR,
+  SYSTEM,
+  req: makeReq(REPO),
+  clone,
+});
 
 // --- 3. render the rule-derived composition ---
 const suffix = SYSTEM === 'eu' ? 'eu' : 'ec';

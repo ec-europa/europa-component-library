@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * Prints a compact catalogue of the ECL components for matching a design: what
- * each one is (first sentence of its usage doc) and its display options
- * (enumerated and boolean top-level parameters from its README). Generated from
+ * each one is (first sentence of its usage doc), its display options
+ * (enumerated and boolean top-level parameters from its README) and the
+ * element its title renders as (a heading or not, for the page outline). Generated from
  * the repo each time, so it follows the components without maintenance.
  *
  * Usage: node scripts/static-pages/figma/catalogue.js [ec|eu] [filter]
@@ -61,9 +62,40 @@ const options = (readme) =>
     .map((line) => {
       const name = line.match(/\*\*"?([\w-]+)"?\*\*/)[1];
       const values = line.match(/can be:?\s*(.*)$/i);
-      return values ? `${name}: ${values[1].replace(/\.$/, '')}` : name;
+      // 'can be' often sits inside the description's parentheses.
+      const list = values && values[1].replace(/\.$/, '');
+      const unbalanced =
+        list &&
+        (list.match(/\)/g) || []).length > (list.match(/\(/g) || []).length;
+      return list
+        ? `${name}: ${unbalanced ? list.replace(/\)$/, '') : list}`
+        : name;
     })
     .filter((o) => !/^(extra_|color_mode|sr_|id$)/.test(o));
+
+// Tag of the component's own title element, from its template: h2…h6, a
+// variable tag (title_tag…), or a non-heading element (div, span).
+const titleElement = (name) => {
+  const twig = path.join(REPO, 'src/components', name, `${name}.html.twig`);
+  if (!fs.existsSync(twig)) {
+    return null;
+  }
+  const match = fs
+    .readFileSync(twig, 'utf8')
+    .match(
+      new RegExp(
+        `<([\\w{}~_ .'"|]+?)\\s[^>]*?class="[^"]*\\becl-${name}__title["\\s]`,
+      ),
+    );
+  if (!match) {
+    return null;
+  }
+  return /^h[1-6]$/.test(match[1])
+    ? match[1]
+    : /\{/.test(match[1])
+      ? 'configurable'
+      : match[1];
+};
 
 const dir = path.join(REPO, 'src/components');
 fs.readdirSync(dir)
@@ -77,10 +109,12 @@ fs.readdirSync(dir)
       .readdirSync(path.join(dir, name))
       .filter((f) => /^README.*\.md$/.test(f));
     const opts = readmes.flatMap((f) => options(path.join(dir, name, f)));
+    const title = titleElement(name);
     const entry = [
       `## ${name}`,
       summary(usage),
       opts.length ? `Options: ${opts.join(' | ')}` : '',
+      title ? `Title element: ${title}` : '',
     ]
       .filter(Boolean)
       .join('\n');
