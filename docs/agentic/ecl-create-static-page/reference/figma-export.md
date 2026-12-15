@@ -35,7 +35,7 @@ the repo.
    ```bash
    node scripts/static-pages/figma/extract.js <structure.json> --out scripts/static-pages/dist/{page}/source/model.json
    node scripts/static-pages/figma/fetch-images.js <images.json> {page}       # if exported
-   node scripts/static-pages/screenshot.js {page} 1280 --render <render.json> # if exported
+   node scripts/static-pages/screenshot.js {page} --render <render.json>      # if exported
    ```
    Before the page is built, `screenshot.js` only downloads the render and slices
    it (`source/render-{n}.png`): view them all before mapping anything.
@@ -109,7 +109,7 @@ the repo.
 6. **Compare.** Screenshot the page at the frame's width and view every slice
    (Figma left, page right, half size):
    ```bash
-   node scripts/static-pages/screenshot.js {page} 1280
+   node scripts/static-pages/screenshot.js {page}
    ```
    Fix what is yours (a missed setting, a wrong layer, a leftover demo field),
    rebuild and run it again. Before calling a difference ECL's, read the

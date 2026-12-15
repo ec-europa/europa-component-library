@@ -9,7 +9,7 @@
 // (source/render-{n}.png), to read the design while mapping it.
 //
 // Run: node scripts/static-pages/screenshot.js {page} [width] [--render <render.json>]
-//   width defaults to 1280 (match the Figma frame's width).
+//   width defaults to the Figma frame's (source/model.json), else 1280.
 //   --render: the user's GET /v1/images/:key?ids=… reply; the PNG it links to
 //   (pre-signed, no token) is saved as source/figma-render.png first.
 //   CHROMIUM=/path/to/chrome overrides the browser lookup.
@@ -22,7 +22,7 @@ const { spawn, execFileSync } = require('child_process');
 const argv = process.argv.slice(2);
 const renderIndex = argv.indexOf('--render');
 const RENDER_JSON = renderIndex >= 0 ? argv[renderIndex + 1] : null;
-const [PAGE, WIDTH = '1280'] = argv.filter(
+const [PAGE, widthArg] = argv.filter(
   (a, i) => renderIndex < 0 || (i !== renderIndex && i !== renderIndex + 1),
 );
 if (!PAGE) {
@@ -33,6 +33,13 @@ const PAGE_DIR = path.join(__dirname, 'dist', PAGE);
 const SOURCE = path.join(PAGE_DIR, 'source');
 const OUT = path.join(SOURCE, 'page-screenshot.png');
 const RENDER = path.join(SOURCE, 'figma-render.png');
+const MODEL = path.join(SOURCE, 'model.json');
+const WIDTH = String(
+  widthArg ||
+    (fs.existsSync(MODEL) &&
+      Math.round(JSON.parse(fs.readFileSync(MODEL, 'utf8')).source.width)) ||
+    1280,
+);
 
 async function downloadRender() {
   const { images = {}, err } = JSON.parse(fs.readFileSync(RENDER_JSON, 'utf8'));
@@ -48,6 +55,9 @@ async function downloadRender() {
   fs.writeFileSync(RENDER, Buffer.from(await res.arrayBuffer()));
   console.log(`Saved ${path.relative(process.cwd(), RENDER)}`);
 }
+
+const imageWidth = (file) =>
+  Number(execFileSync('identify', ['-format', '%w', file]).toString());
 
 function hasConvert() {
   try {
@@ -70,7 +80,7 @@ function sliceRender() {
   execFileSync('convert', [
     RENDER,
     '-crop',
-    `${WIDTH}x1000`,
+    `${imageWidth(RENDER)}x1000`,
     '+repage',
     path.join(SOURCE, 'render-%d.png'),
   ]);
@@ -122,7 +132,7 @@ function compare() {
   run([
     joined,
     '-crop',
-    `${Number(WIDTH) + 8}x780`,
+    `${imageWidth(joined)}x780`,
     '+repage',
     path.join(SOURCE, 'compare-%d.png'),
   ]);
