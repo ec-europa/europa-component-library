@@ -94,6 +94,8 @@ jobs:
         run: pnpm build:icons
       - name: Package application
         run: pnpm dist
+        env:
+          ECL_EP_PREVIEW: true
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ github.workspace }}
