@@ -21,6 +21,7 @@ $max-width: 12.5rem;
   padding: map.get($tooltip, 'padding');
   position: absolute;
   text-align: center;
+  white-space: pre-line;
   z-index: map.get($theme, 'z-index', 'overlay');
 
   @include mixins.responsive-font(map.get($tooltip, 'font'));
