@@ -190,6 +190,7 @@ export const parameters = {
   },
   disableSaveFromUI: true,
   docs: {
+    codePanel: false,
     canvas: { sourceState: 'shown' },
   },
   viewMode: 'story',

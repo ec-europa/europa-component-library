@@ -1129,7 +1129,7 @@ export class MegaMenu {
       // Update label
       const closeLabel = this.element.getAttribute(this.labelCloseAttribute);
       if (this.toggleLabel && closeLabel) {
-        this.toggleLabel.innerHTML = closeLabel;
+        this.toggleLabel.textContent = closeLabel;
       }
 
       this.positionMenuOverlay();
@@ -1591,7 +1591,7 @@ export class MegaMenu {
     // Update label
     const openLabel = this.element.getAttribute(this.labelOpenAttribute);
     if (this.toggleLabel && openLabel) {
-      this.toggleLabel.innerHTML = openLabel;
+      this.toggleLabel.textContent = openLabel;
     }
     this.openPanel = {
       num: 0,
