@@ -161,7 +161,6 @@ $_description-height-desktop: 108px;
   position: absolute;
   text-decoration: none;
   text-overflow: ellipsis;
-  transform: translateY(100%);
   transition: transform 0.4s ease;
   vertical-align: text-bottom;
   white-space: nowrap;
@@ -191,7 +190,12 @@ $_description-height-desktop: 108px;
   }
 }
 
-.ecl-gallery:not(.ecl-gallery--no-hover) {
+// Title always visible on mobile and tablet, revealed on hover from desktop
+@include breakpoints.up('l') {
+  .ecl-gallery__description {
+    transform: translateY(100%);
+  }
+
   .ecl-gallery__item-link:hover,
   .ecl-gallery__item-link:focus-visible {
     .ecl-gallery__description {
@@ -208,6 +212,12 @@ $_description-height-desktop: 108px;
   .ecl-gallery__description--visible {
     transform: translateY(0);
     transition-duration: 0.3s;
+
+    .ecl-gallery__title-text {
+      height: 1lh;
+      -webkit-line-clamp: 1;
+      line-clamp: 1;
+    }
   }
 }
 
@@ -241,14 +251,13 @@ $_description-height-desktop: 108px;
 
 .ecl-gallery__title-text {
   display: -webkit-box;
-  height: 1lh;
   overflow: hidden;
   text-overflow: ellipsis;
   transition: height 0.3s ease;
   white-space: normal;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 1;
-  line-clamp: 1;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
@@ -840,6 +849,10 @@ $_description-height-desktop: 108px;
 }
 
 // DEPRECATED
+.ecl-gallery--no-hover .ecl-gallery__description {
+  display: none;
+}
+
 .ecl-gallery__video-title {
   @include screen-reader.sr-only;
 

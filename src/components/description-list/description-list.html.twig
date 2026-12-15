@@ -13,6 +13,7 @@
         ...
       ]
     - "variant" (string) (default: ''): global variant of the list (horizontal, vertical)
+    - "fixed_label_width" (boolean) (default: true): if set to false, labels will take the width of the longest one (in horizontal lists)
     - "visible_items": (integer) (default: 0) Number of visible items (0 to display all items)
     - "more_label": (string) (default: '') Label for the more button, if requested
     - "popover_close_label" (string) (default: '') Label of the popover's close button
@@ -29,6 +30,7 @@
 
 {% set _items = items|default([]) %}
 {% set _css_class = 'ecl-description-list' %}
+{% set _fixed_label_width = fixed_label_width ?? true %}
 {% set _visible_items = visible_items|default(0) %}
 {% set _variant = variant|default('') %}
 {% set _more_label = more_label|default('') %}
@@ -79,6 +81,10 @@
   {% set _css_class = _css_class ~ ' ' ~ _css_class ~ '--' ~ _variant %}
 {% endif %}
 
+{% if not _fixed_label_width and variant == 'horizontal' %}
+  {% set _css_class = _css_class ~ ' ecl-description-list--fluid-label' %}
+{% endif %}
+
 {% if extra_classes is defined and extra_classes is not empty %}
   {% set _css_class = _css_class ~ ' ' ~ extra_classes %}
 {% endif %}
@@ -102,13 +108,16 @@
   >
     <dl class="ecl-description-list__content">
     {% for _item in _items %}
+      {% set _type = _item.type|default('') %}
       {% if _item.term is not empty %}
+        {% set _term_class = 'ecl-description-list__term' %}
+        {% set _last_term_class = _type == 'tag' ? _term_class ~ ' ' ~ _term_class ~ '--tag' : _term_class %}
         {% if _item.term is iterable %}
           {% for _term in _item.term %}
-            <dt class="ecl-description-list__term">{{ _term }}</dt>
+            <dt class="{{ loop.last ? _last_term_class : _term_class }}">{{ _term }}</dt>
           {% endfor %}
         {% else %}
-          <dt class="ecl-description-list__term">{{ _item.term }}</dt>
+          <dt class="{{ _last_term_class }}">{{ _item.term }}</dt>
         {% endif %}
       {% endif %}
 
@@ -117,7 +126,7 @@
         {% set has_popover = _item.more_popover and _visible_items > 0 and _item.definition|length > _visible_items %}
 
           {# taxonomy #}
-          {% if _item.type is not empty and _item.type == 'taxonomy' %}
+          {% if _type == 'taxonomy' %}
             <dd class="ecl-description-list__definition ecl-description-list__definition--taxonomy">
               <ul class="ecl-description-list__definition-list"
                 {{ macros.definition_attributes(_visible_items, _item) }}
@@ -140,7 +149,7 @@
             </dd>
 
           {# links #}
-          {% elseif _item.type is not empty and _item.type == 'link' %}
+          {% elseif _type == 'link' %}
             <dd class="ecl-description-list__definition ecl-description-list__definition--link">
               <ul class="ecl-description-list__definition-list"
                 {{ macros.definition_attributes(_visible_items, _item) }}
@@ -159,7 +168,7 @@
             </dd>
 
           {# links inline #}
-          {% elseif _item.type is not empty and _item.type == 'link-inline' %}
+          {% elseif _type == 'link-inline' %}
             <dd class="ecl-description-list__definition ecl-description-list__definition--inline">
               <ul class="ecl-description-list__definition-list"
                 {{ macros.definition_attributes(_visible_items, _item) }}
@@ -182,7 +191,7 @@
             </dd>
 
           {# tags #}
-          {% elseif _item.type is not empty and _item.type == 'tag' %}
+          {% elseif _type == 'tag' %}
             <dd class="ecl-description-list__definition ecl-description-list__definition--tag">
               <ul class="ecl-description-list__definition-list"
               {{ macros.definition_attributes(_visible_items, _item) }}

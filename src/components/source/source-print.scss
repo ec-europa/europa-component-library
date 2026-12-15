@@ -29,7 +29,7 @@ $source: null !default;
 .ecl-source__item {
   display: inline;
 
-  &:not(:last-child)::after {
+  &:not(.is-last)::after {
     color: map.get($source, 'separator-color');
     content: '\00a0| ';
     display: inline;

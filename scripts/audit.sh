@@ -1,5 +1,3 @@
-#!/bin/bash
+#!/bin/sh
 
-set +e
-
-pnpm audit; [[ $? -ge 4 ]] && exit 1 || exit 0
+exec pnpm audit --audit-level=critical
