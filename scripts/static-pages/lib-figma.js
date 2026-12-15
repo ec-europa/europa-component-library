@@ -19,7 +19,7 @@ function indexModel(model) {
     const block = byId.get(id);
     if (!block) {
       throw new Error(
-        `Figma node ${id} is not in the model: re-run the resolution.`,
+        `Figma node ${id} is not in the model: was it re-extracted from a newer export?`,
       );
     }
     return block;

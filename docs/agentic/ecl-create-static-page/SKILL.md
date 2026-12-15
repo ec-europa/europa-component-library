@@ -31,7 +31,7 @@ the request already answers ("inner page about batteries" answers type and conte
    - Themed: invented, illustrative content on a topic. Ask for the topic if missing.
    - Real: material the user supplies (sitemap, content export, documents).
    - Figma export: a mockup to reproduce. Follow
-     [`reference/figma-export.md`](./reference/figma-export.md) instead of Step 1.
+     [`reference/figma-export.md`](./reference/figma-export.md) instead of Steps 1–2.
 3. **Page name, last.** Propose a slug (`homepage-batteries`, `inner-batteries`,
    plain `homepage` for a placeholder pass). Say so now if `dist/{page}/` exists.
 

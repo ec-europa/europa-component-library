@@ -32,10 +32,32 @@ const BENIGN_OVERRIDES = new Set([
   'transitionNodeID',
   'transitionDuration',
   'transitionEasing',
-  'explicitVariableModes', // kept on the model, meaning unknown without mode names
+  'textAutoResize',
+  'explicitVariableModes', // kept on the model, see color-modes.js
   'pluginData', // plugin bookkeeping (html-to-figma captures)
   'sharedPluginData',
+  'name',
+  'locked',
+  'exportSettings',
 ]);
+// Overridden fields, reported per instance by kind of change.
+const OVERRIDE_GROUPS = [
+  [
+    'text style',
+    /^(text$|font|italic|letterSpacing|lineHeight|openTypeFlags|textDecoration|textCase|paragraph|inheritTextStyleId)/,
+  ],
+  [
+    'colour',
+    /^(fills|strokes|boundVariables|inherit\w*StyleId|opacity|effects)/,
+  ],
+  ['shape', /(Radius|StrokeWeight|strokeWeight)/i],
+  [
+    'layout',
+    /^(padding|itemSpacing|\w*AlignItems|layoutPositioning|clipsContent)/,
+  ],
+];
+const overrideGroup = (field) =>
+  (OVERRIDE_GROUPS.find(([, re]) => re.test(field)) || [field])[0];
 const ICON_MAX_SIZE = 32;
 
 function parseArgs(argv) {
@@ -68,11 +90,30 @@ const toHex = ({ r, g, b }) =>
         .padStart(2, '0'),
     )
     .join('')}`;
+const showsText = (n) =>
+  isShown(n) &&
+  ((n.type === 'TEXT' && n.characters.trim()) ||
+    (n.children || []).some(showsText));
+// A small instance, unless it displays text (a short link or tag label).
 const isIcon = (n) =>
   n.type === 'INSTANCE' &&
   n.absoluteBoundingBox &&
   n.absoluteBoundingBox.width <= ICON_MAX_SIZE &&
-  n.absoluteBoundingBox.height <= ICON_MAX_SIZE;
+  n.absoluteBoundingBox.height <= ICON_MAX_SIZE &&
+  !showsText(n);
+// A small frame drawing a shape by hand (detached from the icon library):
+// its layer name is all there is to identify it.
+const isDrawnIcon = (n) =>
+  (n.type === 'FRAME' || n.type === 'GROUP') &&
+  n.absoluteBoundingBox &&
+  n.absoluteBoundingBox.width <= ICON_MAX_SIZE &&
+  n.absoluteBoundingBox.height <= ICON_MAX_SIZE &&
+  (n.children || []).length > 0 &&
+  (n.children || []).every((c) =>
+    ['VECTOR', 'BOOLEAN_OPERATION', 'ELLIPSE', 'STAR', 'POLYGON'].includes(
+      c.type,
+    ),
+  );
 const hasImageFill = (n) =>
   (n.fills || []).some((f) => f.type === 'IMAGE' && f.visible !== false);
 // Fills are painted in order: the last visible image is on top.
@@ -114,7 +155,8 @@ function createContext(entry) {
       ...extra,
     });
 
-  return { styles, flags, notesReported, componentInfo, flag };
+  const frameWidth = entry.document.absoluteBoundingBox.width;
+  return { styles, flags, notesReported, componentInfo, flag, frameWidth };
 }
 
 function textInfo(node, ctx) {
@@ -160,6 +202,21 @@ function instanceContent(instance, ctx) {
           name: ctx.componentInfo(child).name,
         });
         return;
+      } else if (isDrawnIcon(child)) {
+        content.push({
+          kind: 'icon',
+          path: p.join('/'),
+          name: child.name,
+          drawn: true,
+        });
+        ctx.flag(
+          'page',
+          'drawn-icon',
+          instance,
+          `Icon '${child.name}' is drawn by hand, not a library icon.`,
+          { path: p.join('/') },
+        );
+        return;
       }
       walk(child, p);
     });
@@ -168,37 +225,58 @@ function instanceContent(instance, ctx) {
   return { content, nodes };
 }
 
+// One flag per instance: how many displayed layers each kind of override
+// touches (an image swap is content, not an override).
 function checkOverrides(instance, nodes, ctx) {
   const byId = new Map(nodes.map((d) => [d.node.id, d]));
   byId.set(instance.id, { node: instance, path: '' });
-  const collect = (node) => {
+  const layers = new Map(); // group -> Set of layer ids
+  byId.forEach(({ node }) => {
+    if (node.type !== 'INSTANCE') {
+      return;
+    }
     (node.overrides || []).forEach((o) => {
       const target = byId.get(o.id);
       if (!target) {
         return; // hidden node
       }
+      const imageOnly = (target.node.fills || []).every(
+        (fill) => fill.type === 'IMAGE',
+      );
       o.overriddenFields
         .filter((f) => !BENIGN_OVERRIDES.has(f))
-        .filter(
-          (f) =>
-            !(
-              f === 'fills' &&
-              (target.node.fills || []).every((fill) => fill.type === 'IMAGE')
-            ),
-        )
-        .forEach((field) =>
-          ctx.flag('page', 'override', instance, `'${field}' is overridden.`, {
-            path: target.path,
-            field,
-          }),
-        );
+        .filter((f) => !(f === 'fills' && imageOnly))
+        .forEach((f) => {
+          const group = overrideGroup(f);
+          layers.set(group, (layers.get(group) || new Set()).add(o.id));
+        });
     });
-  };
-  byId.forEach(({ node }) => node.type === 'INSTANCE' && collect(node));
+  });
+  if (layers.size) {
+    const overrides = Object.fromEntries(
+      [...layers].map(([group, ids]) => [group, ids.size]),
+    );
+    const detail = Object.entries(overrides)
+      .map(([group, n]) => `${group} (${n} layer${n > 1 ? 's' : ''})`)
+      .join(', ');
+    const { name } = ctx.componentInfo(instance);
+    ctx.flag('page', 'override', instance, `'${name}' overrides ${detail}.`, {
+      overrides,
+    });
+  }
 }
 
-function propertiesOf(instance) {
+// Component properties, plus the variant values from the variant's name
+// ('Hierarchy=Primary, State=Enabled') when the instance doesn't list them.
+function propertiesOf(instance, ctx) {
   const properties = {};
+  const { variant } = ctx.componentInfo(instance);
+  (variant || '').split(/,\s*/).forEach((pair) => {
+    const [k, v] = pair.split('=');
+    if (v !== undefined) {
+      properties[k.trim()] = v.trim();
+    }
+  });
   Object.entries(instance.componentProperties || {}).forEach(([k, p]) => {
     if (p.type !== 'INSTANCE_SWAP') {
       properties[k.split('#')[0]] = p.value;
@@ -207,11 +285,24 @@ function propertiesOf(instance) {
   return properties;
 }
 
+// An instance as wide as the frame, with its own background: a candidate for
+// the component's full-width option (sections drawn edge to edge on white
+// don't count).
+function fullBleed(instance, ctx) {
+  const box = instance.absoluteBoundingBox;
+  const fill = (instance.fills || []).find(
+    (f) => f.type === 'SOLID' && f.visible !== false && !isWhite(f.color),
+  );
+  return box.width >= ctx.frameWidth - 1 && fill
+    ? { spansFrame: true, background: toHex(fill.color) }
+    : {};
+}
+
 function mapInstance(instance, ctx) {
   const info = ctx.componentInfo(instance);
   const known = KNOWN[info.key] || null;
   const box = instance.absoluteBoundingBox;
-  const properties = propertiesOf(instance);
+  const properties = propertiesOf(instance, ctx);
   const { content, nodes } = instanceContent(instance, ctx);
   // Inner building blocks often carry the display settings (theme, text size…).
   const nested = nodes
@@ -219,7 +310,7 @@ function mapInstance(instance, ctx) {
     .map(({ node, path: p }) => ({
       path: p,
       component: ctx.componentInfo(node).name,
-      properties: propertiesOf(node),
+      properties: propertiesOf(node, ctx),
     }))
     .filter((n) => Object.keys(n.properties).length);
 
@@ -251,6 +342,7 @@ function mapInstance(instance, ctx) {
     height: Math.round(box.height),
     properties,
     nested,
+    ...fullBleed(instance, ctx),
     ...(instance.explicitVariableModes && {
       variableModes: instance.explicitVariableModes,
     }),
@@ -277,7 +369,11 @@ function checkFrameFill(node, ctx) {
       `Background colour ${toHex(fill.color)} is not bound to a token.`,
     );
   }
-  return toHex(fill.color);
+  // Semi-transparent fills keep their opacity: '#fff3e9 50%'.
+  const opacity = (fill.opacity ?? 1) * (fill.color.a ?? 1);
+  return opacity < 1
+    ? `${toHex(fill.color)} ${Math.round(opacity * 100)}%`
+    : toHex(fill.color);
 }
 
 function mapText(node, ctx) {
@@ -294,14 +390,18 @@ function mapText(node, ctx) {
   return { type: 'text', figmaId: node.id, ...info };
 }
 
-// 12-column span from the item's share of the row, gaps included.
+// 12-column span from the item's share of the row, gaps included. Children
+// with no content (separators, spacers) aren't columns.
 function mapRow(node, children, ctx) {
   const gap = node.itemSpacing || 0;
-  const widths = children.map((c) => c.absoluteBoundingBox.width);
-  const total = widths.reduce((a, b) => a + b, 0) + gap * (children.length - 1);
-  const columns = children.map((child, i) => ({
+  const items = children
+    .map((child) => ({ child, blocks: mapNode(child, ctx) }))
+    .filter(({ blocks }) => blocks.length);
+  const widths = items.map(({ child }) => child.absoluteBoundingBox.width);
+  const total = widths.reduce((a, b) => a + b, 0) + gap * (items.length - 1);
+  const columns = items.map(({ blocks }, i) => ({
     span: Math.round((12 * (widths[i] + gap)) / (total + gap)),
-    blocks: mapNode(child, ctx),
+    blocks,
   }));
   const spans = columns.map((c) => c.span);
   if (spans.reduce((a, b) => a + b, 0) !== 12) {
@@ -315,6 +415,13 @@ function mapRow(node, children, ctx) {
   return { type: 'row', figmaId: node.id, figmaName: node.name, gap, columns };
 }
 
+const imageBlock = (node) => ({
+  type: 'image',
+  figmaId: node.id,
+  figmaName: node.name,
+  ...imageInfo(node),
+});
+
 function mapNode(node, ctx) {
   if (!isShown(node)) {
     return [];
@@ -325,7 +432,12 @@ function mapNode(node, ctx) {
   if (node.type === 'TEXT') {
     return node.characters.trim() ? [mapText(node, ctx)] : [];
   }
-  if (node.type !== 'FRAME' && node.type !== 'GROUP') {
+  const isContainer = node.type === 'FRAME' || node.type === 'GROUP';
+  const image = hasImageFill(node) ? [imageBlock(node)] : [];
+  if (!isContainer && image.length) {
+    return image;
+  }
+  if (!isContainer) {
     ctx.flag(
       'page',
       'loose-shape',
@@ -335,16 +447,6 @@ function mapNode(node, ctx) {
     return [];
   }
   checkFrameFill(node, ctx);
-  const image = hasImageFill(node)
-    ? [
-        {
-          type: 'image',
-          figmaId: node.id,
-          figmaName: node.name,
-          ...imageInfo(node),
-        },
-      ]
-    : [];
   const children = (node.children || []).filter(isShown);
   if (node.layoutMode === 'HORIZONTAL' && children.length > 1) {
     return [...image, mapRow(node, children, ctx)];
