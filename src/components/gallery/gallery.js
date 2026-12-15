@@ -319,7 +319,7 @@ export class Gallery {
 
     // Update counter
     if (this.count) {
-      this.count.innerHTML = this.galleryItems.length;
+      this.count.textContent = this.galleryItems.length;
     }
 
     // Init slider (portrait variant)
@@ -631,13 +631,16 @@ export class Gallery {
       const mediaAudio = document.createElement('div');
       mediaAudio.classList.add('ecl-gallery__slider-embed-audio');
       if (embeddedVideoAudio) {
-        mediaAudio.innerHTML = embeddedVideoAudio;
+        mediaAudio.textContent = embeddedVideoAudio;
       }
 
       const iframeUrl = new URL(embeddedVideo);
 
       const mediaIframe = document.createElement('iframe');
-      mediaIframe.setAttribute('src', iframeUrl);
+      // Only web URLs: a javascript: src shouldn't run in the page.
+      if (['http:', 'https:'].includes(iframeUrl.protocol)) {
+        mediaIframe.setAttribute('src', iframeUrl);
+      }
       mediaIframe.setAttribute('frameBorder', '0');
 
       // Update iframe title
@@ -719,9 +722,9 @@ export class Gallery {
     const id = selectedItem.getAttribute('id');
 
     // Update counter
-    this.overlayCounterCurrent.innerHTML =
+    this.overlayCounterCurrent.textContent =
       +selectedItem.getAttribute('data-ecl-gallery-item-id') + 1;
-    this.overlayCounterMax.innerHTML = this.galleryItems.length;
+    this.overlayCounterMax.textContent = this.galleryItems.length;
 
     // Update download link(s) - desktop and mobile instances, kept in sync
     if (embeddedVideo === null) {
@@ -762,7 +765,7 @@ export class Gallery {
     );
     if (publicationDate) {
       this.overlayDateValue.forEach((value) => {
-        value.innerHTML = publicationDate;
+        value.textContent = publicationDate;
       });
       this.overlayDate.forEach((date) => {
         date.hidden = false;
@@ -776,7 +779,10 @@ export class Gallery {
     // Update description
     const description = queryOne(this.descriptionSelector, selectedItem);
     if (description) {
-      this.overlayDescription.innerHTML = description.innerHTML;
+      // Clone nodes rather than re-parsing serialized HTML.
+      this.overlayDescription.replaceChildren(
+        ...Array.from(description.childNodes, (node) => node.cloneNode(true)),
+      );
     }
   }
 
