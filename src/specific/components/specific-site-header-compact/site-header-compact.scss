@@ -21,6 +21,7 @@ $site-header-compact: null !default;
 
 .ecl-site-header-compact__inner {
   align-items: center;
+  backdrop-filter: map.get($site-header-compact, 'inner-backdrop-filter');
   background-color: map.get($site-header-compact, 'inner-background-color');
   border-radius: map.get($site-header-compact, 'inner-border-radius');
   box-shadow: map.get($site-header-compact, 'inner-shadow');

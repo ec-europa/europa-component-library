@@ -4,9 +4,11 @@
 $site-header-compact: (
   background-color: var(--cm-surface-color-mode-low),
   padding-block: var(--s-xl),
-  inner-background-color: var(--ecl-color-white-alpha-700),
+  inner-background-color: var(--ecl-color-white-alpha-800),
   inner-border-radius: map.get(theme.$border-radius, 'l'),
-  inner-shadow: var(--sh-1),
+  inner-shadow: 0 2px 4px 0
+    color-mix(in srgb, var(--ecl-color-grey-950) 16%, transparent),
+  inner-backdrop-filter: blur(4px),
   inner-padding-mobile: var(--s-m),
   inner-padding-desktop: var(--s-m) var(--s-xl) var(--s-m) var(--s-m),
   separator-color: var(--cm-border-neutral-high),
