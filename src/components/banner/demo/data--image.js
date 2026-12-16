@@ -23,9 +23,9 @@ export default {
       icon_position: 'after',
     },
     icon: {
-      name: 'corner-arrow',
+      name: 'arrow-right',
+      family: 'phosphor',
       size: 'xs',
-      transform: 'rotate-90',
     },
   },
   picture: {
