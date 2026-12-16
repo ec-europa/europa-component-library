@@ -511,6 +511,7 @@ const prepareIconList = (data, args) => {
   data.divider = args.divider;
   data.column = args.column;
   data.counter_start = args.counter_start;
+  data.number_list_style = args.number_list_style;
 
   return data;
 };
@@ -666,9 +667,30 @@ NumberList.storyName = 'number list';
 NumberList.args = {
   ...getVariantArgs(dataListIllustrationNumberList),
   counter_start: 0,
+  number_list_style: 'leading-zero',
 };
 NumberList.argTypes = {
   ...getVariantArgTypes(),
+  number_list_style: {
+    name: 'number list style',
+    type: 'select',
+    description: 'Change style of the numbered list',
+    options: ['leading-zero', 'decimal'],
+    control: {
+      labels: {
+        'leading-zero': 'two digits (leading zero)',
+        decimal: 'one digit',
+      },
+    },
+    mapping: {
+      'two digits (leading zero)': 'leading-zero',
+      'one digit': 'decimal',
+    },
+    table: {
+      type: 'string',
+      defaultValue: { summary: 'leading-zero' },
+    },
+  },
   counter_start: {
     name: 'counter start',
     control: { type: 'range', min: 0, max: 20, step: 1 },
