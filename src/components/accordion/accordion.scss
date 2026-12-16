@@ -71,6 +71,10 @@ $accordion: null !default;
   margin-inline-start: 0;
   max-width: var(--max-w);
   padding: map.get($accordion, 'content-padding');
+
+  .ecl-accordion--no-max-width & {
+    --max-w: none;
+  }
 }
 
 .ecl-accordion__item {

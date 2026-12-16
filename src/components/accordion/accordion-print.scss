@@ -49,6 +49,10 @@ $accordion-print: null !default;
   margin-top: map.get($theme, 'spacing-print', 'm');
   max-width: var(--max-w);
   break-inside: avoid;
+
+  .ecl-accordion--no-max-width & {
+    --max-w: none;
+  }
 }
 
 .ecl-accordion__item::details-content {
