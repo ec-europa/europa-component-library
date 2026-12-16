@@ -105,7 +105,9 @@
         <div class="ecl-site-header-compact__action">
           {% if _language_selector is not empty %}
             {% include '@ecl/site-header/site-header-language-switcher.html.twig' with {
-              language_selector: _language_selector,
+              language_selector: _language_selector|merge({
+                extra_classes: ('ecl-button--m ' ~ _language_selector.extra_classes|default(''))|trim,
+              }),
             } only %}
           {% endif %}
 
@@ -122,7 +124,7 @@
                 family: 'phosphor',
                 size: 'm',
               },
-              extra_classes: 'ecl-site-header-compact__search-link',
+              extra_classes: 'ecl-button--m ecl-site-header-compact__search-link',
             } only %}
           {% endif %}
         </div>
