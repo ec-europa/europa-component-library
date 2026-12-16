@@ -1,6 +1,4 @@
-// Inner-page-only helper. Pulled in only by an inner page's data.js — see
-// docs/agentic/ecl-create-static-page/SKILL.md's intro and lib/common.js's header comment for
-// why this isn't just folded into lib/common.js.
+// Inner-page-only helper (see scripts/static-pages/README.md for the lib/{type}.js split).
 
 // Inner-page page-header: title shown and a breadcrumb added (page-header's
 // demo data has none). Pictures and expandable are stripped. The page's

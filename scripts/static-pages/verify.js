@@ -1,4 +1,3 @@
-/* eslint-disable */
 // Automated checks for one already-built static page — sibling to
 // build.js/serve.js. Run after build.js, before handing a page off.
 // Run: node scripts/static-pages/verify.js [page] [ec|eu] [port]
@@ -101,10 +100,7 @@ info(
 headings.forEach((h) => console.log(`      ${h}`));
 
 // --- 4. icon class dump (informational) ---
-// Matches wt-icon--name or wt-icon-{family}--name specifically (rather than
-// a loose wt-icon[a-z-]* sweep) so the literal "wt-icon--*" wildcard in this
-// file's own head comment (see build.js) doesn't get picked up as if it
-// were a rendered class.
+// Matches wt-icon--name or wt-icon-{family}--name.
 const iconClasses = [
   ...new Set(
     [...html.matchAll(/wt-icon(?:-[a-z]+)?--[a-z0-9-]+/g)].map((m) => m[0]),
@@ -178,7 +174,7 @@ async function waitForServer(url, tries = 30) {
       await get(url);
       return true;
     } catch {
-      await new Promise((r) => setTimeout(r, 150));
+      await new Promise((resolve) => setTimeout(resolve, 150));
     }
   }
   return false;
@@ -186,7 +182,7 @@ async function waitForServer(url, tries = 30) {
 
 async function checkServed() {
   const server = spawn(
-    'node',
+    process.execPath,
     [path.join(__dirname, 'serve.js'), String(PORT)],
     {
       stdio: 'ignore',

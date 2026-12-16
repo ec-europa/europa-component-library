@@ -1,25 +1,5 @@
-// Regenerable build script for scripts/static-pages/dist/{page}/*.html.
-// Run: node scripts/static-pages/build.js [page] [ec|eu]
-//   page defaults to "homepage"; looks for {page}.html.twig and
-//   {page}.data.js, both in dist/{page}/ (not tracked — see below). system
-//   defaults to "ec".
-//
-// Renders {page}.html.twig (a rule-derived composition — see
-// docs/agentic/ecl-create-static-page/SKILL.md) with data assembled by {page}.data.js,
-// self-hosts the built preset assets alongside it, and wraps the result in
-// a standalone HTML skeleton.
-//
-// Everything page-specific — the .twig composition, the .data.js, any
-// page-specific derived data (e.g. content extracted from a real-content
-// source), and the generated output — lives in its own dist/{page}/
-// subfolder, gitignored ("dist" is a blanket-ignored dirname repo-wide).
-// Each page folder is self-contained on purpose (its own copy of the
-// preset assets, not a shared top-level dist/assets/) — that's what makes
-// `dist/{page}/` deployable standalone by itself, matching this whole
-// pipeline's actual goal (see the skill doc's intro). Only
-// the scripts and lib/ (the reusable pipeline itself) are tracked for
-// now; this is still a PoC, so no per-page content is kept in the repo
-// yet — check what's in dist/ before wiping it.
+// Renders dist/{page}/{page}.html.twig with {page}.data.js into a standalone page (see README.md).
+// Run: node scripts/static-pages/build.js [page=homepage] [ec|eu=ec]
 
 const path = require('path');
 const fs = require('fs');
@@ -84,11 +64,19 @@ environment
         ? `\n    <link rel="stylesheet" href="assets/${SYSTEM}/styles/ecl-${SYSTEM}-color-modes.css" media="screen" />`
         : '';
 
+    // Page title: page-header's title when it is a plain string, else the page slug.
+    const rawTitle = data.page_header && data.page_header.title;
+    const title = (typeof rawTitle === 'string' && rawTitle) || PAGE;
+    const escapedTitle = title.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+    // Icons are populated at runtime by the Webtools script (required, not optional);
+    // CSS/JS/fonts/images are self-hosted. Optional styles load before the main stylesheet.
+    // Both module scripts share the deferred queue, so they run in document order.
     const page = `<!doctype html>
 <html lang="en" class="no-js">
   <head>
     <meta charset="utf-8" />
-    <title>ECL ${PAGE} prototype (${SYSTEM.toUpperCase()}) — structure pass</title>
+    <title>${escapedTitle}</title>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
@@ -97,20 +85,12 @@ environment
       document.documentElement.classList.add('has-js');
     </script>
 
-    <!-- Icons: ECL v5 no longer ships icon markup as an SVG sprite — icon
-         spans (class="wt-icon--*") are populated at runtime by the Webtools
-         script below. This is a required external dependency, not optional. -->
     <script
       defer
       src="https://webtools.europa.eu/load.js"
       type="text/javascript"
     ></script>
 
-    <!-- All CSS/JS/fonts/images below are self-hosted (copied from
-         src/presets/${SYSTEM}/dist) so the page works without network access
-         to a CDN. Optional styles
-         (reset, utilities, color-modes) must load before the main
-         stylesheet. -->
     <link rel="stylesheet" href="assets/${SYSTEM}/styles/optional/ecl-reset.css" media="screen" />
     <link rel="stylesheet" href="assets/${SYSTEM}/styles/optional/ecl-${SYSTEM}-utilities.css" media="screen" />${colorModesLink}
     <link rel="stylesheet" href="assets/${SYSTEM}/styles/ecl-${SYSTEM}.css" media="screen" />
@@ -123,8 +103,6 @@ ${bodyHtml
   .map((l) => (l ? '    ' + l : l))
   .join('\n')}
 
-    <!-- Both script tags below are type="module" so they share the same
-         deferred execution queue and run in document order. -->
     <script type="module" src="assets/${SYSTEM}/scripts/ecl-esm-${SYSTEM}.js"></script>
     <script type="module">
       ECL.autoInit();
