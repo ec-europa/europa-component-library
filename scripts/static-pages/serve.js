@@ -39,7 +39,7 @@ http
     );
 
     // Don't serve anything outside ROOT.
-    if (!filePath.startsWith(ROOT)) {
+    if (!filePath.startsWith(ROOT + path.sep)) {
       res.writeHead(403);
       res.end('Forbidden');
       return;

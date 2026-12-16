@@ -82,8 +82,8 @@ symlink to resolve.
 `.agents/skills` is also a symlink to this folder: it is the shared location read by
 tools that support Agent Skills (Cursor, GitHub Copilot, Codex, Gemini CLI…), so they
 discover the skills automatically. If a tool only reads its own folder (e.g.
-`.kiro/skills/`), point that folder at `docs/agentic/`. Otherwise add `docs/agentic/` to the tool's project rules or context and reference
-skills by name:
+`.kiro/skills/`), point that folder at `docs/agentic/`. Otherwise add `docs/agentic/`
+to the tool's project rules or context and reference skills by name:
 
 > "Follow `ecl-edit-component` to add a disabled state to the banner component."
 

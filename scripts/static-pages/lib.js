@@ -1,9 +1,4 @@
-// Shared, page-type-agnostic helpers for build.js and every {page}.data.js.
-// Page-type-specific helpers (e.g. the page-header shape for a given page
-// type) live in their own lib-{type}.js instead — see
-// docs/agentic/ecl-create-static-page/SKILL.md's intro for why: a data.js only pulls in
-// the helper file(s) for the page type it's actually building, not every
-// type's worth of helpers at once.
+// Helpers shared by build.js and every {page}.data.js; page-type helpers live in lib-{type}.js.
 
 const path = require('path');
 const fs = require('fs');
@@ -34,8 +29,7 @@ function copyPresetAssets(REPO, ASSETS_DIR, SYSTEM) {
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
-// Fixed stock image set (docs/agentic/ecl-create-static-page/SKILL.md, Step 2's "Themed
-// generation" subsection) — kept as a fallback/alternative. These 10 images
+// Fixed stock image set (SKILL.md, Step 2 "Themed content") — kept as a fallback/alternative. These 10 images
 // are deliberately mixed aspect ratios (they're Storybook demo assets, meant
 // to show different crop scenarios), which looks inconsistent when several
 // land in the same row/grid — prefer `picsumImage()` below for that case.
