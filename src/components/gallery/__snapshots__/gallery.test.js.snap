@@ -8943,6 +8943,10 @@ exports[`Gallery > Portrait > renders correctly 1`] = `
             />
           </span>
         </button>
+        <!-- Dots -->
+        <div
+          class="ecl-slider-pager__dots ecl-gallery__portrait-dots"
+        />
         <!-- Next button -->
         <button
           class="ecl-button ecl-button--tertiary ecl-button--m ecl-button--neutral ecl-slider-pager__next ecl-gallery__portrait-next ecl-button--icon-only"
@@ -8964,6 +8968,13 @@ exports[`Gallery > Portrait > renders correctly 1`] = `
             />
           </span>
         </button>
+        <script
+          data-ecl-gallery__portrait-dot-template=""
+          data-ecl-slider-dot-template=""
+          type="text/template"
+        >
+          &lt;button class="ecl-slider-pager__dot ecl-gallery__portrait-dot"&gt;&lt;/button&gt;
+        </script>
       </div>
     </div>
     <dialog
