@@ -1,5 +1,47 @@
 # Changelog
 
+## 5.6.0 (2026-12-17)
+
+#### :rocket: New Feature
+
+- [#4762](https://github.com/ec-europa/europa-component-library/pull/4762) feat(description-list): add fluid label width - FRONT-5541 ([@emeryro](https://github.com/emeryro))
+
+#### :warning: Markup Changes
+
+- [#4820](https://github.com/ec-europa/europa-component-library/pull/4820) feat(sources): Using selector to identify the last item in a list - FRONT-5567 ([@planctus](https://github.com/planctus))
+
+#### :bug: Bug Fix
+
+- [#4823](https://github.com/ec-europa/europa-component-library/pull/4823) fix(story-card): fix focal point behavior - FRONT-5576 ([@emeryro](https://github.com/emeryro))
+- [#4812](https://github.com/ec-europa/europa-component-library/pull/4812) fix(table): fix table header on firefox - FRONT-5568 ([@emeryro](https://github.com/emeryro))
+
+#### :nail_care: Enhancement
+
+- [#4832](https://github.com/ec-europa/europa-component-library/pull/4832) feat(accordion): Option to remove the limitation of the width of the content - FRONT-5499 ([@planctus](https://github.com/planctus))
+- [#4831](https://github.com/ec-europa/europa-component-library/pull/4831) feat(animated-number): improve alignment - FRONT-5583 ([@emeryro](https://github.com/emeryro))
+- [#4829](https://github.com/ec-europa/europa-component-library/pull/4829) fix(components): prevent XSS from innerHTML - FRONT-5582 ([@emeryro](https://github.com/emeryro))
+- [#4830](https://github.com/ec-europa/europa-component-library/pull/4830) feat(lists): Restoring padding when used in featured item - FRONT-5580 ([@planctus](https://github.com/planctus))
+- [#4828](https://github.com/ec-europa/europa-component-library/pull/4828) feat(inpage-nav): remove observer - FRONT-5578 ([@emeryro](https://github.com/emeryro))
+- [#4821](https://github.com/ec-europa/europa-component-library/pull/4821) feat(description-list): add padding for tags - FRONT-5571 ([@emeryro](https://github.com/emeryro))
+- [#4820](https://github.com/ec-europa/europa-component-library/pull/4820) feat(sources): Using selector to identify the last item in a list - FRONT-5567 ([@planctus](https://github.com/planctus))
+- [#4822](https://github.com/ec-europa/europa-component-library/pull/4822) feat(gallery): update title display - FRONT-5574 ([@emeryro](https://github.com/emeryro))
+
+#### :house: Internal
+
+- [#4867](https://github.com/ec-europa/europa-component-library/pull/4867) chore(deps): Updates 17-12-26 ([@planctus](https://github.com/planctus))
+- [#4656](https://github.com/ec-europa/europa-component-library/pull/4656) feat(ai): page generation with ECL - FRONT-5443 ([@emeryro](https://github.com/emeryro))
+- [#4842](https://github.com/ec-europa/europa-component-library/pull/4842) chore(deps): Updates 14-12-26 ([@planctus](https://github.com/planctus))
+- [#4833](https://github.com/ec-europa/europa-component-library/pull/4833) chore(security): Pinning apps in workflow to specific commits, adding dependabot checks for updates - FRONT-5584 ([@planctus](https://github.com/planctus))
+- [#4826](https://github.com/ec-europa/europa-component-library/pull/4826) chore(token-report): rewrite token report script - FRONT-5579 ([@emeryro](https://github.com/emeryro))
+- [#4827](https://github.com/ec-europa/europa-component-library/pull/4827) fix(website): fixing iframe height for multiple select - FRONT-5577 ([@planctus](https://github.com/planctus))
+- [#4825](https://github.com/ec-europa/europa-component-library/pull/4825) chore(deps): Updates 08-12-26 ([@planctus](https://github.com/planctus))
+- [#4813](https://github.com/ec-europa/europa-component-library/pull/4813) chore(deps): Storybook 11 ([@planctus](https://github.com/planctus))
+
+#### Committers: 2
+
+- Romain Emery ([@emeryro](https://github.com/emeryro))
+- [@planctus](https://github.com/planctus)
+
 ## 5.5.0 (2026-11-26)
 
 #### :rocket: New Feature
