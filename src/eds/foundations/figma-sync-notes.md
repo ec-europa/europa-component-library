@@ -121,7 +121,41 @@ font family (all Inter).
   token change, weight is not part of the typography map. Sizes and line
   heights in the design match the existing desktop steps.
 
+## 2026-12-17 — EC/EU export, neutral tokens
+
+Designer note: "Neutral colour subtler and subtle added and updated." Every
+`*-neutral-*` token applied, plus the two changes below; the renames
+(`border/default`, `--focussed`, `inverted/default--subtle`) are not.
+
+- Added `surface-neutral-subtle`: EC light `silver-fog-100`, dark
+  `graphite-600`; EU light `extended-dark-20`, dark `extended-dark-80`.
+- `surface-neutral-subtler`: EC light `silver-fog-100` → `silver-fog-50`,
+  dark unchanged (`graphite-800`). EU is derived (see below).
+- Added `border-neutral-subtle`: EC light `silver-fog-400`, dark
+  `graphite-600`. EU is derived (see below).
+- EC light `border-neutral` `silver-fog-500` → `silver-fog-600`,
+  `border-neutral--hover` `silver-fog-600` → `silver-fog-700`,
+  `border-neutral-strong--hover` `silver-fog-900` → `silver-fog-800`. EC dark
+  and EU unchanged.
+- Added `alpha-backdrop-inverted-strong`: EC light `alpha-silver-fog-0-70`,
+  dark `alpha-graphite-950-70`; EU light `alpha-white-700`, dark derived
+  (see below).
+- EC dark `surface-primary-subtle` `european-blue-800` → `european-blue-900`.
+
 ## Flagged for the Figma / design team — not fixed on our side
+
+- EU `surface-neutral-subtler` aliases EC primitives (light
+  `silver-fog-50`, dark `graphite-800`). Derived as `extended-dark-5` and
+  `extended-dark-100`, the nearest EU primitives. Dark `extended-dark-100`
+  is also the EU dark page background (`surface-elevation`), so that
+  surface does not stand out: the EU scale has no step between `-80` and
+  `-100`.
+- EU `border-neutral-subtle` aliases EC primitives (light `silver-fog-400`,
+  dark `graphite-600`). Derived as `extended-dark-40` and `extended-dark-80`
+  (dark matches `border-disabled`, as in EC; `extended-dark-100` would be
+  invisible on the page background).
+- EU dark `alpha-backdrop-inverted-strong` aliases EC `alpha/graphite/950/70`.
+  Derived as `alpha-dark-700` (same 70% alpha, EU dark base colour).
 
 - Dark `on-surface-success` is `green-950` while every other status
   `on-surface` default is white — applied as is, likely a Figma error.

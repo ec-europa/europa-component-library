@@ -60,7 +60,9 @@ $color-dark: (
   on-surface-neutral: map.get(primitive.$color, 'extended-dark-0'),
   surface-neutral--hover: map.get(primitive.$color, 'extended-dark-40'),
   surface-neutral--pressed: map.get(primitive.$color, 'extended-dark-60'),
-  surface-neutral-subtler: map.get(primitive.$color, 'extended-dark-80'),
+  surface-neutral-subtle: map.get(primitive.$color, 'extended-dark-80'),
+  // derived: EU export aliases EC graphite-800
+  surface-neutral-subtler: map.get(primitive.$color, 'extended-dark-100'),
   on-surface-neutral-subtler: map.get(primitive.$color, 'extended-dark-0'),
   //
   // Surfaces — critical
@@ -162,6 +164,8 @@ $color-dark: (
   border-inverted-disabled: map.get(primitive.$color, 'extended-dark-80'),
   border-neutral: map.get(primitive.$color, 'extended-dark-40'),
   border-neutral--hover: map.get(primitive.$color, 'extended-dark-60'),
+  // derived: EU export aliases EC graphite-600
+  border-neutral-subtle: map.get(primitive.$color, 'extended-dark-80'),
   border-neutral-strong: map.get(primitive.$color, 'extended-dark-10'),
   border-neutral-strong--hover: map.get(primitive.$color, 'extended-dark-20'),
   //
@@ -191,6 +195,8 @@ $color-dark: (
   alpha-backdrop-strong: map.get(primitive.$color, 'alpha-white-100'),
   alpha-backdrop: map.get(primitive.$color, 'alpha-white-100'),
   alpha-backdrop-subtle: map.get(primitive.$color, 'alpha-white-100'),
+  // derived: EU export aliases EC alpha graphite-950 70%
+  alpha-backdrop-inverted-strong: map.get(primitive.$color, 'alpha-dark-700'),
   alpha-backdrop-inverted: map.get(primitive.$color, 'alpha-dark-300'),
   alpha-backdrop-inverted-subtle: map.get(primitive.$color, 'alpha-dark-100'),
 );

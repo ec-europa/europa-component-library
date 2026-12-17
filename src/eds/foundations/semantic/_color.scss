@@ -59,7 +59,8 @@ $color: map.merge(
     on-surface-neutral: map.get(primitive.$color, 'silver-fog-0'),
     surface-neutral--hover: map.get(primitive.$color, 'silver-fog-700'),
     surface-neutral--pressed: map.get(primitive.$color, 'silver-fog-800'),
-    surface-neutral-subtler: map.get(primitive.$color, 'silver-fog-100'),
+    surface-neutral-subtle: map.get(primitive.$color, 'silver-fog-100'),
+    surface-neutral-subtler: map.get(primitive.$color, 'silver-fog-50'),
     on-surface-neutral-subtler: map.get(primitive.$color, 'silver-fog-900'),
     //
     // Surfaces — critical
@@ -138,10 +139,11 @@ $color: map.merge(
     border-highlight--pressed: map.get(primitive.$color, 'sunrise-orange-200'),
     border-inverted: map.get(primitive.$color, 'silver-fog-25'),
     border-inverted-disabled: map.get(primitive.$color, 'silver-fog-800'),
-    border-neutral: map.get(primitive.$color, 'silver-fog-500'),
-    border-neutral--hover: map.get(primitive.$color, 'silver-fog-600'),
+    border-neutral: map.get(primitive.$color, 'silver-fog-600'),
+    border-neutral--hover: map.get(primitive.$color, 'silver-fog-700'),
+    border-neutral-subtle: map.get(primitive.$color, 'silver-fog-400'),
     border-neutral-strong: map.get(primitive.$color, 'silver-fog-700'),
-    border-neutral-strong--hover: map.get(primitive.$color, 'silver-fog-900'),
+    border-neutral-strong--hover: map.get(primitive.$color, 'silver-fog-800'),
     //
     // Links
     link: map.get(primitive.$color, 'european-blue-600'),
@@ -169,6 +171,10 @@ $color: map.merge(
     alpha-backdrop-strong: map.get(primitive.$color, 'alpha-silver-fog-950-60'),
     alpha-backdrop: map.get(primitive.$color, 'alpha-silver-fog-950-30'),
     alpha-backdrop-subtle: map.get(primitive.$color, 'alpha-silver-fog-950-10'),
+    alpha-backdrop-inverted-strong: map.get(
+        primitive.$color,
+        'alpha-silver-fog-0-70'
+      ),
     alpha-backdrop-inverted: map.get(primitive.$color, 'alpha-silver-fog-0-14'),
     alpha-backdrop-inverted-subtle: map.get(
         primitive.$color,

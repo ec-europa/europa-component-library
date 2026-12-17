@@ -345,8 +345,8 @@ Surfaces:
 | `--cm-surface-secondary`                  | `#ffbe5c`        | `--eds-c-surface-highlight--hover`   | `=`   | or `surface-highlight` (one step lighter)    |
 | `--cm-surface-secondary-high`             | `#fea439`        | `--eds-c-surface-highlight--pressed` | `=`   |                                              |
 | `--cm-surface-secondary-highest`          | `#fc8713`        | —                                    | `—`   | `sunrise-orange-600` primitive               |
-| `--cm-surface-neutral-lowest`             | `#eceff9`        | `--eds-c-surface-neutral-subtler`    | `≈`   | `#e1e1e7`, neutral palette dropped           |
-| `--cm-surface-neutral-low`                | `#d1d9f1`        | `--eds-c-surface-neutral-subtler`    | `≈`   | `#e1e1e7`                                    |
+| `--cm-surface-neutral-lowest`             | `#eceff9`        | `--eds-c-surface-neutral-subtler`    | `≈`   | `#f6f6f8`, neutral palette dropped           |
+| `--cm-surface-neutral-low`                | `#d1d9f1`        | `--eds-c-surface-neutral-subtle`     | `≈`   | `#e1e1e7`                                    |
 | `--cm-surface-neutral-medium`             | `#b0bde6`        | —                                    | `—`   | `silver-fog-200` primitive                   |
 | `--cm-surface-neutral`                    | `#51649d`        | `--eds-c-surface-neutral`            | `≈`   | `#696984`                                    |
 | `--cm-surface-grey-low-0-transparent`     | grey-50 50%      | —                                    | `—`   |                                              |
@@ -412,13 +412,13 @@ Borders:
 | `--cm-border-active`                   | `#0046ff`      | `--eds-c-border-primary`          | `=`   | or `focus`                                  |
 | `--cm-border-neutral-low`              | `#eceff9`      | `--eds-c-border-disabled`         | `≈`   | `#e1e1e7`, neutral palette dropped          |
 | `--cm-border-neutral`                  | `#d1d9f1`      | `--eds-c-border-divider`          | `≈`   | `#d4d4dc`                                   |
-| `--cm-border-neutral-high`             | `#7c92d6`      | `--eds-c-border-neutral`          | `≈`   | `#84849b`                                   |
-| `--cm-border-neutral-highest`          | `#51649d`      | `--eds-c-border-neutral--hover`   | `≈`   | `#696984`                                   |
+| `--cm-border-neutral-high`             | `#7c92d6`      | `--eds-c-border-neutral`          | `≈`   | `#696984`                                   |
+| `--cm-border-neutral-highest`          | `#51649d`      | `--eds-c-border-neutral--hover`   | `≈`   | `#505070`                                   |
 | `--cm-border-grey-lowest`              | `#ededf0`      | `--eds-c-border-disabled`         | `≈`   | `#e1e1e7`                                   |
 | `--cm-border-grey-low`                 | `#e1e1e7`      | `--eds-c-border-divider`          | `≈`   | `#d4d4dc` (`border-disabled` has the value) |
 | `--cm-border-grey-low-300`             | `#b9b9c5`      | —                                 | `—`   | `silver-fog-300` primitive                  |
-| `--cm-border-grey-medium`              | `#84849b`      | `--eds-c-border-neutral`          | `=`   |                                             |
-| `--cm-border-grey`                     | `#696984`      | `--eds-c-border-neutral--hover`   | `=`   | value match only, role differs              |
+| `--cm-border-grey-medium`              | `#84849b`      | `--eds-c-border-neutral-subtle`   | `≈`   | `#a0a0b1` (`border-neutral` is `#696984`)   |
+| `--cm-border-grey`                     | `#696984`      | `--eds-c-border-neutral`          | `=`   |                                             |
 | `--cm-border-status-error`             | `#cb2029`      | `--eds-c-border-critical`         | `=`   |                                             |
 | `--cm-border-status-warning`           | `#e87e1d`      | `--eds-c-border-warning`          | `=`   |                                             |
 | `--cm-border-status-success`           | `#049e62`      | `--eds-c-border-success`          | `=`   |                                             |
@@ -737,9 +737,9 @@ same value in the EU theme (light mode), to pick from by role.
 | `--ecl-color-dark-80`                          | `foreground-subtle`, `surface-neutral--hover`, `border-neutral-strong`, `link-contrast--pressed`                                           | `=`   |
 | `--ecl-color-dark-60`                          | `foreground-subtler`, `foreground-placeholder`, `surface-neutral`, `border-neutral`, `on-surface-inverted-placeholder`                     | `=`   |
 | `--ecl-color-dark-40`                          | `foreground-disabled`, `on-surface-disabled`                                                                                               | `=`   |
-| `--ecl-color-dark-20`                          | `border-divider`, `border-disabled`, `surface-disabled`, `surface-skeleton`, `surface-neutral-subtler`                                     | `=`   |
+| `--ecl-color-dark-20`                          | `border-divider`, `border-disabled`, `surface-disabled`, `surface-skeleton`, `surface-neutral-subtle`                                      | `=`   |
 | `--ecl-color-dark-10`                          | `surface-elevation-sunken`, `surface-disabled-subtle`                                                                                      | `=`   |
-| `--ecl-color-dark-5`                           | `surface-elevation-inset`, `border-inverted`                                                                                               | `=`   |
+| `--ecl-color-dark-5`                           | `surface-elevation-inset`, `border-inverted`, `surface-neutral-subtler` (derived)                                                          | `=`   |
 | `#fff`                                         | `surface-elevation*`, `on-surface-brand`, `on-surface-primary`, `link-inverted`                                                            | `=`   |
 | `--ecl-color-info` / `-100`                    | `surface-info`, `foreground-info`, `border-info`                                                                                           | `=`   |
 | `--ecl-color-info-5`                           | `surface-info-subtler`                                                                                                                     | `=`   |

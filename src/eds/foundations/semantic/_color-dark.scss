@@ -31,7 +31,7 @@ $color-dark: map.merge(
     on-surface-primary: map.get(primitive.$color, 'graphite-0'),
     surface-primary--hover: map.get(primitive.$color, 'european-blue-700'),
     surface-primary--pressed: map.get(primitive.$color, 'european-blue-700'),
-    surface-primary-subtle: map.get(primitive.$color, 'european-blue-800'),
+    surface-primary-subtle: map.get(primitive.$color, 'european-blue-900'),
     on-surface-primary-subtle: map.get(primitive.$color, 'european-blue-50'),
     surface-primary-subtler: map.get(primitive.$color, 'european-blue-950'),
     on-surface-primary-subtler: map.get(primitive.$color, 'european-blue-50'),
@@ -59,6 +59,7 @@ $color-dark: map.merge(
     on-surface-neutral: map.get(primitive.$color, 'graphite-0'),
     surface-neutral--hover: map.get(primitive.$color, 'graphite-400'),
     surface-neutral--pressed: map.get(primitive.$color, 'graphite-500'),
+    surface-neutral-subtle: map.get(primitive.$color, 'graphite-600'),
     surface-neutral-subtler: map.get(primitive.$color, 'graphite-800'),
     on-surface-neutral-subtler: map.get(primitive.$color, 'graphite-0'),
     //
@@ -140,6 +141,7 @@ $color-dark: map.merge(
     border-inverted-disabled: map.get(primitive.$color, 'graphite-700'),
     border-neutral: map.get(primitive.$color, 'graphite-400'),
     border-neutral--hover: map.get(primitive.$color, 'graphite-500'),
+    border-neutral-subtle: map.get(primitive.$color, 'graphite-600'),
     border-neutral-strong: map.get(primitive.$color, 'graphite-100'),
     border-neutral-strong--hover: map.get(primitive.$color, 'graphite-200'),
     //
@@ -169,6 +171,10 @@ $color-dark: map.merge(
     alpha-backdrop-strong: map.get(primitive.$color, 'alpha-graphite-0-14'),
     alpha-backdrop: map.get(primitive.$color, 'alpha-graphite-0-14'),
     alpha-backdrop-subtle: map.get(primitive.$color, 'alpha-graphite-0-10'),
+    alpha-backdrop-inverted-strong: map.get(
+        primitive.$color,
+        'alpha-graphite-950-70'
+      ),
     alpha-backdrop-inverted: map.get(primitive.$color, 'alpha-graphite-950-30'),
     alpha-backdrop-inverted-subtle: map.get(
         primitive.$color,
