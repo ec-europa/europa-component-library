@@ -92,6 +92,8 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Build icons
         run: pnpm build:icons
+      - name: Build EDS
+        run: pnpm dist:eds
       - name: Package application
         run: pnpm dist
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -167,6 +169,8 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Build icons
         run: pnpm build:icons
+      - name: Build EDS
+        run: pnpm dist:eds
       - name: Package application
         run: pnpm dist
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
