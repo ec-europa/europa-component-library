@@ -36,4 +36,4 @@ Building on the principles of the [Fact and figures](https://ec.europa.eu/compon
 - Do not use when displaying real-time data, progress indicators or continuously changing metrics
 - Do not use when presenting values that require non-numerical or more flexible input, use [Fact and figures](https://ec.europa.eu/component-library/eu/components/fact-figures/code/) instead
 - Do not use when animation does not provide meaningful additional value over a static presentation, use [Fact and figures](https://ec.europa.eu/component-library/eu/components/fact-figures/code/) instead
-- Do not use when users need to compare precise figures, multiple attributes or data across different dimensions, use a [Table](https://ec.europa.eu/component-library/ec/components/table/code/) instead
+- Do not use when users need to compare precise figures, multiple attributes or data across different dimensions, use a [Table](https://ec.europa.eu/component-library/eu/components/table/code/) instead
