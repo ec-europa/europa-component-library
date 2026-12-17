@@ -1,95 +1,64 @@
 #!/usr/bin/env node
 /**
- * For every {name}.schema.json found under src/components:
+ * For every {name}.schema.json under src/components:
  * - generates the documentation comment of {name}.html.twig
- * - generates the Parameters section of the component README.md
- *   (only for the main template, named after its folder)
+ * - generates the README.md section between the generated markers
  * - checks the template's `_x = x|default(...)` values against the schema
  *
- * Usage:
- *   node scripts/component-schema/generate.js [--check] [component|file...]
- *
- * Files (eg. from lint-staged) select the component they belong to.
- *
- * --check: write nothing, exit 1 if a file is out of date.
+ * Usage: node scripts/component-schema/generate.js [--check] [component|file...]
+ * --check: write nothing, exit 1 on any problem.
  */
 const fs = require('fs');
 const path = require('path');
 
 const COMPONENTS = path.resolve(__dirname, '../../src/components');
-const INDENT = '    ';
+const START = '<!-- generated:parameters:start -->';
+const END = '<!-- generated:parameters:end -->';
 
-const twigLiteral = (value) => {
-  if (typeof value === 'string') return `'${value}'`;
-  if (Array.isArray(value)) return value.length ? JSON.stringify(value) : '[]';
-  if (value && typeof value === 'object') {
-    return Object.keys(value).length ? JSON.stringify(value) : '{}';
-  }
-  return String(value);
-};
+const twigLiteral = (value) =>
+  typeof value === 'string' ? `'${value}'` : JSON.stringify(value);
 
-// Resolve a $ref relative to the schema file; component refs stay as names.
-const resolveRef = (ref, baseFile) => {
-  const [file, pointer] = ref.split('#');
-  const target = path.resolve(path.dirname(baseFile), file);
-  const fallbackTitle = path
-    .basename(file, '.schema.json')
-    .replace(/(^|-)(\w)/g, (_, sep, c) => (sep ? ' ' : '') + c.toUpperCase());
-
-  if (!pointer) {
-    const title = fs.existsSync(target)
-      ? JSON.parse(fs.readFileSync(target, 'utf8')).title
-      : fallbackTitle;
-    return { component: title };
-  }
-
-  // Shared definitions (eg. extra_attributes) are inlined.
-  const schema = JSON.parse(fs.readFileSync(target, 'utf8'));
-  return pointer
-    .split('/')
-    .filter(Boolean)
-    .reduce((node, key) => node[key], schema);
-};
-
-const normalize = (node, baseFile) => {
+// Shared definitions (`file#/$defs/x`) are inlined; component refs keep a name.
+const resolve = (node, schemaFile) => {
   if (!node.$ref) return node;
   const { $ref, ...local } = node;
-  const resolved = resolveRef($ref, baseFile);
-  return { ...resolved, ...local };
+  const [file, pointer] = $ref.split('#');
+  if (!pointer) {
+    return {
+      ...local,
+      component: `@ecl/${path.basename(file, '.schema.json')}`,
+    };
+  }
+  const target = JSON.parse(
+    fs.readFileSync(path.resolve(path.dirname(schemaFile), file), 'utf8'),
+  );
+  const def = pointer
+    .split('/')
+    .filter(Boolean)
+    .reduce((n, k) => n[k], target);
+  return { ...def, ...local };
 };
 
-const typeLabel = (raw, baseFile) => {
-  const node = normalize(raw, baseFile);
-  if (node.component) return `ECL ${node.component}`;
+const typeLabel = (raw, schemaFile) => {
+  const node = resolve(raw, schemaFile);
+  if (node.component) return node.component;
   if (node.oneOf) {
-    return node.oneOf.map((n) => typeLabel(n, baseFile)).join(' OR ');
+    return node.oneOf.map((n) => typeLabel(n, schemaFile)).join(' OR ');
   }
   if (node.enum) return typeof node.enum[0];
-  if (node.type === 'array' && node.items) {
-    const items = normalize(node.items, baseFile);
-    return items.properties
-      ? 'array'
-      : `array of ${typeLabel(items, baseFile)}`;
+  if (node.type === 'array' && node.items && !node.items.properties) {
+    return `array of ${typeLabel(node.items, schemaFile)}`;
   }
-  return node.type || 'mixed';
+  return node.type;
 };
 
-// Line formatters: one per output.
-const twigLine = (depth, name, details) =>
-  `${INDENT.repeat(depth)}- "${name}"${details}`;
-const readmeLine = (depth, name, details) =>
-  depth === 0
-    ? `- **"${name}"**${details}`
-    : `${'  '.repeat(depth)}- "${name}"${details}`;
-
-const renderProps = (properties, required, baseFile, depth, line) =>
+const renderProps = (properties, required, schemaFile, indent = '') =>
   Object.entries(properties).flatMap(([name, raw]) => {
-    const node = normalize(raw, baseFile);
+    const node = resolve(raw, schemaFile);
     let presence = '';
     if ('default' in node) {
       presence = ` (default: ${twigLiteral(node.default)})`;
     } else if (!required.includes(name)) presence = ' (optional)';
-
     const text = [
       node.description,
       node.enum && `can be ${node.enum.map(twigLiteral).join(', ')}`,
@@ -97,151 +66,90 @@ const renderProps = (properties, required, baseFile, depth, line) =>
       .filter(Boolean)
       .join('; ');
 
-    const lines = [
-      line(
-        depth,
-        name,
-        ` (${typeLabel(raw, baseFile)})${presence}${text ? `: ${text}` : ''}`,
-      ),
+    const children = node.properties ? node : node.items;
+    return [
+      `${indent}- "${name}" (${typeLabel(raw, schemaFile)})${presence}${text ? `: ${text}` : ''}`,
+      ...(children && children.properties
+        ? renderProps(
+            children.properties,
+            children.required || [],
+            schemaFile,
+            `${indent}  `,
+          )
+        : []),
     ];
-
-    const children =
-      node.properties ||
-      (node.type === 'array' && node.items && normalize(node.items, baseFile));
-    const childProps = children && (children.properties || children);
-    if (childProps && (node.properties || children.properties)) {
-      lines.push(
-        ...renderProps(
-          childProps,
-          (node.properties ? node : children).required || [],
-          baseFile,
-          depth + 1,
-          line,
-        ),
-      );
-    }
-    return lines;
   });
 
-const renderComment = (schema, schemaFile) => {
+// Same content for the Twig comment and the README; only headings differ.
+const render = (schema, schemaFile, heading) => {
   const lines = [
-    '{#',
-    `  ${schema.title}`,
-    `  ${schema.description}`,
+    heading('Parameters'),
     '',
-    `  Generated from ${path.basename(schemaFile)}, do not edit by hand.`,
-    '',
-    '  Parameters:',
-    ...renderProps(
-      schema.properties,
-      schema.required || [],
-      schemaFile,
-      1,
-      twigLine,
-    ),
+    ...renderProps(schema.properties, schema.required || [], schemaFile),
   ];
-
   const blocks = Object.entries(schema['x-blocks'] || {});
   if (blocks.length) {
-    lines.push('', '  Blocks:');
-    blocks.forEach(([name, block]) =>
-      lines.push(
-        twigLine(1, name, block.description ? `: ${block.description}` : ''),
-      ),
+    lines.push('', heading('Blocks'), '');
+    blocks.forEach(([name, { description }]) =>
+      lines.push(`- "${name}"${description ? `: ${description}` : ''}`),
     );
   }
-
-  lines.push('#}');
-  return lines.join('\n');
+  return lines;
 };
 
-const START = '<!-- generated:parameters:start -->';
-const END = '<!-- generated:parameters:end -->';
+const twigComment = (schema, schemaFile) =>
+  [
+    '{#',
+    ...[
+      schema.title,
+      schema.description,
+      '',
+      `Generated from ${path.basename(schemaFile)}, do not edit by hand.`,
+      '',
+      ...render(schema, schemaFile, (title) => `${title}:`),
+    ].map((line) => (line ? `  ${line}` : '')),
+    '#}',
+  ].join('\n');
 
-const renderReadme = (schema, schemaFile) => {
-  const lines = [
+const readmeSection = (schema, schemaFile) =>
+  [
     START,
     `<!-- Generated from ${path.basename(schemaFile)}, do not edit by hand. -->`,
     '',
-    '### Parameters',
+    ...render(schema, schemaFile, (title) => `### ${title}`),
     '',
-    ...renderProps(
-      schema.properties,
-      schema.required || [],
-      schemaFile,
-      0,
-      readmeLine,
-    ),
-  ];
+    END,
+  ].join('\n');
 
-  const blocks = Object.entries(schema['x-blocks'] || {});
-  if (blocks.length) {
-    lines.push('', '### Blocks', '');
-    blocks.forEach(([name, block]) =>
-      lines.push(
-        readmeLine(0, name, block.description ? `: ${block.description}` : ''),
-      ),
-    );
-  }
+// First comment containing "Parameters:" / content between the markers.
+const TWIG_SECTION = /\{#(?:(?!#\})[\s\S])*?Parameters:[\s\S]*?#\}/;
+const README_SECTION = new RegExp(`${START}[\\s\\S]*?${END}`);
 
-  lines.push('', END, '', '');
-  return lines.join('\n');
-};
-
-// Twig literal -> JS value; undefined for expressions (not compared).
-const parseTwigLiteral = (source) => {
-  const value = source.trim();
-  const string = value.match(/^(['"])((?:(?!\1)[^\\]|\\.)*)\1$/);
-  if (string) return string[2].replace(/\\(.)/g, '$1');
-  if (value === 'true' || value === 'false') return value === 'true';
-  if (/^-?\d+(\.\d+)?$/.test(value)) return Number(value);
-  if (/^\[\s*\]$/.test(value)) return [];
-  if (/^\{\s*\}$/.test(value)) return {};
-  return undefined;
-};
-
-// Compares `{% set _x = x|default(value) %}` with the schema.
+// Only simple literals are compared; expressions are skipped.
 const DEFAULT_SET =
   /\{%-?\s*set\s+_(\w+)\s*=\s*\1\|default\(([\s\S]*?)\)\s*-?%\}/g;
+const LITERAL = /^('[^']*'|"[^"]*"|true|false|-?\d+(\.\d+)?|\[\s*\]|\{\s*\})$/;
 
 const checkDefaults = (schema, schemaFile, twig) =>
   [...twig.matchAll(DEFAULT_SET)].flatMap(([, name, source]) => {
-    const raw = schema.properties[name];
-    if (!raw) return [`"${name}" is used in the template but not documented`];
-
-    const code = parseTwigLiteral(source);
-    if (code === undefined) return [];
-
-    const node = normalize(raw, schemaFile);
-    if (!('default' in node)) {
-      return [
-        `"${name}" has no default in the schema, template uses ${source}`,
-      ];
+    if (!schema.properties[name]) {
+      return [`"${name}" is used in the template but not documented`];
     }
-    return JSON.stringify(node.default) === JSON.stringify(code)
+    const code = source.trim();
+    if (!LITERAL.test(code)) return [];
+    const node = resolve(schema.properties[name], schemaFile);
+    if (!('default' in node)) {
+      return [`"${name}" has no default in the schema, template uses ${code}`];
+    }
+    const normalized = code.replace(/"/g, "'").replace(/\s/g, '');
+    return twigLiteral(node.default) === normalized
       ? []
       : [
-          `"${name}" default is ${twigLiteral(node.default)} in the schema, ${source} in the template`,
+          `"${name}" default is ${twigLiteral(node.default)} in the schema, ${code} in the template`,
         ];
   });
 
-// The doc comment is the first comment containing "Parameters:".
-const DOC_COMMENT = /\{#(?:(?!#\})[\s\S])*?Parameters:[\s\S]*?#\}/;
-// Between markers once generated; the first run replaces the hand-written
-// "Parameters" section up to the next heading.
-const README_SECTION = new RegExp(
-  `${START}[\\s\\S]*?${END}\\s*|#{2,3} Parameters[\\s\\S]*?\\n\\s*(?=#{2,3} )`,
-);
-
-const findSchemas = (dir) =>
-  fs
-    .readdirSync(dir, { recursive: true })
-    .filter((file) => file.endsWith('.schema.json'))
-    .filter((file) => !file.split(path.sep).includes('node_modules'))
-    .map((file) => path.join(dir, file))
-    .sort();
-
-// Component folder of a file, or the argument itself for a component name.
+// Component folder of a file path, or the argument itself for a name.
 const componentOf = (arg) =>
   arg.includes('/')
     ? path.relative(COMPONENTS, path.resolve(arg)).split(path.sep)[0]
@@ -251,13 +159,16 @@ const run = () => {
   const args = process.argv.slice(2);
   const check = args.includes('--check');
   const only = args.filter((arg) => !arg.startsWith('--')).map(componentOf);
-
-  const schemas = findSchemas(COMPONENTS).filter(
-    (file) => !only.length || only.includes(componentOf(file)),
-  );
-
-  const errors = [];
   const rel = (file) => path.relative(process.cwd(), file);
+  const errors = [];
+
+  const schemas = fs
+    .readdirSync(COMPONENTS, { recursive: true })
+    .filter(
+      (file) => file.endsWith('.schema.json') && !file.includes('node_modules'),
+    )
+    .map((file) => path.join(COMPONENTS, file))
+    .filter((file) => !only.length || only.includes(componentOf(file)));
 
   schemas.forEach((schemaFile) => {
     const dir = path.dirname(schemaFile);
@@ -266,25 +177,19 @@ const run = () => {
     const twigFile = path.join(dir, `${name}.html.twig`);
     const readmeFile = path.join(dir, 'README.md');
 
-    const targets = [
-      [twigFile, DOC_COMMENT, renderComment(schema, schemaFile)],
-    ];
-    if (name === path.basename(dir) && fs.existsSync(readmeFile)) {
+    const targets = [[twigFile, TWIG_SECTION, twigComment(schema, schemaFile)]];
+    if (name === path.basename(dir)) {
       targets.push([
         readmeFile,
         README_SECTION,
-        renderReadme(schema, schemaFile),
+        readmeSection(schema, schemaFile),
       ]);
     }
 
     targets.forEach(([file, pattern, content]) => {
-      if (!fs.existsSync(file)) {
-        errors.push(`${rel(file)}: file not found`);
-        return;
-      }
-      const current = fs.readFileSync(file, 'utf8');
+      const current = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
       if (!pattern.test(current)) {
-        errors.push(`${rel(file)}: no section to generate found`);
+        errors.push(`${rel(file)}: missing file or section to generate`);
         return;
       }
       const updated = current.replace(pattern, () => content);

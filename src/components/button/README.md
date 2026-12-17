@@ -11,24 +11,24 @@ npm install --save @ecl/button
 
 ### Parameters
 
-- **"label"** (string) (default: ''): Visible text of the button
-- **"size"** (string) (default: 'l'): Button size; can be 'l', 'm', 's'
-- **"variant"** (string) (default: 'primary'): can be 'primary', 'secondary', 'tertiary'
-- **"style"** (string) (default: ''): Not all styles are available for all variants; can be '', 'highlight', 'neutral', 'inverted', 'highlight-inverted'
-- **"type"** (string) (default: 'submit'): HTML type attribute; can be 'submit', 'reset', 'button'
-- **"disabled"** (boolean) (default: false): HTML disabled attribute
-- **"hide_label"** (boolean) (default: false): Hide the label visually (screen reader only); requires an icon
-- **"icon_position"** (string) (default: 'after'): can be 'before', 'after'
-- **"icon"** (ECL Icon OR array of ECL Icon) (optional): One or several icons; extra_classes is used internally for positioning
-- **"indicator"** (ECL Indicator) (default: {}): Only displayed with an icon and no label; must contain at least an empty value
-- **"extra_classes"** (string) (default: ''): Extra classes (space separated)
-- **"extra_attributes"** (array) (default: []): Extra attributes
+- "label" (string) (default: ''): Visible text of the button
+- "size" (string) (default: 'l'): Button size; can be 'l', 'm', 's'
+- "variant" (string) (default: 'primary'): can be 'primary', 'secondary', 'tertiary'
+- "style" (string) (default: ''): Not all styles are available for all variants; can be '', 'highlight', 'neutral', 'inverted', 'highlight-inverted'
+- "type" (string) (default: 'submit'): HTML type attribute; can be 'submit', 'reset', 'button'
+- "disabled" (boolean) (default: false): HTML disabled attribute
+- "hide_label" (boolean) (default: false): Hide the label visually (screen reader only); requires an icon
+- "icon_position" (string) (default: 'after'): can be 'before', 'after'
+- "icon" (@ecl/icon OR array of @ecl/icon) (optional): One or several icons; extra_classes is used internally for positioning
+- "indicator" (@ecl/indicator) (default: {}): Only displayed with an icon and no label; must contain at least an empty value
+- "extra_classes" (string) (default: ''): Extra classes (space separated)
+- "extra_attributes" (array) (default: []): Extra attributes
   - "name" (string): Attribute name, eg. 'data-test'
   - "value" (string) (optional): Attribute value, eg. 'data-test-1'
 
 ### Blocks
 
-- **"label"**: Replaces the label markup
+- "label": Replaces the label markup
 
 <!-- generated:parameters:end -->
 

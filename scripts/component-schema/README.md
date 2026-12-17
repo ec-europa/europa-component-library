@@ -15,9 +15,9 @@ Generation is manual: run `pnpm schema:generate` after editing a schema and comm
 ## What is generated
 
 - **`{name}.html.twig`**: the first `{# … Parameters: … #}` comment is replaced.
-- **`README.md`** (only for the template named after its folder): the content between `<!-- generated:parameters:start -->` and `<!-- generated:parameters:end -->`. On the first run, the hand-written `Parameters` section is replaced and the markers are added.
+- **`README.md`** (only for the template named after its folder): the content between `<!-- generated:parameters:start -->` and `<!-- generated:parameters:end -->`. When converting a component, replace its hand-written `Parameters` section with these two markers, then run the generator.
 
-Do not edit these parts by hand; edit the schema instead.
+Both get the same content; only the headings differ (`Parameters:` vs `### Parameters`). Do not edit these parts by hand; edit the schema instead.
 
 ## What is checked
 
@@ -38,7 +38,7 @@ Standard [JSON Schema 2020-12](https://json-schema.org/), see `src/components/bu
   - no `default` means the parameter is listed as `(optional)`
   - `enum` values are listed as `can be 'a', 'b'`
   - nested fields: `properties` (object) or `items.properties` (array)
-- another component's structure: `"$ref": "../icon/icon.schema.json"`, shown as `ECL Icon`
+- another component's structure: `"$ref": "../icon/icon.schema.json"`, shown as `@ecl/icon`
 - shared parameters: `"$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_attributes"`, inlined in the output
 - Twig blocks: `x-blocks` (not part of JSON Schema), eg. `{ "label": { "description": "…" } }`
 
