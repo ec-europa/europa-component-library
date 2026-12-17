@@ -5,6 +5,28 @@ title: What's new
 
 ECL v5 contains changes focused on improving the visual identity of the EC and EU components. Detailed release information is available on [Github](https://github.com/ec-europa/europa-component-library/releases).
 
+## 5.6.0 (2026-12-17)
+
+#### :rocket: New Feature
+
+* [#4762](https://github.com/ec-europa/europa-component-library/pull/4762) feat(description-list): add fluid label width - FRONT-5541
+
+#### :bug: Bug Fix
+
+* [#4823](https://github.com/ec-europa/europa-component-library/pull/4823) fix(story-card): fix focal point behavior - FRONT-5576
+* [#4812](https://github.com/ec-europa/europa-component-library/pull/4812) fix(table): fix table header on firefox - FRONT-5568
+
+#### :nail_care: Enhancement
+
+* [#4832](https://github.com/ec-europa/europa-component-library/pull/4832) feat(accordion): Option to remove the limitation of the width of the content  - FRONT-5499
+* [#4831](https://github.com/ec-europa/europa-component-library/pull/4831) feat(animated-number): improve alignment - FRONT-5583
+* [#4829](https://github.com/ec-europa/europa-component-library/pull/4829) fix(components): prevent XSS from innerHTML - FRONT-5582
+* [#4830](https://github.com/ec-europa/europa-component-library/pull/4830) feat(lists): Restoring padding when used in featured item - FRONT-5580
+* [#4828](https://github.com/ec-europa/europa-component-library/pull/4828) feat(inpage-nav): remove observer - FRONT-5578
+* [#4821](https://github.com/ec-europa/europa-component-library/pull/4821) feat(description-list): add padding for tags - FRONT-5571
+* [#4820](https://github.com/ec-europa/europa-component-library/pull/4820) feat(sources): Using selector to identify the last item in a list - FRONT-5567
+* [#4822](https://github.com/ec-europa/europa-component-library/pull/4822) feat(gallery): update title display - FRONT-5574
+
 ## 5.5.0 (2026-11-26)
 
 #### :rocket: New Feature
