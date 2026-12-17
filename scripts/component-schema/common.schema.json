@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ECL common parameters",
+  "description": "Parameters shared by most ECL Twig templates.",
+  "$defs": {
+    "extra_classes": {
+      "type": "string",
+      "default": "",
+      "description": "Extra classes (space separated)"
+    },
+    "extra_attributes": {
+      "type": "array",
+      "default": [],
+      "description": "Extra attributes",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Attribute name, eg. 'data-test'"
+          },
+          "value": {
+            "type": "string",
+            "description": "Attribute value, eg. 'data-test-1'"
+          }
+        }
+      }
+    }
+  }
+}

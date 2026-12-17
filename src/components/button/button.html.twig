@@ -2,42 +2,29 @@
 {% apply spaceless %}
 
 {#
+  Button
+  Triggers an action or submits a form.
+
+  Generated from button.schema.json, do not edit by hand.
+
   Parameters:
-    - "label" (string) (default: '')
-    - "size" (string) (default: 'l'): button size
+    - "label" (string) (default: ''): Visible text of the button
+    - "size" (string) (default: 'l'): Button size; can be 'l', 'm', 's'
     - "variant" (string) (default: 'primary'): can be 'primary', 'secondary', 'tertiary'
-    - "style" (string) (default: ''): can be 'highlight', 'neutral', 'inverted'. Not all styles are available for all variants
-    - "type" (string) (default: 'submit'): can be the same type as HTML button - 'submit', 'reset', 'button'
-    - "icon" (associative array) OR (array) of associative arrays : format
-        {
-          name: (string) (default: ''),
-          ...
-        }
-        OR
-        [
-          {
-            name: (string) (default: ''),
-            ....
-          },
-          {
-            name: (string) (default: ''),
-            ...
-          }
-          ...
-        ]
-    - "disabled" (bool) (default: false): defined if button should be active or not (HTML disabled attribute)
-    - "hide_label" (bool) (default: false): hide button label, for screen reader only. Note: requires to have an icon defined
-    - "icon_position" (string) (default: after): define icon position, can be 'before' or 'after'
-    - "indicator" (object) (default: {}) object of type Indicator. To be displayed it should be defined and not empty (should contain at least an empty value), and only if there is an icon and no label
-    - "extra_classes" (string) (default: '')
-    - "extra_attributes" (array) (default: []): format: [
-        {
-          "name" (string) (default: ''),
-          "value" (optional) (string)
-        ...
-      ],
+    - "style" (string) (default: ''): Not all styles are available for all variants; can be '', 'highlight', 'neutral', 'inverted', 'highlight-inverted'
+    - "type" (string) (default: 'submit'): HTML type attribute; can be 'submit', 'reset', 'button'
+    - "disabled" (boolean) (default: false): HTML disabled attribute
+    - "hide_label" (boolean) (default: false): Hide the label visually (screen reader only); requires an icon
+    - "icon_position" (string) (default: 'after'): can be 'before', 'after'
+    - "icon" (ECL Icon OR array of ECL Icon) (optional): One or several icons; extra_classes is used internally for positioning
+    - "indicator" (ECL Indicator) (default: {}): Only displayed with an icon and no label; must contain at least an empty value
+    - "extra_classes" (string) (default: ''): Extra classes (space separated)
+    - "extra_attributes" (array) (default: []): Extra attributes
+        - "name" (string): Attribute name, eg. 'data-test'
+        - "value" (string) (optional): Attribute value, eg. 'data-test-1'
+
   Blocks:
-    - "label"
+    - "label": Replaces the label markup
 #}
 
 {# Internal properties #}

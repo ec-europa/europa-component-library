@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Button",
+  "description": "Triggers an action or submits a form.",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "default": "",
+      "description": "Visible text of the button"
+    },
+    "size": {
+      "enum": ["l", "m", "s"],
+      "default": "l",
+      "description": "Button size"
+    },
+    "variant": {
+      "enum": ["primary", "secondary", "tertiary"],
+      "default": "primary"
+    },
+    "style": {
+      "enum": ["", "highlight", "neutral", "inverted", "highlight-inverted"],
+      "default": "",
+      "description": "Not all styles are available for all variants"
+    },
+    "type": {
+      "enum": ["submit", "reset", "button"],
+      "default": "submit",
+      "description": "HTML type attribute"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "HTML disabled attribute"
+    },
+    "hide_label": {
+      "type": "boolean",
+      "default": false,
+      "description": "Hide the label visually (screen reader only); requires an icon"
+    },
+    "icon_position": {
+      "enum": ["before", "after"],
+      "default": "after"
+    },
+    "icon": {
+      "oneOf": [
+        { "$ref": "../icon/icon.schema.json" },
+        {
+          "type": "array",
+          "items": { "$ref": "../icon/icon.schema.json" }
+        }
+      ],
+      "description": "One or several icons; extra_classes is used internally for positioning"
+    },
+    "indicator": {
+      "$ref": "../indicator/indicator.schema.json",
+      "default": {},
+      "description": "Only displayed with an icon and no label; must contain at least an empty value"
+    },
+    "extra_classes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_classes"
+    },
+    "extra_attributes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_attributes"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "variant": { "enum": ["secondary", "tertiary"] } },
+        "required": ["variant"]
+      },
+      "then": {
+        "properties": { "style": { "enum": ["", "neutral", "inverted"] } }
+      }
+    }
+  ],
+  "x-blocks": {
+    "label": {
+      "description": "Replaces the label markup"
+    }
+  }
+}
