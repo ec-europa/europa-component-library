@@ -1,6 +1,9 @@
 import { addons } from 'storybook/manager-api';
 import browserUpdate from 'browser-update';
-import { create } from 'storybook/theming';
+import {
+  createTheme,
+  getIsDarkMode,
+} from '../../addons/storybook-addon-darkmode/theme.js';
 
 addons.setConfig({
   layout: {
@@ -12,12 +15,7 @@ addons.setConfig({
   },
   sidebarAnimations: true,
   isToolshown: true,
-  theme: create({
-    base: 'light',
-    brandTitle: 'ECL v5 EU',
-    brandUrl: 'https://github.com/ec-europa/europa-component-library',
-    brandImage: undefined,
-  }),
+  theme: createTheme(getIsDarkMode(), 'EU'),
   selectedPanel: 'controls',
   sidebar: {
     showRoots: false,

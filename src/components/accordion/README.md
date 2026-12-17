@@ -15,6 +15,7 @@ npm install --save @ecl/accordion
     - "label" (string) (default: '') Label of the toggle button
     - "extra_classes" (string) (default: '') Extra classes for the toggle button
   - "content" (string) (default: '') Content inside the accordion item
+- **"no_max_width"** (boolean) (default: false) Unsets the max width for the item's content
 - **"sidebar"** (boolean) (default: false) If true, the accordion will be styled for use in a sidebar
 - **"sidebar_media_query"** (default: '') Media query to be matched for expanding the accordion
 - **"icon"** (array) OR (object) (default: phosphor 'plus' / 'minus' pair) Two icons in an array that will be toggled (open/close)

@@ -23,9 +23,9 @@ export default {
       icon_position: 'after',
     },
     icon: {
-      name: 'corner-arrow',
+      name: 'arrow-right',
+      family: 'phosphor',
       size: 'xs',
-      transform: 'rotate-90',
     },
   },
   video: {
@@ -40,6 +40,5 @@ export default {
   },
   sr_play: 'Play video',
   sr_pause: 'Pause video',
-  icon_path: '/icons.svg',
   credit: '© Copyright',
 };

@@ -85,7 +85,9 @@ $description-list-print: null !default;
   padding-inline-end: map.get($theme, 'spacing-print', 'xs');
   unicode-bidi: isolate;
 
-  &:last-child {
+  // The "see more" item, hidden in print, can follow the last item
+  &:last-child,
+  &:has(+ .ecl-description-list__see_more) {
     border-inline-end-width: 0;
     margin-inline-end: 0;
     padding-inline-end: 0;
@@ -104,7 +106,8 @@ $description-list-print: null !default;
   margin-inline-end: map.get($theme, 'spacing-print', 'xs');
   margin-bottom: map.get($theme, 'spacing-print', 'xs');
 
-  &:last-child {
+  &:last-child,
+  &:has(+ .ecl-description-list__see_more) {
     margin-inline-end: 0;
   }
 }
@@ -124,7 +127,7 @@ $description-list-print: null !default;
 
   // Separator drawn at the end of the item, followed by a zero-width space so
   // lines only wrap after it, as the markup is rendered spaceless
-  &:not(:last-child)::after {
+  &:not(:last-child, :has(+ .ecl-description-list__see_more))::after {
     background-image: radial-gradient(
       circle closest-side,
       map.get($description-list, 'separator-color') 85%,
@@ -139,6 +142,15 @@ $description-list-print: null !default;
       #{map.get($theme, 'spacing-print', 'xs')} * 2 + 4px
     );
   }
+}
+
+// Consecutive definitions (no term in between) stack instead of sitting inline,
+// links keep their flex layout
+.ecl-description-list__definition
+  + .ecl-description-list__definition:not(
+    .ecl-description-list__definition--link
+  ) {
+  display: block;
 }
 
 // Horizontal description lists
@@ -172,6 +184,19 @@ $description-list-print: null !default;
 
   .ecl-description-list__definition:first-of-type {
     margin-top: 0;
+  }
+}
+
+// Fluid label width: the term column fits the longest term, capped by a max width
+.ecl-description-list--fluid-label .ecl-description-list__content,
+%ecl-description-list--fluid-label {
+  grid-template-columns:
+    fit-content(33%)
+    fit-content(var(--max-w));
+
+  // No terms: drop the empty first column's gap
+  &:not(:has(> dt)) {
+    column-gap: 0;
   }
 }
 

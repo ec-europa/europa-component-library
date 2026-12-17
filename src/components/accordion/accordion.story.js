@@ -13,6 +13,7 @@ const lorem =
 const getArgs = (data) => {
   const args = {};
   args.use_name = false;
+  args.no_max_width = false;
   data.items.forEach((item, i) => {
     args[`toggle${i + 1}`] = item.toggle.label;
     args[`content${i + 1}`] = item.content;
@@ -32,6 +33,15 @@ const getArgTypes = (data) => {
     name: 'use name',
     type: { name: 'boolean' },
     description: 'Use a name to link the items (only one item open)',
+    table: {
+      category: 'Optional',
+    },
+  };
+
+  argTypes.no_max_width = {
+    name: 'no max width',
+    description: "Don't set a max-width for the item's content",
+    type: { name: 'boolean' },
     table: {
       category: 'Optional',
     },
@@ -77,6 +87,7 @@ const prepareData = (data, args) => {
     item.content = args[`content${i + 1}`];
   });
   clone.color_mode = args.color_mode;
+  clone.no_max_width = args.no_max_width;
 
   if (args.use_name) {
     clone.name = 'accordion-name';

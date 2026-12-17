@@ -14,7 +14,6 @@
   - "expandable": (boolean) (default: true) If false all items will be visible by default
   - "visible_items": (integer) (default: 8)
   - "full_width": (boolean) (default: false)
-  - "disable_hover": (boolean) (default: false)
   - "disable_overlay": (boolean) (default: false)
   - "overlay" (object) (default: {})
     - "close" (object) (default: {}): object of type button
@@ -56,8 +55,10 @@
 
 {# DEPRECATED
 - "grid" (boolean) (default: false) Display gallery as a grid
+- "disable_hover" (boolean) (default: false) Removes the title from the gallery items
 #}
 {% set _grid = grid|default(false) %}
+{% set _disable_hover = disable_hover|default(false) %}
 
 {# variables #}
 
@@ -76,7 +77,6 @@
 {% set _items = items|default([]) %}
 {% set _footer = footer|default({}) %}
 {% set _visible_items = visible_items|default(8) %}
-{% set _disable_hover = disable_hover|default(false) %}
 {% set _disable_overlay = disable_overlay|default(false) %}
 {% set _sr_gallery_label = sr_gallery_label|default('') %}
 {% set _sr_video_length = sr_video_length|default('') %}

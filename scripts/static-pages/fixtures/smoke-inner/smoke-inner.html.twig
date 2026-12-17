@@ -1,0 +1,12 @@
+{%- include '@ecl/site-header/site-header.html.twig' with site_header -%}
+
+<main>
+  {%- include '@ecl/page-header/page-header.html.twig' with page_header -%}
+
+  <div class="ecl-container">
+    <h2 class="ecl-u-type-heading-2">Related content</h2>
+    {%- include '@ecl/content-item/content-item.html.twig' with content_item -%}
+  </div>
+</main>
+
+{%- include '@ecl/site-footer/site-footer-' ~ system ~ '.html.twig' with site_footer -%}
