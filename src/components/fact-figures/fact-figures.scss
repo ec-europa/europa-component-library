@@ -10,6 +10,36 @@
 // Exposed variables
 $theme: null !default;
 $fact-figures: null !default;
+$item-min-width: 14.5rem;
+
+@mixin fact-figures-grid($columns, $min-width, $padding) {
+  $column-gap: map.get($fact-figures, 'margin-horizontal');
+  $container-min-width: calc(
+    #{$columns * $min-width} + #{($columns - 1) * $column-gap} + #{2 * $padding}
+  );
+
+  @container ecl-fact-figures (width >= #{$container-min-width}) {
+    .ecl-fact-figures--col-#{$columns} .ecl-fact-figures__container {
+      padding-block: $padding;
+
+      &:not(.ecl-container) {
+        padding-inline: $padding;
+      }
+    }
+
+    .ecl-fact-figures--col-#{$columns} .ecl-fact-figures__items {
+      column-gap: map.get($fact-figures, 'margin-horizontal');
+      display: grid;
+      grid-template-columns: repeat(#{$columns}, minmax(0, 1fr));
+      row-gap: map.get($fact-figures, 'margin-vertical');
+
+      .ecl-fact-figures__item {
+        margin-block-start: 0;
+        max-width: var(--max-w);
+      }
+    }
+  }
+}
 
 .ecl-fact-figures {
   background-color: map.get($fact-figures, 'background');
@@ -117,39 +147,17 @@ $fact-figures: null !default;
   }
 }
 
+// Multi columns layouts, from 2 to 4 columns
+@for $columns from 2 through 4 {
+  @include fact-figures-grid(
+    $columns,
+    $item-min-width,
+    map.get($fact-figures, 'padding-desktop')
+  );
+}
+
 /* stylelint-disable-next-line order/order */
 @container ecl-fact-figures (width >= #{map.get($theme, 'breakpoint', 'l')}) {
-  .ecl-fact-figures__container {
-    padding-block: map.get($fact-figures, 'padding-desktop');
-
-    &:not(.ecl-container) {
-      padding-inline: map.get($fact-figures, 'padding-desktop');
-    }
-  }
-
-  .ecl-fact-figures__items {
-    display: grid;
-    column-gap: map.get($fact-figures, 'margin-horizontal');
-    row-gap: map.get($fact-figures, 'margin-vertical');
-
-    .ecl-fact-figures--col-2 & {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .ecl-fact-figures--col-3 & {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .ecl-fact-figures--col-4 & {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-
-  .ecl-fact-figures__item {
-    margin-block-start: 0;
-    max-width: var(--max-w);
-  }
-
   .ecl-fact-figures__value {
     font: map.get($fact-figures, 'value-font-desktop-l');
     font-weight: map.get($fact-figures, 'value-font-weight');
