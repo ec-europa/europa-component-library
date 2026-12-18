@@ -21,6 +21,7 @@ npm install --save @ecl/list-illustration
 - **"icon_inline"** (boolean) (default: false) Render the icon on the left of the item
 - **"icon_list"** (boolean) (default: false) Render as icon list
 - **"number_list"** (boolean) (default: false) Render as numbered list
+- **"number_list_style"** (string) (default: leading-zero) style of the numbered lits can be: decimal (one digit)
 - **"counter_reset"** (boolean) (default: true) Reset the counter to start from `counter_start`
 - **"counter_start"** (number) (default: 0) Number to start the counter from when `counter_reset` is true
 - **"divider"** (boolean) (default: false) Show separator between items in an icon list

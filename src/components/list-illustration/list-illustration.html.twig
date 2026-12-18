@@ -9,6 +9,7 @@
     - "icon_inline" (boolean) (default: false) Place the icon on the left of the item
     - "icon_list" (boolean) (default: false) renders as icon list
     - "number_list" (boolean) (default: false) renders as number list
+    - "number_list_style" (string) (default: leading-zero) style of the numbered lits can be: decimal (one digit)
     - "divider" (boolean) (default: false): Item separator, in the icon list
     - "counter_reset": (boolean) (default: true) In a number list, resets the counter so that it starts from counter_start
     - "counter_start": (number) (default: 0) Number to start the counter from when counter_reset is true
@@ -35,6 +36,7 @@
 {% set _icon_inline = icon_inline|default(false) %}
 {% set _icon_list = icon_list|default(false) %}
 {% set _number_list = number_list|default(false) %}
+{% set _number_list_style = number_list_style|default('leading-zero') %}
 {% set _divider = divider|default(false) %}
 {% set _counter_reset = counter_reset ?? true %}
 {% set _counter_start = counter_start|default(0) %}
@@ -42,10 +44,6 @@
 {% set _list_tag = 'ul' %}
 
 {# Internal logic - Process properties #}
-
-{% if _number_list %}
-  {% set _list_tag = 'ol' %}
-{% endif %}
 
 {% if _color_mode is not empty %}
   {% set _css_class = _css_class ~ ' ' ~ 'ecl-color-mode--' ~ _color_mode %}
@@ -64,7 +62,12 @@
 {% endif %}
 
 {% if _number_list %}
+  {% set _list_tag = 'ol' %}
   {% set _css_class = _css_class ~ ' ' ~ 'ecl-list-illustration--number-list' %}
+
+  {% if _number_list_style == 'decimal' %}
+    {% set _css_class = _css_class ~ ' ' ~ 'ecl-list-illustration--number-list-decimal' %}
+  {% endif %}
 {% endif %}
 
 {% if _number_list and  _counter_reset %}
