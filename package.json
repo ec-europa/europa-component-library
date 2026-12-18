@@ -17,6 +17,7 @@
     "dist": "pnpm run clean && pnpm run browserstats && pnpm run dist:presets && pnpm run dist:storybook && pnpm run dist:website",
     "lint:js": "eslint . --ext .js --ext .jsx",
     "lint:scss": "stylelint \"./src/**/*.scss\"",
+    "lint:schema": "node scripts/component-schema/generate.js --check",
     "lint": "run-p lint:* -cln",
     "prepare": "husky",
     "postinstall": "[ -z \"$NOYARNPOSTINSTALL\" ] && (pnpm recursive run postinstall && pnpm recursive run prepublish) || echo \"Bypass prepublish\"",
@@ -39,7 +40,8 @@
     "chromatic-ec": "cd src/playground/ec && pnpm run build",
     "chromatic-EU": "STORYBOOK_CHROMATIC=true pnpm exec chromatic --build-script-name chromatic-eu",
     "chromatic-EC": "STORYBOOK_CHROMATIC=true pnpm exec chromatic --build-script-name chromatic-ec",
-    "update-version": "lerna version --no-push --no-git-tag-version"
+    "update-version": "lerna version --no-push --no-git-tag-version",
+    "schema:generate": "node scripts/component-schema/generate.js"
   },
   "devDependencies": {
     "@babel/eslint-parser": "7.29.9",
@@ -118,6 +120,9 @@
     "*.scss": [
       "prettier --write",
       "stylelint"
+    ],
+    "src/components/**/{*.schema.json,*.html.twig,README.md}": [
+      "node scripts/component-schema/generate.js --check"
     ]
   },
   "apps": {

@@ -6,22 +6,31 @@ npm package: `@ecl/button`
 npm install --save @ecl/button
 ```
 
+<!-- generated:parameters:start -->
+<!-- Generated from button.schema.json, do not edit by hand. -->
+
 ### Parameters
 
-- **"label"** (string) (default: '')
-- **"size"** (string) (default: 'l'): button size
-- **"variant"** (string) (default: 'primary'): can be 'primary', 'secondary', 'tertiary'
-- **"style"** (string) (default: ''): can be 'highlight', 'neutral', 'inverted'. Not all styles are available for all variants
-- **"type"** (string) (default: 'submit'): can be the same type as HTML button - 'submit', 'reset', 'button'
-- **"disabled"** (bool) (default: false): define if button should be disabled (HTML disabled attribute)
-- **"hide_label"** (bool) (default: false): hide button label, for screen reader only. Note: requires to have an icon defined
-- **"icon_position"** (string, optional) (default: after): Define icon position, can be 'before' or 'after'
-- **"icon"** (optional) (associative array) OR (array) of associate arrays - Default structure of the icon component with extra_classes as an internal key.
-- **"indicator"** (object) (default: {}) object of type Indicator. To be displayed it should be defined and not empty (should contain at least an empty value), and only if there is an icon and no label
-- **"extra_classes"** (optional) (string) (default: '') Extra classes (space separated)
-- **"extra_attributes"** (optional) (array) (default: []) Extra attributes
-  - "name" (string) Attribute name, eg. 'data-test'
-  - "value" (string) Attribute value, eg: 'data-test-1'
+- "label" (string) (default: ''): Visible text of the button
+- "size" (string) (default: 'l'): Button size; can be 'l', 'm', 's'
+- "variant" (string) (default: 'primary'): can be 'primary', 'secondary', 'tertiary'
+- "style" (string) (default: ''): Not all styles are available for all variants; can be '', 'highlight', 'neutral', 'inverted', 'highlight-inverted'
+- "type" (string) (default: 'submit'): HTML type attribute; can be 'submit', 'reset', 'button'
+- "disabled" (boolean) (default: false): HTML disabled attribute
+- "hide_label" (boolean) (default: false): Hide the label visually (screen reader only); requires an icon
+- "icon_position" (string) (default: 'after'): can be 'before', 'after'
+- "icon" (@ecl/icon OR array of @ecl/icon) (optional): One or several icons; extra_classes is used internally for positioning
+- "indicator" (@ecl/indicator) (default: {}): Only displayed with an icon and no label; must contain at least an empty value
+- "extra_classes" (string) (default: ''): Extra classes (space separated)
+- "extra_attributes" (array) (default: []): Extra attributes
+  - "name" (string): Attribute name, eg. 'data-test'
+  - "value" (string) (optional): Attribute value, eg. 'data-test-1'
+
+### Blocks
+
+- "label": Replaces the label markup
+
+<!-- generated:parameters:end -->
 
 ### Example for primary button:
 
