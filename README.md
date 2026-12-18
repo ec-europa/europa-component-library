@@ -42,8 +42,8 @@ The ECL is bundled in various [presets](docs/presets.md) in order to accomodate 
   ```html
   <link
     rel="stylesheet"
-    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.5.0/ec/styles/optional/ecl-ec-default.css"
-    integrity="sha256-WJRxRxYypLmwDOVsDGu8VDJUgMML4tPe/bPsGf2lB8I= sha384-u9rLMutv6902e61eFXwjNTN92broTzPYtFeb4Rn4emllO5nZyuVrRmdH7gDpGFw/sha512-6tDzH6ExqmEvl2uq4UYZwOzG06EX4UYSrxqGmR1O5occOXAvmYo19mrzrpQUOEEAUQ84r0oLXTOSkwKMI+mt0Q==="
+    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.6.0/ec/styles/optional/ecl-ec-default.css"
+    integrity="sha256-zw6/PgYxbPxO4GaXr2JtiRn3No564Tbl2Uf12ZhiY+w= sha384-FDBTEcCrosEmCB0jV3lNQSrZ3Qj8Df8yCK+51MbozuGPSj2OKJRgqc3qw7FSeIqv sha512-DVtG7wwTUTMwENIMvEqgDP1Q0J38iar47F98E4nxbBmMzixmqwT7JKryZ/cirLDy7QS40vSPQdjMMXNd1QStGg=="
     crossorigin="anonymous"
     media="screen"
   />
@@ -52,8 +52,8 @@ The ECL is bundled in various [presets](docs/presets.md) in order to accomodate 
   ```html
   <link
     rel="stylesheet"
-    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.5.0/ec/styles/optional/ecl-reset.css"
-    integrity="sha256-Ay9bkFdWD+az18bkbJl1rxsEh5231xIl3NWmIDIJIDg= sha384-3J4TuhYeWZGg2TVLwX+y3YTE62kLbuUbsfVjTDDK1ZrEZcQa4xKZYx+3yUcqxfAG sha512-GXzvFnbDImllkWvl6Zrzhi73waHym6v7twNxQIOwt6ni6NPz8oV/B4RMNjS+e26d6AlCpnrinj2RMN8GYx8tjA=="
+    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.6.0/ec/styles/optional/ecl-reset.css"
+    integrity="sha256-6zbfcpv1OTZ9CD8UkkcukpA4Rtwg4g88+7oQ/RbouEE= sha384-ZpQ7fntJQBgnEwg4z2S8nh+X0T1h1bgFJpjeu/7ok11aYqhBhP5n6oEfikESoeAd sha512-1TvE3VqOQEOSoOP9LHcD+o2nWPCOFtyfUQ1POYYmPkEgEB35xckAbmvPavAhKE4ysFCFM3biZm4UxLDZHdup6g=="
     crossorigin="anonymous"
     media="screen"
   />
@@ -62,8 +62,8 @@ The ECL is bundled in various [presets](docs/presets.md) in order to accomodate 
   ```html
   <link
     rel="stylesheet"
-    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.5.0/ec/styles/ecl-ec.css"
-    integrity="sha256-WwvnHgjfyeEts77wQr07amqVJiLpj57/ka315EJpCcw= sha384-zG+5oUjWMx9xRpucY0J1FEytY5H32pluCy1Wf+ONHuRt6pBZwUeTbCJQP6Mp8fZY sha512-hYD/vT5dE1Gda+QG24b6E8TXqNcVdmGWN1U7N/fbmmFnzWsi9+dslzTqDp0lmgh4AZ0mdbJ6upkZ7gre+WiuKg=="
+    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.6.0/ec/styles/ecl-ec.css"
+    integrity="sha256-Uq7C+oIh1rTosQPX8IIA/8YuJJUltli/8/uuRoIT01w= sha384-MnCAXL2Ur9U7pEOgxQ7CijTx5YdY07Iecdni9E47taZZpGCh7CTta+SpLGejYY3T sha512-W5tvbW3qDd/g0IDCQwqL/d0jS1Wlpezrs5ZRoOQctlRoDFfoveTlcFp3IlRFwnAJu376VtNE87eOJ8HZS5vGHQ=="
     crossorigin="anonymous"
     media="screen"
   />
@@ -72,8 +72,8 @@ The ECL is bundled in various [presets](docs/presets.md) in order to accomodate 
   ```html
   <link
     rel="stylesheet"
-    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.5.0/ec/styles/ecl-ec-utilities.css"
-    integrity="sha256-sZCZrCbNu+o4sgFeq2KLVyW50El4m+trBNvwr/uaAr4= sha384-TQjo8/fjToiwhi84T7amlbEmH0tST1QpeLBQfMZZKo+7ED/k1Sib8pvjGlaB4puA sha512-FRHQemTQdHciYDKoJ3n9Qu9XZqT3DGS1fu3d9vCvTrMb7yTgZyD6ebTzToSVpyJ+a7vqNq4Z4t6QTDZ5AMzZyQ=="
+    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.6.0/ec/styles/ecl-ec-utilities.css"
+    integrity="sha256-bYr22k6XzUjGI59N//3g6057Z2/FxtzCeHERGIlJE/E= sha384-uT6NgZKP5kL8eJsCckbC0n5GzT3han8uOdgEUfczmK0EUKPH1wVsmGcTccBmMlEH sha512-vkENaAmQ7L+RudAZ6tbWTBjQXlurro7dhN/XnyYxcywRrrLWYf6G0EZy4NrLo5U3W+ODUty9M5ZI/uXKAgDBuQ=="
     crossorigin="anonymous"
     media="screen"
   />
@@ -82,8 +82,8 @@ The ECL is bundled in various [presets](docs/presets.md) in order to accomodate 
   ```html
   <link
     rel="stylesheet"
-    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.5.0/ec/styles/ecl-ec-print.css"
-    integrity="sha256-oMTw4/WLxafDmbBaUVjzEwqaUvMBVWgtQORv1bn8UI0= sha384-mmV71VByZgRM+3c0BIuRKWtzVj/22RiWcUybvIIpS9GZGHi6BvemEgdYrHGgZEzT sha512-e0eHspY0y1HtTecEk+y+/c0cvNcxQryiA2+aum3tdRt4Fd+1DKCBMoYveGaNTOktcaDz2IRV0iXCdZ60cvarkg=="
+    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.6.0/ec/styles/ecl-ec-print.css"
+    integrity="sha256-X7psIFJbyPXokewHcmCe/vyZ+4Alj/4HSOBDdV0Wuu4= sha384-mR0lkwP8iEQhwxjWmq1PYtmAALxAzWcoE/hzB8OIlCphpM/p1s6tBze9va/34QgQ sha512-hGsWRfof59a3dVnEyClIeZ6yBC3mLxyBLgPrbQ2s4og1qFoiQU9PEQhLMIMUoC0BTIyF2bfpBWD8ki4yurG0Pw=="
     crossorigin="anonymous"
     media="print"
   />
@@ -92,8 +92,8 @@ The ECL is bundled in various [presets](docs/presets.md) in order to accomodate 
   ```html
   <link
     rel="stylesheet"
-    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.5.0/ec/styles/optional/ecl-ec-default-print.css"
-    integrity="sha256-lprcRnJ7obqFODnsS81Sb7OinvkJzgG3bG+fhe5Nb18= sha384-p9etG9Yp8E6RpkD3UvpCEmtPtA3zB1H6Td5hbVMu7yTfzONeleQm5PlOhCB6XS/M sha512-AOWgVK9bhVEh+Ly6YoVRlnB5v4tYU43qfRDc1Wip/eumxTFLiA8xSJ+YHLFVuxkjHdRhtaPniPbI0xBmF0ZpOQ=="
+    href="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.6.0/ec/styles/optional/ecl-ec-default-print.css"
+    integrity="sha256-XK2XAjFNPiFJ8eFWCnoVJ2YJGS3zWuhuP8jFYki/iFQ= sha384-xjrhNlmbZC80lKNmEizdT9M5qMsgBnlx5NrILL1w0Gs3x1M40CcNalxu32Vm6nWX sha512-H7fYTNltC6ZM5RU/QThTkTUsLGSWvmLsxnhezjP1xTaQxsm6Wrb/L0NUwz7I85+Y5chr/y8rcS8TqXs4elFpRA=="
     crossorigin="anonymous"
     media="print"
   />
@@ -101,8 +101,8 @@ The ECL is bundled in various [presets](docs/presets.md) in order to accomodate 
 
   ```html
   <script
-    src="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.5.0/ec/scripts/ecl-ec.js"
-    integrity="sha256-Ih4T3QyXnLcH0gt7L0zliO10lsHPPBOy+ptTj0uoHZs= sha384-Yd5+aeXo0zNo7jQpLnaM3snIVCqGx2UEo086BBw//RH8GJT5UBSgnfbPA6bMWstJ sha512-8y6VQA84g2SdAA+Fo3LmTZah2YLzyfKwIcCwdlCqO8FYvIlg5HwLkKQSNRH7G/72e/wk3sycGdXKd6r//sffGw=="
+    src="https://cdn1.fpfis.tech.ec.europa.eu/ecl/v5.6.0/ec/scripts/ecl-ec.js"
+    integrity="sha256-LWGFTVMdm6b0yzBZeq67xhUi3nLS7JnXeACYcUjQREc= sha384-Nw1ofpnkYUcuIjc0S0mG7y3p2ZJtWTyVrO+PW4i74BYaIqBjFSy9YzAEhhCqLPpd sha512-Jb69/Yypf9gowlfUn6cL+cjec1YHcnEqsfAUdBhhjlC6t/lvysFva4zTOytJ6ZIuh0zDNy390EvWiTVBnnRgoQ=="
     crossorigin="anonymous"
   ></script>
   ```
