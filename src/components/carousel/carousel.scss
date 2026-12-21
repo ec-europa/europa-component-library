@@ -147,12 +147,12 @@ $carousel: null !default;
 
 // Smaller buttons when the dots are displayed
 @include breakpoints.down('l') {
-  .ecl-carousel__pager .ecl-carousel__prev,
-  .ecl-carousel__pager .ecl-carousel__next {
+  .ecl-carousel__pager .ecl-carousel__prev.ecl-button--m,
+  .ecl-carousel__pager .ecl-carousel__next.ecl-button--m {
     min-height: 2rem;
     min-width: 2rem;
 
-    &.ecl-button--m .ecl-button__icon {
+    .ecl-button__icon {
       height: map.get($carousel, 'pager-icon-size-mobile');
       width: map.get($carousel, 'pager-icon-size-mobile');
     }
