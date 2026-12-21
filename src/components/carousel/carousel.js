@@ -16,9 +16,6 @@ import SliderPager from '@ecl/slider';
  * @param {String} options.pagerSelector Selector for the pager container
  * @param {String} options.counterSelector Selector for the counter
  * @param {String} options.counterLabelSelector Label for the counter
- * @param {String} options.dotsClass Selector for the dots container
- * @param {String} options.dotClass Selector for a dot button
- * @param {String} options.activeDotClass Class applied to the active dot
  * @param {Number} options.autoplayDelay Duration of a slide
  * @param {String} options.teaserButtonSelector Selector for teaser navigation buttons
  * @param {String} options.slidesClass Selector for the slides container
@@ -51,9 +48,6 @@ export class Carousel {
       prevSelector = '.ecl-carousel__prev',
       nextSelector = '.ecl-carousel__next',
       containerClass = '.ecl-carousel__viewport',
-      dotsClass = '.ecl-carousel__dots',
-      dotClass = '.ecl-carousel__dot',
-      activeDotClass = 'ecl-slider-pager__dot--active',
       slidesClass = '.ecl-carousel__slides',
       slideClass = '.ecl-carousel__slide',
       pagerClass = '.ecl-carousel__pager',
@@ -86,8 +80,6 @@ export class Carousel {
     this.containerClass = containerClass;
     this.completionBarClass = completionBarClass;
     this.teaserButtonSelector = teaserButtonSelector;
-    this.dotsClass = dotsClass;
-    this.dotClass = dotClass;
     this.slidesClass = slidesClass;
     this.slideClass = slideClass;
     this.controlsClass = controlsClass;
@@ -96,7 +88,6 @@ export class Carousel {
     this.attachClickListener = attachClickListener;
     this.attachResizeListener = attachResizeListener;
     this.autoPlayDelay = autoPlayDelay;
-    this.activeDotClass = activeDotClass;
     this.visibleTeasers = visibleTeasers;
 
     // Private variables
@@ -136,7 +127,6 @@ export class Carousel {
     this.checkBannerHeights = this.checkBannerHeights.bind(this);
     this.resetBannerHeights = this.resetBannerHeights.bind(this);
     this.initSlider = this.initSlider.bind(this);
-    this.setCounter = this.setCounter.bind(this);
     this.updateTeasers = this.updateTeasers.bind(this);
     this.handleTeaserTransition = this.handleTeaserTransition.bind(this);
     this.handleClickOnTeaser = this.handleClickOnTeaser.bind(this);
@@ -331,8 +321,6 @@ export class Carousel {
 
     this.accessibility = this.slider.plugins().accessibility;
 
-    this.prevButtonNode = queryOne(this.prevClass, this.element);
-    this.nextButtonNode = queryOne(this.nextClass, this.element);
     this.pagerNode = queryOne(this.pagerClass, this.element);
 
     this.pager = new SliderPager({
@@ -341,11 +329,8 @@ export class Carousel {
       accessibility: this.accessibility,
       prevSelector: this.prevSelector,
       nextSelector: this.nextSelector,
-      dotsSelector: this.dotsClass,
-      dotTemplateSelector: '[data-ecl-slider-dot-template]',
-      dotSelector: this.dotClass,
-      activeDotSelector: this.activeDotClass,
-      onUpdate: () => this.setCounter(),
+      counterElement: this.counter,
+      counterLabel: this.counterLabel,
     });
 
     this.pager.init();
@@ -356,7 +341,7 @@ export class Carousel {
 
     this.slider.on('select', this.handleTeaserTransition);
 
-    this.slider.on('reInit', this.updateTeasers);
+    this.slider.on('reinit', this.updateTeasers);
 
     this.slider.on('autoplay:timerset', this.handleAutoplayTimerSet);
 
@@ -492,18 +477,6 @@ export class Carousel {
       Number(focusedButton.style.order) >= this.visibleTeasers
     ) {
       this.teaserButtons[selectedIndex]?.focus();
-    }
-  }
-
-  /**
-   * Sets the counter.
-   */
-  setCounter() {
-    const currentIndex = this.slider.selectedSnap();
-    const total = this.slider.snapList().length;
-
-    if (this.counter) {
-      this.counter.textContent = `${currentIndex + 1} ${this.counterLabel} ${total}`;
     }
   }
 

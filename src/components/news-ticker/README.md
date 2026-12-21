@@ -14,7 +14,7 @@ npm install --save @ecl/news-ticker
   - "link" (string) Item link URL
   - "external" (boolean) Whether the link is external
   - "icon" (object) Icon following ECL Icon structure (used instead of img)
-- **"counter_label"** (string) (default: 'of') Label between current and total count
+- **"counter_label"** (string) (default: '') Label between current and total count; 'of' if empty
 - **"color_mode"** (string) (default: '') color mode class to apply
 - **"sr_external"** (string) (default: 'External link') Screen reader label for external icon
 - **"sr_previous"** (string) (default: 'Previous news') Screen reader label for previous button

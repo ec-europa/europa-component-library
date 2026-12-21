@@ -106,7 +106,6 @@ export class NewsTicker {
     this.handleFocus = this.handleFocus.bind(this);
     this.handleNextPrevClick = this.handleNextPrevClick.bind(this);
     this.initSlider = this.initSlider.bind(this);
-    this.setCounter = this.setCounter.bind(this);
   }
 
   /**
@@ -357,16 +356,14 @@ export class NewsTicker {
       accessibility: this.accessibility,
       prevSelector: '.ecl-news-ticker__prev',
       nextSelector: '.ecl-news-ticker__next',
+      counterElement: this.counter,
+      counterLabel: this.counterLabel,
     });
 
     // Initialize navigation
     this.pager.init();
     // Start the autoplay
     this.handleAutoPlay();
-    // Initialize the counter
-    this.setCounter();
-    // Update the counter on slide change
-    this.slider.on('select', this.setCounter);
 
     // Handle play/pause button visibilty based on autoplay events
     if (this.btnPlay && this.btnPause) {
@@ -398,18 +395,6 @@ export class NewsTicker {
 
     this.slidesContainer.style.height = `${newHeight}px`;
   };
-
-  /**
-   * Sets the counter.
-   */
-  setCounter() {
-    const currentIndex = this.slider.selectedSnap();
-    const total = this.slider.snapList().length;
-
-    if (this.counter) {
-      this.counter.textContent = `${currentIndex + 1} ${this.counterLabel} ${total}`;
-    }
-  }
 
   /**
    * Handle click on next/previous buttons.

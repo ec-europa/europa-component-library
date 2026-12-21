@@ -11,6 +11,7 @@
     - "full_width" (boolean) (default: false)
     - "prev_label" (string) (default: '')
     - "next_label" (string) (default: '')
+    - "counter_label" (string) (default: '') Label used between current and total count; 'of' if empty
     - "skip_text" (string) (default: 'Use ESC to skip the quiz' )
     - "items" (array) default([]) array of quiz-cards
       - "id" (string) (default: random): Unique id for the quiz item; generated from quiz id or randomized
@@ -51,6 +52,7 @@
 {% set _css_class = 'ecl-quiz' %}
 {% set _prev_label = prev_label|default('') %}
 {% set _next_label = next_label|default('') %}
+{% set _counter_label = counter_label|default('') %}
 {% set _skip_text = skip_text|default('Use ESC to skip the quiz') %}
 {% set _with_background = with_background|default(false) %}
 {% set _full_width = full_width|default(false) %}
@@ -90,6 +92,9 @@
   class="{{ _css_class }}"
   id="{{ _id }}"
   data-ecl-auto-init="Quiz"
+  {% if _counter_label is not empty %}
+    data-ecl-quiz-counter-label="{{ _counter_label }}"
+  {% endif %}
   {{ _extra_attributes|raw }}
 >
 {% if _full_width %}
@@ -144,7 +149,6 @@
     }],
     dots_extra_classes: 'ecl-quiz__dots',
     dot_extra_classes: 'ecl-quiz__dot',
-    template_data_attribute: 'data-ecl-quiz-dot-template',
   } only %}
   <div class="ecl-quiz__counter" dir="ltr"></div>
 {% endif %}

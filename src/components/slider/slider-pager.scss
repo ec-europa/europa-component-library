@@ -13,14 +13,12 @@ $slider-pager: null !default;
 .ecl-slider-pager {
   display: flex;
   align-items: center;
+  justify-content: space-between;
 }
 
+// Play/pause is first in the DOM (accessibility), but displayed after prev
 .ecl-slider-pager__prev {
-  margin-inline-end: auto;
-}
-
-.ecl-slider-pager__next {
-  margin-inline-start: auto;
+  order: -1;
 }
 
 .ecl-slider-pager__play {
@@ -66,12 +64,6 @@ $slider-pager: null !default;
       width: 2.5rem;
       background: map.get($slider-pager, 'dot-active-background');
     }
-  }
-
-  .ecl-slider-pager__dot--active + .ecl-slider-pager__dot::after,
-  .ecl-slider-pager__dot.is-prev::after {
-    border-radius: map.get($theme, 'border-radius', 'm');
-    width: 1rem;
   }
 }
 

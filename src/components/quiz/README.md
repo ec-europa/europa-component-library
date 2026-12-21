@@ -16,6 +16,7 @@ npm install --save @ecl/quiz
 - **"description"** (string) (default: '') Quiz description text
 - **"prev_label"** (string) (default: '') Label for the previous button
 - **"next_label"** (string) (default: '') Label for the next button
+- **"counter_label"** (string) (default: '') Label used between current and total count; 'of' if empty
 - **"skip_text"** (string) (default: 'Use ESC to skip the quiz') Keyboard skip hint
 - **"items"** (array) (default: []) Quiz cards; format:
   - "id" (string) (default: random) Unique id for the card
@@ -51,6 +52,7 @@ npm install --save @ecl/quiz
     description: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\n    Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. \n    Excepteur sint occaecat cupidatat non proident, sunt.",
     next_label: "Next",
     prev_label: "Previous",
+    counter_label: "of",
     items: [
       {
         question: "When you travel in the EU, what happens to yor roaming charges?",

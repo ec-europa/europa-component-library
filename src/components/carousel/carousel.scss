@@ -132,10 +132,6 @@ $carousel: null !default;
   }
 }
 
-.ecl-carousel__pager {
-  justify-content: space-between;
-}
-
 .ecl-carousel__navigation,
 .ecl-carousel__pager-container {
   width: 100%;
@@ -145,9 +141,22 @@ $carousel: null !default;
   padding-block: var(--s-s) var(--s-l);
 }
 
-.ecl-carousel__pause,
-.ecl-carousel__play {
+.ecl-carousel__pause {
   display: none;
+}
+
+// Smaller buttons when the dots are displayed
+@include breakpoints.down('l') {
+  .ecl-carousel__pager .ecl-carousel__prev.ecl-button--m,
+  .ecl-carousel__pager .ecl-carousel__next.ecl-button--m {
+    min-height: 2rem;
+    min-width: 2rem;
+
+    .ecl-button__icon {
+      height: map.get($carousel, 'pager-icon-size-mobile');
+      width: map.get($carousel, 'pager-icon-size-mobile');
+    }
+  }
 }
 
 .ecl-carousel__controls,
@@ -251,24 +260,16 @@ $carousel: null !default;
     justify-content: normal;
   }
 
-  .ecl-carousel__play {
-    display: none;
-    order: 1;
-  }
-
   .ecl-carousel__pause {
     display: flex;
-    order: 1;
   }
 
   .ecl-carousel__prev {
     margin-inline-end: var(--s-m);
-    order: 0;
   }
 
   .ecl-carousel__next {
     margin-inline-start: var(--s-m);
-    order: 2;
   }
 
   .ecl-carousel__navigation {

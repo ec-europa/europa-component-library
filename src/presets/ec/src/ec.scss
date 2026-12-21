@@ -24,12 +24,6 @@
   $typography: var.$typography
 );
 
-// Slider pager
-@use '@ecl/slider/slider-pager' with (
-  $theme: theme.$theme,
-  $slider-pager: var.$slider-pager
-);
-
 // Forms
 @use '@ecl/form-group/form-group' with (
   $theme: theme.$theme,
@@ -78,6 +72,12 @@
 @use '@ecl/button/button' with (
   $theme: theme.$theme,
   $button: var.$button
+);
+
+// Must come after the button, to override its styles
+@use '@ecl/slider/slider-pager' with (
+  $theme: theme.$theme,
+  $slider-pager: var.$slider-pager
 );
 @use '@ecl/date-block/date-block' with (
   $theme: theme.$theme,

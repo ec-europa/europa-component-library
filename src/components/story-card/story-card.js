@@ -27,9 +27,6 @@ import SliderPager from '@ecl/slider';
  * @param {String} options.minHeightDesktopCssVar CSS variable for the minimum desktop height
  * @param {Number} options.gridAutoplayDelay Autoplay delay for grid items
  * @param {String} options.pagerClass Selector for the pager container
- * @param {String} options.dotsClass Selector for the dots container
- * @param {String} options.dotClass Selector for a dot button
- * @param {String} options.activeDotClass Class applied to the active dot
  * @param {Boolean} options.attachClickListener Whether to attach click listeners
  * @param {Boolean} options.attachResizeListener Whether to attach resize listeners
  * @param {Boolean} options.attachKeyListener Whether or not to bind keyboard events
@@ -77,9 +74,6 @@ export class StoryCard {
       nextSelector = '[data-ecl-story-card-next]',
       pagerClass = '.ecl-story-card__pager',
       completionBarClass = '.ecl-story-card__grid-loading-bar-completion',
-      dotsClass = '.ecl-story-card__dots',
-      dotClass = '.ecl-story-card__dot',
-      activeDotClass = 'ecl-slider-pager__dot--active',
       currentSelector = '[data-ecl-story-card-current]',
       totalSelector = '[data-ecl-story-card-total]',
       gridItemSelector = '[data-ecl-story-card-grid-item]',
@@ -114,9 +108,6 @@ export class StoryCard {
     this.prevSelector = prevSelector;
     this.nextSelector = nextSelector;
     this.pagerClass = pagerClass;
-    this.dotsClass = dotsClass;
-    this.dotClass = dotClass;
-    this.activeDotClass = activeDotClass;
     this.currentSelector = currentSelector;
     this.totalSelector = totalSelector;
     this.gridItemSelector = gridItemSelector;
@@ -308,10 +299,6 @@ export class StoryCard {
       accessibility: this.accessibility,
       prevSelector: this.prevSelector,
       nextSelector: this.nextSelector,
-      dotsSelector: this.dotsClass,
-      dotTemplateSelector: '[data-ecl-slider-dot-template]',
-      dotSelector: this.dotClass,
-      activeDotSelector: this.activeDotClass,
     });
 
     this.pager.init();

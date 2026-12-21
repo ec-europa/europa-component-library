@@ -29,7 +29,6 @@
     - "button_style": (boolean) (default: true) Neutral if true.
     - "dots_extra_classes" (string) (defult: '') Dots container extra classes (space separated)
     - "dot_extra_classes" (string) (defult: '') Dot extra classes (space separated)
-    - "template_data_attribute" (string) (default: '')
     - "extra_classes" (string) (default: '') Extra classes (space separated)
     - "extra_attributes" (array) (default: []) Extra attributes
       - "name" (string) Attribute name, eg. 'data-test'
@@ -60,7 +59,6 @@
 {% set _next_extra_attributes = next_extra_attributes|default([]) %}
 {% set _play_extra_attributes = play_extra_attributes|default([]) %}
 {% set _pause_extra_attributes = pause_extra_attributes|default([]) %}
-{% set _template_data_attribute = template_data_attribute|default('') %}
 {% set _extra_attributes = '' %}
 
 {# Internal logic - Process properties #}
@@ -84,6 +82,7 @@
   {{ _extra_attributes|raw }}
 >
 
+{# Play/pause comes first in the DOM, so users can stop the autoplay right away #}
 {% if _play_pause %}
   <!-- Play button -->
   {% include '@ecl/button/button.html.twig' with {
@@ -159,7 +158,6 @@
   <script
     type="text/template"
     data-ecl-slider-dot-template
-    {{ _template_data_attribute }}
   >
     <button class="ecl-slider-pager__dot{{ _dot_extra_classes ? ' ' ~ _dot_extra_classes : '' }}"></button>
   </script>

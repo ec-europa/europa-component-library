@@ -1,4 +1,4 @@
-import { queryOne, queryAll, getBreakpoint } from '@ecl/dom-utils';
+import { queryOne, queryAll } from '@ecl/dom-utils';
 import EventManager from '@ecl/event-manager';
 import EmblaCarousel from 'embla-carousel';
 import Accessibility from 'embla-carousel-accessibility';
@@ -16,11 +16,9 @@ import SliderPager from '@ecl/slider';
  * @param {String} options.backClass Css class of the initially hidden face of the card
  * @param {String} options.prevClass Css class of the prev button
  * @param {String} options.nextClass Css class of the next button
- * @param {String} options.dotsClass Css class of the dots wrapper
- * @param {String} options.dotClass Css class of the single dot
+ * @param {String} options.counterLabelSelector Attribute holding the label of the counter
  * @param {string} options.correctChosenOptionSelector Selector for correct option chosen
  * @param {string} options.incorrectChosenOptionSelector Selector for incorrect option chosen
- * @param {String} options.activeDotClass Css class to be assigned to the active dot
  * @param {Boolean} options.attachClickListener Whether or not to bind click events
  * @param {Boolean} options.attachResizeListener Whether or not to bind resize events
  * @param {Boolean} options.attachKeyboardListener Whether or not to bind keyboard events
@@ -67,9 +65,7 @@ export class Quiz {
       prevClass = '.ecl-quiz__prev',
       nextClass = '.ecl-quiz__next',
       pagerClass = '.ecl-quiz__pager',
-      dotsClass = '.ecl-quiz__dots',
-      dotClass = '.ecl-quiz__dot',
-      activeDotClass = 'ecl-slider-pager__dot--active',
+      counterLabelSelector = 'data-ecl-quiz-counter-label',
       correctChosenOptionSelector = 'data-ecl-quiz-chosen-option-correct',
       incorrectChosenOptionSelector = 'data-ecl-quiz-chosen-option-incorrect',
       attachClickListener = true,
@@ -99,12 +95,10 @@ export class Quiz {
     this.prevClass = prevClass;
     this.nextClass = nextClass;
     this.pagerClass = pagerClass;
-    this.dotsClass = dotsClass;
-    this.dotClass = dotClass;
+    this.counterLabelSelector = counterLabelSelector;
     this.frontClass = frontClass;
     this.backClass = backClass;
     this.optionClass = optionClass;
-    this.activeDotClass = activeDotClass;
     this.attachClickListener = attachClickListener;
     this.attachResizeListener = attachResizeListener;
     this.attachKeyboardListener = attachKeyboardListener;
@@ -112,11 +106,8 @@ export class Quiz {
     this.correctChosenOptionSelector = correctChosenOptionSelector;
     this.incorrectChosenOptionSelector = incorrectChosenOptionSelector;
 
-    this.prevButtonNode = null;
-    this.nextButtonNode = null;
     this.resizeTimer = null;
     this.slider = null;
-    this.dotsNode = null;
     this.pagerNode = null;
     this.toggleButtonsDisabled = null;
     this.ariaObserver = null;
@@ -126,10 +117,8 @@ export class Quiz {
     this.handleClickOnItem = this.handleClickOnItem.bind(this);
     this.handleKeyboard = this.handleKeyboard.bind(this);
     this.checkHeight = this.checkHeight.bind(this);
-    this.checkPager = this.checkPager.bind(this);
     this.handleResize = this.handleResize.bind(this);
     this.initSlider = this.initSlider.bind(this);
-    this.setCounter = this.setCounter.bind(this);
   }
 
   /**
@@ -305,8 +294,6 @@ export class Quiz {
     });
 
     this.accessibility = this.slider.plugins().accessibility;
-    this.prevButtonNode = queryOne(this.prevClass, this.element);
-    this.nextButtonNode = queryOne(this.nextClass, this.element);
     this.pagerNode = queryOne(this.pagerClass, this.element);
 
     // Add aria-labelledby
@@ -321,43 +308,11 @@ export class Quiz {
       accessibility: this.accessibility,
       prevSelector: this.prevClass,
       nextSelector: this.nextClass,
-      dotsSelector: this.dotsClass,
-      dotTemplateSelector: '[data-ecl-slider-dot-template]',
-      dotSelector: this.dotClass,
-      activeDotSelector: this.activeDotClass,
-      onUpdate: () => this.setCounter(),
+      counterElement: queryOne('.ecl-quiz__counter', this.element),
+      counterLabel: this.element.getAttribute(this.counterLabelSelector),
     });
 
     this.pager.init();
-    this.checkPager();
-  }
-
-  /**
-   * Sets the counter (in mobile).
-   */
-  setCounter() {
-    const currentIndex = this.slider.selectedSnap();
-    const total = this.slider.snapList().length;
-    const counter = queryOne('.ecl-quiz__counter', this.element);
-
-    if (counter) {
-      counter.textContent = `${currentIndex + 1} / ${total}`;
-    }
-  }
-
-  /**
-   * Show pager's buttons label in desktop
-   *
-   * @memberof Quiz
-   */
-  checkPager() {
-    if (this.element.offsetWidth >= getBreakpoint('m')) {
-      this.nextButtonNode.classList.remove('ecl-button--icon-only');
-      this.prevButtonNode.classList.remove('ecl-button--icon-only');
-    } else {
-      this.nextButtonNode.classList.add('ecl-button--icon-only');
-      this.prevButtonNode.classList.add('ecl-button--icon-only');
-    }
   }
 
   /**
@@ -589,7 +544,6 @@ export class Quiz {
   handleResize() {
     clearTimeout(this.resizeTimer);
     this.resizeTimer = setTimeout(() => {
-      this.checkPager();
       this.checkHeight();
     }, 100);
   }
