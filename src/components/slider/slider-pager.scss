@@ -67,12 +67,6 @@ $slider-pager: null !default;
       background: map.get($slider-pager, 'dot-active-background');
     }
   }
-
-  .ecl-slider-pager__dot--active + .ecl-slider-pager__dot::after,
-  .ecl-slider-pager__dot.is-prev::after {
-    border-radius: map.get($theme, 'border-radius', 'm');
-    width: 1rem;
-  }
 }
 
 [dir='rtl'] {

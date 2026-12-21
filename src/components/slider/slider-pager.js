@@ -210,8 +210,6 @@ export class SliderPager {
 
     this.dotNodes.forEach((dot, i) => {
       dot.classList.toggle(this.activeDotSelector, i === index);
-
-      dot.classList.toggle('is-prev', i === index - 1);
     });
 
     if (this.onUpdate) {

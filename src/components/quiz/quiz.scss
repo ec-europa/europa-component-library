@@ -86,12 +86,6 @@ $quiz: null !default;
 .ecl-quiz .ecl-quiz__pager {
   display: flex;
   align-items: center;
-
-  .ecl-button__label {
-    color: map.get($quiz, 'quiz', 'prev-next-color');
-    display: none;
-    font-weight: map.get($quiz, 'quiz', 'prev-next-font-weight');
-  }
 }
 
 .ecl-quiz-card {
@@ -248,30 +242,7 @@ $quiz: null !default;
   .ecl-quiz .ecl-quiz__pager {
     .ecl-quiz__prev,
     .ecl-quiz__next {
-      border-radius: map.get($theme, 'border-radius', 's');
       margin-inline: map.get($quiz, 'quiz', 'prev-next-spacing');
-
-      .ecl-button__label {
-        display: flex;
-      }
-
-      .ecl-icon {
-        display: none;
-      }
-
-      &:hover,
-      &:active {
-        background: none !important;
-        border: 1px solid transparent !important;
-
-        .ecl-button__label {
-          color: var(--cm-on-surface-brand, var(--c-d));
-        }
-      }
-
-      &:focus-visible .ecl-button__label {
-        color: var(--cm-on-surface-brand, var(--c-d));
-      }
     }
   }
 

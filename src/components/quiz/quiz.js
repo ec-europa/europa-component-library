@@ -1,4 +1,4 @@
-import { queryOne, queryAll, getBreakpoint } from '@ecl/dom-utils';
+import { queryOne, queryAll } from '@ecl/dom-utils';
 import EventManager from '@ecl/event-manager';
 import EmblaCarousel from 'embla-carousel';
 import Accessibility from 'embla-carousel-accessibility';
@@ -112,8 +112,6 @@ export class Quiz {
     this.correctChosenOptionSelector = correctChosenOptionSelector;
     this.incorrectChosenOptionSelector = incorrectChosenOptionSelector;
 
-    this.prevButtonNode = null;
-    this.nextButtonNode = null;
     this.resizeTimer = null;
     this.slider = null;
     this.dotsNode = null;
@@ -126,7 +124,6 @@ export class Quiz {
     this.handleClickOnItem = this.handleClickOnItem.bind(this);
     this.handleKeyboard = this.handleKeyboard.bind(this);
     this.checkHeight = this.checkHeight.bind(this);
-    this.checkPager = this.checkPager.bind(this);
     this.handleResize = this.handleResize.bind(this);
     this.initSlider = this.initSlider.bind(this);
     this.setCounter = this.setCounter.bind(this);
@@ -305,8 +302,6 @@ export class Quiz {
     });
 
     this.accessibility = this.slider.plugins().accessibility;
-    this.prevButtonNode = queryOne(this.prevClass, this.element);
-    this.nextButtonNode = queryOne(this.nextClass, this.element);
     this.pagerNode = queryOne(this.pagerClass, this.element);
 
     // Add aria-labelledby
@@ -329,7 +324,6 @@ export class Quiz {
     });
 
     this.pager.init();
-    this.checkPager();
   }
 
   /**
@@ -342,21 +336,6 @@ export class Quiz {
 
     if (counter) {
       counter.textContent = `${currentIndex + 1} / ${total}`;
-    }
-  }
-
-  /**
-   * Show pager's buttons label in desktop
-   *
-   * @memberof Quiz
-   */
-  checkPager() {
-    if (this.element.offsetWidth >= getBreakpoint('m')) {
-      this.nextButtonNode.classList.remove('ecl-button--icon-only');
-      this.prevButtonNode.classList.remove('ecl-button--icon-only');
-    } else {
-      this.nextButtonNode.classList.add('ecl-button--icon-only');
-      this.prevButtonNode.classList.add('ecl-button--icon-only');
     }
   }
 
@@ -589,7 +568,6 @@ export class Quiz {
   handleResize() {
     clearTimeout(this.resizeTimer);
     this.resizeTimer = setTimeout(() => {
-      this.checkPager();
       this.checkHeight();
     }, 100);
   }
