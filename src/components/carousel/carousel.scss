@@ -132,10 +132,6 @@ $carousel: null !default;
   }
 }
 
-.ecl-carousel__pager {
-  justify-content: space-between;
-}
-
 .ecl-carousel__navigation,
 .ecl-carousel__pager-container {
   width: 100%;
@@ -145,8 +141,7 @@ $carousel: null !default;
   padding-block: var(--s-s) var(--s-l);
 }
 
-.ecl-carousel__pause,
-.ecl-carousel__play {
+.ecl-carousel__pause {
   display: none;
 }
 
@@ -265,24 +260,16 @@ $carousel: null !default;
     justify-content: normal;
   }
 
-  .ecl-carousel__play {
-    display: none;
-    order: 1;
-  }
-
   .ecl-carousel__pause {
     display: flex;
-    order: 1;
   }
 
   .ecl-carousel__prev {
     margin-inline-end: var(--s-m);
-    order: 0;
   }
 
   .ecl-carousel__next {
     margin-inline-start: var(--s-m);
-    order: 2;
   }
 
   .ecl-carousel__navigation {

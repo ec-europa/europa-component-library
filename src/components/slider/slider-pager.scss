@@ -13,14 +13,12 @@ $slider-pager: null !default;
 .ecl-slider-pager {
   display: flex;
   align-items: center;
+  justify-content: space-between;
 }
 
+// Play/pause is first in the DOM (accessibility), but displayed after prev
 .ecl-slider-pager__prev {
-  margin-inline-end: auto;
-}
-
-.ecl-slider-pager__next {
-  margin-inline-start: auto;
+  order: -1;
 }
 
 .ecl-slider-pager__play {

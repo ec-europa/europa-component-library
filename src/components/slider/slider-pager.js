@@ -44,6 +44,7 @@ export class SliderPager {
     this.resizeTimer = null;
 
     this.toggleButtonsDisabled = this.toggleButtonsDisabled.bind(this);
+    this.setupButtonsAccessibility = this.setupButtonsAccessibility.bind(this);
     this.updateDots = this.updateDots.bind(this);
     this.rebuildDots = this.rebuildDots.bind(this);
     this.handleResize = this.handleResize.bind(this);
@@ -76,20 +77,18 @@ export class SliderPager {
       this.toggleButtonsDisabled(this.slider);
 
       this.slider.on('select', this.toggleButtonsDisabled);
-      this.slider.on('reInit', this.toggleButtonsDisabled);
+      this.slider.on('reinit', this.toggleButtonsDisabled);
 
       this.prevButton.addEventListener('click', this.onPrevClick);
       this.nextButton.addEventListener('click', this.onNextClick);
 
-      this.accessibility?.setupPrevAndNextButtons(
-        this.prevButton,
-        this.nextButton,
-      );
+      this.setupButtonsAccessibility();
+      this.slider.on('reinit', this.setupButtonsAccessibility);
     }
 
     if (this.dotsContainer && this.dotTemplate) {
       this.rebuildDots();
-      this.slider.on('reInit', this.rebuildDots);
+      this.slider.on('reinit', this.rebuildDots);
       this.updateDots();
       this.slider.on('select', this.updateDots);
       this.accessibility?.setupDotButtons(this.dotsContainer);
@@ -110,10 +109,11 @@ export class SliderPager {
     clearTimeout(this.resizeTimer);
     this.slider.rootNode().removeEventListener('keydown', this.handleKeyboard);
     this.slider.off('select', this.toggleButtonsDisabled);
-    this.slider.off('reInit', this.toggleButtonsDisabled);
+    this.slider.off('reinit', this.toggleButtonsDisabled);
+    this.slider.off('reinit', this.setupButtonsAccessibility);
 
     this.slider.off('select', this.updateDots);
-    this.slider.off('reInit', this.rebuildDots);
+    this.slider.off('reinit', this.rebuildDots);
 
     if (this.prevButton && this.nextButton) {
       this.prevButton.removeEventListener('click', this.onPrevClick);
@@ -139,6 +139,27 @@ export class SliderPager {
    */
   onNextClick() {
     this.slider.goToNext();
+  }
+
+  /**
+   * Set the aria attributes of the prev and next buttons.
+   * The aria-label is only a fallback, for buttons without a label.
+   *
+   * @memberof SliderPager
+   */
+  setupButtonsAccessibility() {
+    if (!this.accessibility) return;
+
+    this.accessibility.setupPrevAndNextButtons(
+      this.prevButton,
+      this.nextButton,
+    );
+
+    [this.prevButton, this.nextButton].forEach((button) => {
+      if (button.textContent.trim()) {
+        button.removeAttribute('aria-label');
+      }
+    });
   }
 
   /**
@@ -230,9 +251,6 @@ export class SliderPager {
         if (this.dotsContainer && this.dotTemplate) {
           this.rebuildDots();
           this.updateDots();
-        }
-        if (this.accessibility && this.dotsNode) {
-          this.accessibility.setupDotButtons(this.dotsNode);
         }
         if (this.toggleButtonsDisabled) {
           this.toggleButtonsDisabled(this.slider);

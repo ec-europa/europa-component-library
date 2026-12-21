@@ -16,11 +16,8 @@ import SliderPager from '@ecl/slider';
  * @param {String} options.backClass Css class of the initially hidden face of the card
  * @param {String} options.prevClass Css class of the prev button
  * @param {String} options.nextClass Css class of the next button
- * @param {String} options.dotsClass Css class of the dots wrapper
- * @param {String} options.dotClass Css class of the single dot
  * @param {string} options.correctChosenOptionSelector Selector for correct option chosen
  * @param {string} options.incorrectChosenOptionSelector Selector for incorrect option chosen
- * @param {String} options.activeDotClass Css class to be assigned to the active dot
  * @param {Boolean} options.attachClickListener Whether or not to bind click events
  * @param {Boolean} options.attachResizeListener Whether or not to bind resize events
  * @param {Boolean} options.attachKeyboardListener Whether or not to bind keyboard events
@@ -67,9 +64,6 @@ export class Quiz {
       prevClass = '.ecl-quiz__prev',
       nextClass = '.ecl-quiz__next',
       pagerClass = '.ecl-quiz__pager',
-      dotsClass = '.ecl-quiz__dots',
-      dotClass = '.ecl-quiz__dot',
-      activeDotClass = 'ecl-slider-pager__dot--active',
       correctChosenOptionSelector = 'data-ecl-quiz-chosen-option-correct',
       incorrectChosenOptionSelector = 'data-ecl-quiz-chosen-option-incorrect',
       attachClickListener = true,
@@ -99,12 +93,9 @@ export class Quiz {
     this.prevClass = prevClass;
     this.nextClass = nextClass;
     this.pagerClass = pagerClass;
-    this.dotsClass = dotsClass;
-    this.dotClass = dotClass;
     this.frontClass = frontClass;
     this.backClass = backClass;
     this.optionClass = optionClass;
-    this.activeDotClass = activeDotClass;
     this.attachClickListener = attachClickListener;
     this.attachResizeListener = attachResizeListener;
     this.attachKeyboardListener = attachKeyboardListener;
@@ -114,7 +105,6 @@ export class Quiz {
 
     this.resizeTimer = null;
     this.slider = null;
-    this.dotsNode = null;
     this.pagerNode = null;
     this.toggleButtonsDisabled = null;
     this.ariaObserver = null;
@@ -316,10 +306,6 @@ export class Quiz {
       accessibility: this.accessibility,
       prevSelector: this.prevClass,
       nextSelector: this.nextClass,
-      dotsSelector: this.dotsClass,
-      dotTemplateSelector: '[data-ecl-slider-dot-template]',
-      dotSelector: this.dotClass,
-      activeDotSelector: this.activeDotClass,
       onUpdate: () => this.setCounter(),
     });
 

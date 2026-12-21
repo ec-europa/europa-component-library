@@ -83,11 +83,8 @@ $quiz: null !default;
   margin-block-start: map.get($quiz, 'quiz', 'list-spacing-mobile');
 }
 
-.ecl-quiz .ecl-quiz__pager {
-  display: flex;
-  align-items: center;
+.ecl-quiz__pager {
   gap: var(--s-xs);
-  justify-content: space-between;
 }
 
 .ecl-quiz-card {
@@ -241,13 +238,8 @@ $quiz: null !default;
     margin-block-start: map.get($quiz, 'quiz', 'list-spacing-tablet');
   }
 
-  .ecl-quiz .ecl-quiz__pager {
+  .ecl-quiz__pager {
     justify-content: center;
-
-    .ecl-quiz__prev,
-    .ecl-quiz__next {
-      margin-inline: 0;
-    }
   }
 
   // 2 cards and 6rems of the 3rd

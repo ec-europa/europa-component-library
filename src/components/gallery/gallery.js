@@ -172,7 +172,6 @@ export class Gallery {
     this.handleKeyboard = this.handleKeyboard.bind(this);
     this.handleResize = this.handleResize.bind(this);
     this.initSlider = this.initSlider.bind(this);
-    this.togglePager = this.togglePager.bind(this);
     this.handleSlideFocus = this.handleSlideFocus.bind(this);
   }
 
@@ -390,7 +389,6 @@ export class Gallery {
     }
 
     if (this.slider) {
-      this.slider.off('reinit', this.togglePager);
       this.slider.off('slidefocus', this.handleSlideFocus);
       this.slider.destroy();
       this.slider = null;
@@ -470,8 +468,6 @@ export class Gallery {
 
     this.pager.init();
 
-    this.togglePager();
-    this.slider.on('reinit', this.togglePager);
     this.slider.on('slidefocus', this.handleSlideFocus);
   }
 
@@ -497,16 +493,6 @@ export class Gallery {
     }
 
     return false;
-  }
-
-  /**
-   * Hide the pager when all the items fit in the viewport.
-   */
-  togglePager() {
-    if (!this.pagerNode) return;
-
-    const canScroll = this.slider.canGoToPrev() || this.slider.canGoToNext();
-    this.pagerNode.style.display = canScroll ? '' : 'none';
   }
 
   /**

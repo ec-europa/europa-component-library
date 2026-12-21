@@ -36,7 +36,6 @@ npm install --save @ecl/slider
   - "value" (string) Attribute value, eg: 'data-test-1'
 - **"dots_extra_classes"** (string) (defult: '') Dots container extra classes (space separated)
 - **"dot_extra_classes"** (string) (defult: '') Dot extra classes (space separated)
-- **"template_data_attribute"** (string) (default: '') Attribute of the template
 - **"extra_classes"** (string) (default: '') Extra classes (space separated)
 - **"extra_attributes"** (array) (default: []) Extra attributes
   - "name" (string) Attribute name, eg. 'data-test'
@@ -57,6 +56,5 @@ npm install --save @ecl/slider
   next_extra_attributes: [],
   dots_extra_classes: '',
   dot_extra_classes: '',
-  template_data_attribute: '',
 } %}
 ```
