@@ -1,4 +1,4 @@
-/* global ResizeObserver */
+/* global MutationObserver, ResizeObserver */
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { Button } from 'storybook/internal/components';
@@ -21,12 +21,34 @@ const getColorForBreakpoint = (label) => {
   }
 };
 
+// Size queries use the content box of the selected container.
+const getContentWidth = (element) => {
+  const styles = element.ownerDocument.defaultView.getComputedStyle(element);
+  const padding =
+    Number.parseFloat(styles.paddingLeft) +
+    Number.parseFloat(styles.paddingRight);
+  const borders =
+    Number.parseFloat(styles.borderLeftWidth) +
+    Number.parseFloat(styles.borderRightWidth);
+  const width = Number.parseFloat(styles.width);
+
+  if (Number.isNaN(width)) {
+    return Math.max(0, element.clientWidth - padding);
+  }
+
+  return Math.max(
+    0,
+    width - (styles.boxSizing === 'border-box' ? padding + borders : 0),
+  );
+};
+
 export const WidthIndicator = () => {
   const breakpoints = useParameter('breakpoints', {});
   const { container } = useParameter('breakpointIndicator', {});
-
-  const [width, setWidth] = useState(0);
-  const [bp, setBp] = useState('');
+  const [measurement, setMeasurement] = useState({
+    width: 0,
+    isContainer: false,
+  });
 
   const sortedBps = useMemo(
     () =>
@@ -36,78 +58,74 @@ export const WidthIndicator = () => {
     [breakpoints],
   );
 
-  const getBreakpointLabel = (w) => {
-    let current = sortedBps[0]?.label || '';
-
-    for (const b of sortedBps) {
-      if (w >= b.value) {
-        current = b.label;
-      } else {
-        break;
-      }
-    }
-
-    return current;
-  };
-
   useEffect(() => {
     const preview = document.querySelector('#storybook-preview-iframe');
+    if (!preview) return undefined;
 
-    const getBreakpointWidth = () => {
-      if (!preview) {
-        return 0;
-      }
-
-      if (container) {
-        const containerElement =
-          preview.contentDocument?.querySelector(container);
-
-        if (containerElement) {
-          return containerElement.getBoundingClientRect().width;
-        }
-      }
-
-      return preview.clientWidth;
-    };
+    let target = null;
+    let mutations;
 
     const updateWidth = () => {
-      if (preview?.clientWidth) {
-        const viewportWidth = preview.clientWidth;
-        const breakpointWidth = getBreakpointWidth();
-
-        setWidth(viewportWidth);
-        setBp(getBreakpointLabel(breakpointWidth));
-      }
+      const width = Math.floor(
+        target ? getContentWidth(target) : preview.clientWidth,
+      );
+      const isContainer = Boolean(target);
+      setMeasurement((previous) =>
+        previous.width === width && previous.isContainer === isContainer
+          ? previous
+          : { width, isContainer },
+      );
     };
-
-    updateWidth();
-    window.addEventListener('resize', updateWidth);
 
     const resizeObserver = new ResizeObserver(updateWidth);
+    resizeObserver.observe(preview);
 
-    if (preview) {
-      resizeObserver.observe(preview);
-
-      if (container) {
-        const containerElement =
-          preview.contentDocument?.querySelector(container);
-
-        if (containerElement) {
-          resizeObserver.observe(containerElement);
-        }
+    const syncTarget = () => {
+      const next = container
+        ? preview.contentDocument?.querySelector(container) || null
+        : null;
+      if (next !== target) {
+        if (target) resizeObserver.unobserve(target);
+        target = next;
+        if (target) resizeObserver.observe(target);
       }
-    }
+      updateWidth();
+    };
+
+    const observeDocument = () => {
+      mutations?.disconnect();
+      syncTarget();
+      const root = preview.contentDocument?.documentElement;
+      if (container && root) {
+        mutations = new MutationObserver(syncTarget);
+        mutations.observe(root, { childList: true, subtree: true });
+      }
+    };
+
+    observeDocument();
+    preview.addEventListener('load', observeDocument);
+    window.addEventListener('resize', updateWidth);
 
     return () => {
+      preview.removeEventListener('load', observeDocument);
       window.removeEventListener('resize', updateWidth);
+      mutations?.disconnect();
       resizeObserver.disconnect();
     };
-  }, [container, sortedBps]);
+  }, [container]);
+
+  const { width, isContainer } = measurement;
+  const bp = sortedBps.reduce(
+    (current, breakpoint) =>
+      width >= breakpoint.value ? breakpoint.label : current,
+    '',
+  );
+  const label = isContainer ? 'Container' : 'Preview';
 
   return (
     <Button
-      ariaLabel={`Preview width: ${width}px${bp ? ` (${bp})` : ''}`}
-      title={`Preview width: ${width}px (${bp})`}
+      ariaLabel={`${label} width: ${width}px${bp ? ` (${bp})` : ''}`}
+      title={`${label} width: ${width}px${bp ? ` (${bp})` : ''}`}
       variant="ghost"
       style={{
         backgroundColor: getColorForBreakpoint(bp),
@@ -117,6 +135,7 @@ export const WidthIndicator = () => {
       }}
     >
       🧭 {width}px {bp && `(${bp})`}
+      {isContainer && ' · container'}
     </Button>
   );
 };
