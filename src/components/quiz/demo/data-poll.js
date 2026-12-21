@@ -7,6 +7,7 @@ export default {
     Excepteur sint occaecat cupidatat non proident, sunt.`,
   next_label: 'Next',
   prev_label: 'Previous',
+  counter_label: 'of',
   items: [
     {
       picture: {

@@ -12,6 +12,8 @@ import { queryOne, queryAll } from '@ecl/dom-utils';
  * @param {String} options.dotSelector Css class of the single dot
  * @param {String} options.activeDotSelector Css class to be assigned to the active dot
  * @param {String} options.dotTemplateSelector Dots template selector
+ * @param {HTMLElement} options.counterElement Slide counter ("x of y")
+ * @param {String} options.counterLabel Label used between current and total count (default: 'of')
  */
 
 export class SliderPager {
@@ -26,7 +28,8 @@ export class SliderPager {
     dotTemplateSelector = '[data-ecl-slider-dot-template]',
     dotSelector = '.ecl-slider-pager__dot',
     activeDotSelector = 'ecl-slider-pager__dot--active',
-    onUpdate,
+    counterElement,
+    counterLabel,
   } = {}) {
     this.slider = slider;
     this.accessibility = accessibility;
@@ -38,7 +41,8 @@ export class SliderPager {
     this.dotTemplateSelector = dotTemplateSelector;
     this.dotSelector = dotSelector;
     this.activeDotSelector = activeDotSelector;
-    this.onUpdate = onUpdate;
+    this.counterElement = counterElement;
+    this.counterLabel = counterLabel || 'of';
 
     this.dotNodes = [];
     this.resizeTimer = null;
@@ -47,6 +51,7 @@ export class SliderPager {
     this.setupButtonsAccessibility = this.setupButtonsAccessibility.bind(this);
     this.updateDots = this.updateDots.bind(this);
     this.rebuildDots = this.rebuildDots.bind(this);
+    this.updateCounter = this.updateCounter.bind(this);
     this.handleResize = this.handleResize.bind(this);
     this.handleKeyboard = this.handleKeyboard.bind(this);
     this.escapeSlider = this.escapeSlider.bind(this);
@@ -94,6 +99,12 @@ export class SliderPager {
       this.accessibility?.setupDotButtons(this.dotsContainer);
     }
 
+    if (this.counterElement) {
+      this.updateCounter();
+      this.slider.on('select', this.updateCounter);
+      this.slider.on('reinit', this.updateCounter);
+    }
+
     this.slider.rootNode().addEventListener('keydown', this.handleKeyboard);
     window.addEventListener('resize', this.handleResize);
   }
@@ -114,6 +125,9 @@ export class SliderPager {
 
     this.slider.off('select', this.updateDots);
     this.slider.off('reinit', this.rebuildDots);
+
+    this.slider.off('select', this.updateCounter);
+    this.slider.off('reinit', this.updateCounter);
 
     if (this.prevButton && this.nextButton) {
       this.prevButton.removeEventListener('click', this.onPrevClick);
@@ -232,10 +246,20 @@ export class SliderPager {
     this.dotNodes.forEach((dot, i) => {
       dot.classList.toggle(this.activeDotSelector, i === index);
     });
+  }
 
-    if (this.onUpdate) {
-      this.onUpdate(index);
-    }
+  /**
+   * Update the counter, and hide it when there is nothing to scroll.
+   *
+   * @memberof SliderPager
+   */
+  updateCounter() {
+    const current = this.slider.selectedSnap() + 1;
+    const total = this.slider.snapList().length;
+    const canScroll = this.slider.canGoToPrev() || this.slider.canGoToNext();
+
+    this.counterElement.textContent = `${current} ${this.counterLabel} ${total}`;
+    this.counterElement.style.display = canScroll ? '' : 'none';
   }
 
   /**

@@ -16,6 +16,7 @@ import SliderPager from '@ecl/slider';
  * @param {String} options.backClass Css class of the initially hidden face of the card
  * @param {String} options.prevClass Css class of the prev button
  * @param {String} options.nextClass Css class of the next button
+ * @param {String} options.counterLabelSelector Attribute holding the label of the counter
  * @param {string} options.correctChosenOptionSelector Selector for correct option chosen
  * @param {string} options.incorrectChosenOptionSelector Selector for incorrect option chosen
  * @param {Boolean} options.attachClickListener Whether or not to bind click events
@@ -64,6 +65,7 @@ export class Quiz {
       prevClass = '.ecl-quiz__prev',
       nextClass = '.ecl-quiz__next',
       pagerClass = '.ecl-quiz__pager',
+      counterLabelSelector = 'data-ecl-quiz-counter-label',
       correctChosenOptionSelector = 'data-ecl-quiz-chosen-option-correct',
       incorrectChosenOptionSelector = 'data-ecl-quiz-chosen-option-incorrect',
       attachClickListener = true,
@@ -93,6 +95,7 @@ export class Quiz {
     this.prevClass = prevClass;
     this.nextClass = nextClass;
     this.pagerClass = pagerClass;
+    this.counterLabelSelector = counterLabelSelector;
     this.frontClass = frontClass;
     this.backClass = backClass;
     this.optionClass = optionClass;
@@ -116,7 +119,6 @@ export class Quiz {
     this.checkHeight = this.checkHeight.bind(this);
     this.handleResize = this.handleResize.bind(this);
     this.initSlider = this.initSlider.bind(this);
-    this.setCounter = this.setCounter.bind(this);
   }
 
   /**
@@ -306,23 +308,11 @@ export class Quiz {
       accessibility: this.accessibility,
       prevSelector: this.prevClass,
       nextSelector: this.nextClass,
-      onUpdate: () => this.setCounter(),
+      counterElement: queryOne('.ecl-quiz__counter', this.element),
+      counterLabel: this.element.getAttribute(this.counterLabelSelector),
     });
 
     this.pager.init();
-  }
-
-  /**
-   * Sets the counter (in mobile).
-   */
-  setCounter() {
-    const currentIndex = this.slider.selectedSnap();
-    const total = this.slider.snapList().length;
-    const counter = queryOne('.ecl-quiz__counter', this.element);
-
-    if (counter) {
-      counter.textContent = `${currentIndex + 1} / ${total}`;
-    }
   }
 
   /**

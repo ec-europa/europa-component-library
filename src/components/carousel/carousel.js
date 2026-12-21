@@ -127,7 +127,6 @@ export class Carousel {
     this.checkBannerHeights = this.checkBannerHeights.bind(this);
     this.resetBannerHeights = this.resetBannerHeights.bind(this);
     this.initSlider = this.initSlider.bind(this);
-    this.setCounter = this.setCounter.bind(this);
     this.updateTeasers = this.updateTeasers.bind(this);
     this.handleTeaserTransition = this.handleTeaserTransition.bind(this);
     this.handleClickOnTeaser = this.handleClickOnTeaser.bind(this);
@@ -330,7 +329,8 @@ export class Carousel {
       accessibility: this.accessibility,
       prevSelector: this.prevSelector,
       nextSelector: this.nextSelector,
-      onUpdate: () => this.setCounter(),
+      counterElement: this.counter,
+      counterLabel: this.counterLabel,
     });
 
     this.pager.init();
@@ -477,18 +477,6 @@ export class Carousel {
       Number(focusedButton.style.order) >= this.visibleTeasers
     ) {
       this.teaserButtons[selectedIndex]?.focus();
-    }
-  }
-
-  /**
-   * Sets the counter.
-   */
-  setCounter() {
-    const currentIndex = this.slider.selectedSnap();
-    const total = this.slider.snapList().length;
-
-    if (this.counter) {
-      this.counter.textContent = `${currentIndex + 1} ${this.counterLabel} ${total}`;
     }
   }
 
