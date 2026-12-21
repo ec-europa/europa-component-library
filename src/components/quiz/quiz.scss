@@ -86,6 +86,8 @@ $quiz: null !default;
 .ecl-quiz .ecl-quiz__pager {
   display: flex;
   align-items: center;
+  gap: var(--s-xs);
+  justify-content: space-between;
 }
 
 .ecl-quiz-card {
@@ -240,9 +242,11 @@ $quiz: null !default;
   }
 
   .ecl-quiz .ecl-quiz__pager {
+    justify-content: center;
+
     .ecl-quiz__prev,
     .ecl-quiz__next {
-      margin-inline: map.get($quiz, 'quiz', 'prev-next-spacing');
+      margin-inline: 0;
     }
   }
 
@@ -637,11 +641,6 @@ $quiz: null !default;
     map.get($quiz, 'card', 'micro-title', 'font'),
     $font-weight: map.get($quiz, 'card', 'micro-title', 'font-weight')
   );
-}
-
-.ecl-quiz__pager {
-  display: flex;
-  justify-content: center;
 }
 
 // Poll variant
