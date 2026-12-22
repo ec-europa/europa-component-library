@@ -92,6 +92,43 @@ describe('Accordion', () => {
     return expect(render(optionsWithExtraAttrs)).resolves.toMatchSnapshot();
   });
 
+  test('keeps extra attributes with a custom sidebar media query', async () => {
+    const accordion = await render({
+      ...demoSidebar,
+      sidebar_media_query: '(min-width: 768px)',
+      extra_attributes: [{ name: 'data-test', value: 'data-test-value' }],
+    });
+
+    const element = accordion.querySelector('.ecl-accordion');
+
+    expect(element.getAttribute('data-test')).toBe('data-test-value');
+    expect(element.getAttribute('data-ecl-accordion-sidebar-media-query')).toBe(
+      '(min-width: 768px)',
+    );
+  });
+
+  test('marks a single item as first and last', async () => {
+    const accordion = await render({ items: [demoData.items[0]] });
+    const item = accordion.querySelector('.ecl-accordion__item');
+
+    expect(item.classList.contains('is-first')).toBe(true);
+    expect(item.classList.contains('is-last')).toBe(true);
+  });
+
+  test('separates icon extra classes', async () => {
+    const accordion = await render(
+      merge(demoData, {
+        icon: [
+          { name: 'plus', family: 'phosphor', extra_classes: 'custom-icon' },
+          { name: 'minus', family: 'phosphor' },
+        ],
+      }),
+    );
+    const icon = accordion.querySelector('.ecl-accordion__toggle-icon');
+
+    expect(icon.classList.contains('custom-icon')).toBe(true);
+  });
+
   test('passes the accessibility tests', async () => {
     expect(
       await axe(await renderTwigFileAsHtml(template, demoData, true)),
