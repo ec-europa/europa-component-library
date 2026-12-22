@@ -202,4 +202,27 @@ describe('Button', () => {
       ).toHaveNoViolations();
     });
   });
+
+  describe('Icon list', () => {
+    test('renders an icon from a one-item list', async () => {
+      const button = await render({
+        ...dataButtonPrimary,
+        icon: [{ name: 'corner-arrow-up', size: 'xs' }],
+      });
+
+      expect(button.querySelectorAll('.ecl-button__icon')).toHaveLength(1);
+    });
+  });
+
+  describe('Hidden label without icon', () => {
+    test('does not render an icon-only button', async () => {
+      const container = await render({
+        ...dataButtonPrimary,
+        hide_label: true,
+      });
+      const button = container.querySelector('.ecl-button');
+
+      expect(button.classList.contains('ecl-button--icon-only')).toBe(false);
+    });
+  });
 });
