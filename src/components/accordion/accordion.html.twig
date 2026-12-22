@@ -42,17 +42,19 @@
   { name: 'minus', family: 'phosphor' },
 ] %}
 {% set _icon = icon|default([]) is not empty ? icon : _default_icons %}
-{% set _icons = _icon is iterable and _icon|keys is not empty ? _icon : [_icon] %}
+{% set _icons = _icon.name is defined ? [_icon] : _icon %}
 {% set _sidebar = sidebar|default(false) %}
 {% set _sidebar_media_query = sidebar_media_query|default('') %}
 
+{% set _attributes = extra_attributes is defined and extra_attributes is not empty and extra_attributes is iterable ? extra_attributes : [] %}
+
 {% if _sidebar and _sidebar_media_query is not empty %}
-  {% set extra_attributes = [
+  {% set _attributes = _attributes|merge([
     {
       name: 'data-ecl-accordion-sidebar-media-query',
       value: _sidebar_media_query
     }
-  ] %}
+  ]) %}
 {% endif %}
 
 {# Internal logic - Process properties #}
@@ -73,8 +75,8 @@
   {% set _css_class = _css_class ~ ' ' ~ extra_classes %}
 {% endif %}
 
-{% if extra_attributes is defined and extra_attributes is not empty and extra_attributes is iterable %}
-  {% for attr in extra_attributes %}
+{% if _attributes is not empty %}
+  {% for attr in _attributes %}
     {% if attr.value is defined %}
       {% set _extra_attributes = _extra_attributes ~ ' ' ~ attr.name|e('html_attr') ~ '="' ~ attr.value|e('html_attr') ~ '"' %}
     {% else %}
@@ -94,8 +96,9 @@
     {% for _item in _items %}
       {% set _item_class = 'ecl-accordion__item' %}
       {% if loop.first %}
-        {% set _item_class = _item_class ~ ' is-first'  %}
-      {% elseif loop.last %}
+        {% set _item_class = _item_class ~ ' is-first' %}
+      {% endif %}
+      {% if loop.last %}
         {% set _item_class = _item_class ~ ' is-last' %}
       {% endif %}
 
@@ -123,7 +126,7 @@
               icon: icon|merge({
                 size: icon.size|default('s'),
               }),
-              extra_classes: 'ecl-accordion__toggle-icon' ~ icon.extra_classes|default(''),
+              extra_classes: ('ecl-accordion__toggle-icon ' ~ icon.extra_classes|default(''))|trim,
             } only %}
           {% endfor %}
         </summary>
