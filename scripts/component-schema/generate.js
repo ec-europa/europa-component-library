@@ -15,8 +15,18 @@ const COMPONENTS = path.resolve(__dirname, '../../src/components');
 const START = '<!-- generated:parameters:start -->';
 const END = '<!-- generated:parameters:end -->';
 
-const twigLiteral = (value) =>
-  typeof value === 'string' ? `'${value}'` : JSON.stringify(value);
+// JS value -> Twig literal, eg. [{ name: 'plus' }].
+const twigLiteral = (value) => {
+  if (typeof value === 'string') return `'${value}'`;
+  if (Array.isArray(value)) return `[${value.map(twigLiteral).join(', ')}]`;
+  if (value && typeof value === 'object') {
+    const entries = Object.entries(value);
+    return entries.length
+      ? `{ ${entries.map(([k, v]) => `${k}: ${twigLiteral(v)}`).join(', ')} }`
+      : '{}';
+  }
+  return String(value);
+};
 
 // Shared definitions (`file#/$defs/x`) are inlined; component refs keep a name.
 const resolve = (node, schemaFile) => {

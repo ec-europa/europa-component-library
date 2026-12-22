@@ -138,8 +138,9 @@ Existing parameter docs are often outdated: use them as a starting point, never 
    - **allowed values**: what the template logic and the SCSS modifiers (`ecl-{name}--{value}`) actually support; add values that exist only in the code or story, remove those that do not exist
    - **description**: what the template does with the parameter, including the conditions under which it is rendered (read the `if`s) and the parameters it depends on ("requires an icon")
    - **coverage**: remove parameters the template never reads; add the ones it reads but were not documented
-3. List the differences found between the old docs and the code in the PR description. Fix the documentation, not the code: if the code looks wrong, report it separately.
-4. Replace the README `Parameters` section with the `<!-- generated:parameters:start -->` / `<!-- generated:parameters:end -->` markers, then run `pnpm schema:generate` and `pnpm lint:schema`. Snapshots must not change (only comments are touched).
+3. When the behaviour is not obvious from reading the code (conditions, edge cases such as a single item or a missing optional value), render it: write a temporary test in the component folder that renders the cases with `renderTwigFileAsHtml` from `@ecl/test-utils` and prints the HTML, run it with `pnpm test:components {name}`, then delete it. Keep in mind that tests use the JavaScript Twig engine; PHP Twig (Drupal) can behave differently, eg. on what `is empty` or `is iterable` mean for an object.
+4. List the differences found between the old docs and the code in the PR description. Fix the documentation, not the code: if the code looks wrong, report it separately.
+5. Replace the README `Parameters` section with the `<!-- generated:parameters:start -->` / `<!-- generated:parameters:end -->` markers, then run `pnpm schema:generate` and `pnpm lint:schema`. Snapshots must not change (only comments are touched).
 
 ### Reviewing
 
