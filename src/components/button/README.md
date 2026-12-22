@@ -19,7 +19,7 @@ npm install --save @ecl/button
 - "disabled" (boolean) (default: false): Adds the HTML disabled attribute
 - "hide_label" (boolean) (default: false): Hides the label visually (kept for screen readers) and renders an icon-only button; requires an icon
 - "icon_position" (string) (default: 'after'): Position of the icons relative to the label; can be 'before', 'after'
-- "icon" (@ecl/icon OR array of @ecl/icon) (optional): One icon object, or a list of at least two icons (a one-item list renders no icon). An icon's title makes it an image with that accessible name; its extra_classes are added to the button icon classes
+- "icon" (@ecl/icon OR array of @ecl/icon) (optional): One icon object, or a list of icons. An icon's title makes it an image with that accessible name; its extra_classes are added to the button icon classes
 - "indicator" (@ecl/indicator) (default: {}): Requires an icon. Rendered on each icon, or once after the content when its position is 'standalone'; not rendered when empty
 - "extra_classes" (string) (default: ''): Extra classes (space separated)
 - "extra_attributes" (array) (default: []): Extra attributes
