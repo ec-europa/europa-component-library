@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.22.2
       - name: Install pnpm
@@ -39,7 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.22.2
       - name: Install pnpm
@@ -59,7 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.22.2
       - name: Install pnpm
@@ -85,7 +85,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.22.2
       - name: Install pnpm
@@ -121,12 +121,12 @@ jobs:
       contents: read
       checks: write
     steps:
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ github.workspace }}
           key: workspace-${{ runner.os }}-${{ github.workflow_sha }}-${{ github.sha }}
           fail-on-cache-miss: true
-      - uses: chromaui/action@eebcb78905f6b78acdca530daa021bce5502cb90 # v18.19.1
+      - uses: chromaui/action@9aca33c55a08693ae01e4242ffb6b4c9dea27cbd # v19.0.1
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           storybookBuildDir: dist/website/playground/ec
@@ -139,12 +139,12 @@ jobs:
       contents: read
       checks: write
     steps:
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ github.workspace }}
           key: workspace-${{ runner.os }}-${{ github.workflow_sha }}-${{ github.sha }}
           fail-on-cache-miss: true
-      - uses: chromaui/action@eebcb78905f6b78acdca530daa021bce5502cb90 # v18.19.1
+      - uses: chromaui/action@9aca33c55a08693ae01e4242ffb6b4c9dea27cbd # v19.0.1
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN_EU }}
           storybookBuildDir: dist/website/playground/eu
@@ -160,7 +160,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.22.2
       - name: Install pnpm
@@ -194,12 +194,12 @@ jobs:
       contents: read
       checks: write
     steps:
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ github.workspace }}
           key: workspace-${{ runner.os }}-${{ github.workflow_sha }}-${{ github.sha }}
           fail-on-cache-miss: true
-      - uses: chromaui/action@eebcb78905f6b78acdca530daa021bce5502cb90 # v18.19.1
+      - uses: chromaui/action@9aca33c55a08693ae01e4242ffb6b4c9dea27cbd # v19.0.1
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           storybookBuildDir: dist/website/playground/ec
@@ -211,12 +211,12 @@ jobs:
       contents: read
       checks: write
     steps:
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ github.workspace }}
           key: workspace-${{ runner.os }}-${{ github.workflow_sha }}-${{ github.sha }}
           fail-on-cache-miss: true
-      - uses: chromaui/action@eebcb78905f6b78acdca530daa021bce5502cb90 # v18.19.1
+      - uses: chromaui/action@9aca33c55a08693ae01e4242ffb6b4c9dea27cbd # v19.0.1
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN_EU }}
           storybookBuildDir: dist/website/playground/eu
