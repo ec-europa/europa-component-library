@@ -101,6 +101,57 @@ Required documentation files:
 - `docs/accessibility.md` - Accessibility notes
 - `{icon}.svg` - Component thumbnail for the website
 
+## Parameters documentation (schema)
+
+A template's parameters are described once, in a [JSON Schema](https://json-schema.org/) file next to it: `{name}.schema.json` for `{name}.html.twig`. Everything else is generated from it:
+
+- the documentation comment at the top of the Twig template
+- the `Parameters` and `Blocks` sections of the component `README.md` (shown in the Storybook notes panel)
+
+Components are converted one at a time; see `src/components/button/button.schema.json` for a complete example.
+
+### Writing a schema
+
+- `title` and `description`: component name and a one-line summary
+- `properties`: one entry per parameter, with `type` (or `enum` for fixed values), `default` and `description`
+  - `default` must be the value used by the template's `|default()`; a parameter without `default` is documented as optional
+  - nested fields go in `properties` (objects) or `items.properties` (arrays)
+- another component's structure: `"$ref": "../icon/icon.schema.json"` (documented as `@ecl/icon`)
+- `extra_classes` and `extra_attributes`: `$ref` the shared definitions in `scripts/component-schema/common.schema.json`
+- Twig blocks: `x-blocks`, eg. `{ "label": { "description": "Replaces the label markup" } }`
+
+Other JSON Schema keywords (eg. `allOf` / `if` / `then` for options that depend on each other) are allowed: they are not shown in the generated text but are used by validators and tools.
+
+### Workflow
+
+1. Edit `{name}.schema.json`, never the generated parts.
+2. Run `pnpm schema:generate` (or `pnpm schema:generate {name}`).
+3. Commit the schema together with the regenerated template and README.
+
+### Converting a component
+
+Existing parameter docs are often outdated: use them as a starting point, never as the reference. The code is the reference.
+
+1. Create `{name}.schema.json` from the existing `{# Parameters #}` comment and README.
+2. Check every parameter against the template (and its SCSS, JS and included sub-templates):
+   - **default**: the value in the `|default()` (or `??`) line
+   - **allowed values**: what the template logic and the SCSS modifiers (`ecl-{name}--{value}`) actually support; add values that exist only in the code or story, remove those that do not exist
+   - **description**: what the template does with the parameter, including the conditions under which it is rendered (read the `if`s) and the parameters it depends on ("requires an icon")
+   - **coverage**: remove parameters the template never reads; add the ones it reads but were not documented
+3. List the differences found between the old docs and the code in the PR description. Fix the documentation, not the code: if the code looks wrong, report it separately.
+4. Replace the README `Parameters` section with the `<!-- generated:parameters:start -->` / `<!-- generated:parameters:end -->` markers, then run `pnpm schema:generate` and `pnpm lint:schema`. Snapshots must not change (only comments are touched).
+
+### Reviewing
+
+- A PR that changes how a template uses a parameter (new condition, value, default or parameter) updates the schema in the same PR.
+- Every added or changed description is checked against the template, in particular the conditions ("only when…"), dependencies and allowed values.
+- A conversion PR lists the differences between the old docs and the code; spot-check a few against the template.
+- Generated parts (template comment, README section) are never edited by hand; `pnpm lint:schema` catches it.
+
+`pnpm lint:schema` runs in CI and in the pre-commit hook. It fails when a generated file is out of date, or when the template disagrees with the schema: a `{% set _x = x|default(value) %}` with a different default, or a parameter that is not documented. Read parameters through that pattern so the check can see them.
+
+See [`scripts/component-schema/README.md`](../../scripts/component-schema/README.md) for details.
+
 ## Dependencies
 
 When adding dependencies to `package.json`:

@@ -19,8 +19,9 @@ the files the PR touches.
   can still add analytics attributes or classes.
 - **No empty wrappers** — do not render a wrapper and then hide it with CSS or an extra
   parameter; wrap it in a condition on its content.
-- **Defaults match the README** — every default in the template equals the one
-  documented in `README.md` and the `{# Parameters #}` header.
+- **Defaults match the docs** — every default in the template equals the documented
+  one: in `{name}.schema.json` when the component has one (`pnpm lint:schema` checks
+  `|default()` literals), otherwise in `README.md` and the `{# Parameters #}` header.
 - **No leftovers** — unused variables (`_title_attrs`), parameters that are declared but
   never used, parameters that duplicate each other (`full_width` that only matters with
   `background` → one parameter).
@@ -116,7 +117,15 @@ See `ecl-edit-story` for the patterns.
 
 ## Docs, website and API
 
-- `README.md` parameters updated with the template (name, type, default).
+- Parameter docs updated with the template (name, type, default, allowed values). With a
+  `{name}.schema.json`, only the schema is edited and the template comment and README
+  section are regenerated (`pnpm schema:generate`); hand edits to those parts are a
+  finding.
+- **Descriptions match the code** — for every added or changed parameter description,
+  read the template: conditions under which it renders ("only when…"), parameters it
+  depends on, allowed values. A description that contradicts the code is a finding.
+- **Schema conversion PRs** — the PR lists the differences found between the old docs
+  and the code; spot-check a few. Only comments change: snapshots must be identical.
 - **Breaking changes** — removed or renamed parameters, classes, events, or changed
   defaults are documented in the migration doc for the next major (`docs/Migrating-v*.md`);
   in a minor release they need explicit agreement.

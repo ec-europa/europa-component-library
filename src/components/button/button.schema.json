@@ -7,7 +7,7 @@
     "label": {
       "type": "string",
       "default": "",
-      "description": "Visible text of the button"
+      "description": "Button text"
     },
     "size": {
       "enum": ["l", "m", "s"],
@@ -21,7 +21,7 @@
     "style": {
       "enum": ["", "highlight", "neutral", "inverted", "highlight-inverted"],
       "default": "",
-      "description": "Not all styles are available for all variants"
+      "description": "'highlight' and 'highlight-inverted' are only available for the primary variant"
     },
     "type": {
       "enum": ["submit", "reset", "button"],
@@ -31,31 +31,36 @@
     "disabled": {
       "type": "boolean",
       "default": false,
-      "description": "HTML disabled attribute"
+      "description": "Adds the HTML disabled attribute"
     },
     "hide_label": {
       "type": "boolean",
       "default": false,
-      "description": "Hide the label visually (screen reader only); requires an icon"
+      "description": "Hides the label visually (kept for screen readers) and renders an icon-only button; requires an icon"
     },
     "icon_position": {
       "enum": ["before", "after"],
-      "default": "after"
+      "default": "after",
+      "description": "Position of the icons relative to the label"
     },
     "icon": {
       "oneOf": [
-        { "$ref": "../icon/icon.schema.json" },
+        {
+          "$ref": "../icon/icon.schema.json"
+        },
         {
           "type": "array",
-          "items": { "$ref": "../icon/icon.schema.json" }
+          "items": {
+            "$ref": "../icon/icon.schema.json"
+          }
         }
       ],
-      "description": "One or several icons; extra_classes is used internally for positioning"
+      "description": "One icon object, or a list of at least two icons (a one-item list renders no icon). An icon's title makes it an image with that accessible name; its extra_classes are added to the button icon classes"
     },
     "indicator": {
       "$ref": "../indicator/indicator.schema.json",
       "default": {},
-      "description": "Only displayed with an icon and no label; must contain at least an empty value"
+      "description": "Requires an icon. Rendered on each icon, or once after the content when its position is 'standalone'; not rendered when empty"
     },
     "extra_classes": {
       "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_classes"
@@ -67,17 +72,25 @@
   "allOf": [
     {
       "if": {
-        "properties": { "variant": { "enum": ["secondary", "tertiary"] } },
+        "properties": {
+          "variant": {
+            "enum": ["secondary", "tertiary"]
+          }
+        },
         "required": ["variant"]
       },
       "then": {
-        "properties": { "style": { "enum": ["", "neutral", "inverted"] } }
+        "properties": {
+          "style": {
+            "enum": ["", "neutral", "inverted"]
+          }
+        }
       }
     }
   ],
   "x-blocks": {
     "label": {
-      "description": "Replaces the label markup"
+      "description": "Replaces the label markup; with an icon, only rendered when label is not empty"
     }
   }
 }

@@ -9,16 +9,16 @@
 
   Parameters:
 
-  - "label" (string) (default: ''): Visible text of the button
+  - "label" (string) (default: ''): Button text
   - "size" (string) (default: 'l'): Button size; can be 'l', 'm', 's'
   - "variant" (string) (default: 'primary'): can be 'primary', 'secondary', 'tertiary'
-  - "style" (string) (default: ''): Not all styles are available for all variants; can be '', 'highlight', 'neutral', 'inverted', 'highlight-inverted'
+  - "style" (string) (default: ''): 'highlight' and 'highlight-inverted' are only available for the primary variant; can be '', 'highlight', 'neutral', 'inverted', 'highlight-inverted'
   - "type" (string) (default: 'submit'): HTML type attribute; can be 'submit', 'reset', 'button'
-  - "disabled" (boolean) (default: false): HTML disabled attribute
-  - "hide_label" (boolean) (default: false): Hide the label visually (screen reader only); requires an icon
-  - "icon_position" (string) (default: 'after'): can be 'before', 'after'
-  - "icon" (@ecl/icon OR array of @ecl/icon) (optional): One or several icons; extra_classes is used internally for positioning
-  - "indicator" (@ecl/indicator) (default: {}): Only displayed with an icon and no label; must contain at least an empty value
+  - "disabled" (boolean) (default: false): Adds the HTML disabled attribute
+  - "hide_label" (boolean) (default: false): Hides the label visually (kept for screen readers) and renders an icon-only button; requires an icon
+  - "icon_position" (string) (default: 'after'): Position of the icons relative to the label; can be 'before', 'after'
+  - "icon" (@ecl/icon OR array of @ecl/icon) (optional): One icon object, or a list of at least two icons (a one-item list renders no icon). An icon's title makes it an image with that accessible name; its extra_classes are added to the button icon classes
+  - "indicator" (@ecl/indicator) (default: {}): Requires an icon. Rendered on each icon, or once after the content when its position is 'standalone'; not rendered when empty
   - "extra_classes" (string) (default: ''): Extra classes (space separated)
   - "extra_attributes" (array) (default: []): Extra attributes
     - "name" (string): Attribute name, eg. 'data-test'
@@ -26,7 +26,7 @@
 
   Blocks:
 
-  - "label": Replaces the label markup
+  - "label": Replaces the label markup; with an icon, only rendered when label is not empty
 #}
 
 {# Internal properties #}
