@@ -216,7 +216,11 @@ describe('Button', () => {
 
   describe('Hidden label without icon', () => {
     test('does not render an icon-only button', async () => {
-      const button = await render({ ...dataButtonPrimary, hide_label: true });
+      const container = await render({
+        ...dataButtonPrimary,
+        hide_label: true,
+      });
+      const button = container.querySelector('.ecl-button');
 
       expect(button.classList.contains('ecl-button--icon-only')).toBe(false);
     });
