@@ -72,8 +72,11 @@
   <div class="ecl-blockquote__body">
     <blockquote class="ecl-blockquote__quote">
       <p class="ecl-blockquote__citation" lang="{{ _lang }}">{{ _citation }}</p>
+      {% if _author is not empty or (_sources is not empty and _sources is iterable) %}
       <footer class="ecl-blockquote__attribution">
-        <span class="ecl-blockquote__author">{{ _author }}</span>
+        {% if _author is not empty %}
+          <span class="ecl-blockquote__author">{{ _author }}</span>
+        {% endif %}
         {% if _sources is not empty and _sources is iterable %}
           {% include '@ecl/source/source.html.twig' with {
             sources: _sources,
@@ -87,6 +90,7 @@
           } only %}
         {% endif %}
       </footer>
+      {% endif %}
     </blockquote>
     
   </div>

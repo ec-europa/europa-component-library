@@ -101,4 +101,21 @@ describe('Banner', () => {
       return expect(render(dataAttributes)).resolves.toMatchSnapshot();
     });
   });
+
+  describe('Without media', () => {
+    test('a picture without img counts as no media', async () => {
+      expect.assertions(3);
+
+      const container = await render({
+        title: 'Title',
+        overlay: true,
+        picture: { sources: [{ src: 'example.jpg', media: 'm' }] },
+      });
+      const banner = container.querySelector('.ecl-banner');
+
+      expect(banner.classList.contains('ecl-banner--no-media')).toBe(true);
+      expect(banner.classList.contains('ecl-banner--box-bg-light')).toBe(false);
+      expect(banner.classList.contains('ecl-banner--overlay')).toBe(false);
+    });
+  });
 });

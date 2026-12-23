@@ -94,4 +94,35 @@ describe('Breadcrumb', () => {
       ).toHaveNoViolations();
     });
   });
+
+  describe('Min items', () => {
+    test('keeps min_items_left items before the ellipsis', async () => {
+      expect.assertions(1);
+
+      const container = await render({
+        links: [1, 2, 3, 4, 5, 6].map((i) => ({
+          label: `Link ${i}`,
+          path: '/example',
+        })),
+        min_items_left: 2,
+      });
+      const items = [
+        ...container.querySelectorAll('.ecl-breadcrumb__segment'),
+      ].map((item) =>
+        item.hasAttribute('data-ecl-breadcrumb-ellipsis')
+          ? 'ellipsis'
+          : item.getAttribute('data-ecl-breadcrumb-item'),
+      );
+
+      expect(items).toEqual([
+        'static',
+        'static',
+        'ellipsis',
+        'expandable',
+        'expandable',
+        'static',
+        'static',
+      ]);
+    });
+  });
 });
