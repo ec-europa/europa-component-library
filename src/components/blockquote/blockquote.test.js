@@ -57,4 +57,30 @@ describe('Blockquote', () => {
       ).toHaveNoViolations();
     });
   });
+
+  describe('Attribution', () => {
+    test('is not rendered without author and sources', async () => {
+      expect.assertions(1);
+
+      const container = await render({ citation: 'Quote' });
+
+      expect(
+        container.querySelector('.ecl-blockquote__attribution'),
+      ).toBeNull();
+    });
+
+    test('renders the sources without an empty author', async () => {
+      expect.assertions(2);
+
+      const container = await render({
+        citation: 'Quote',
+        sources: [{ name: 'Source' }],
+      });
+
+      expect(container.querySelector('.ecl-blockquote__author')).toBeNull();
+      expect(
+        container.querySelector('.ecl-blockquote__sources'),
+      ).not.toBeNull();
+    });
+  });
 });

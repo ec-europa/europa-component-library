@@ -68,9 +68,9 @@
 
 {% for attr in extra_attributes %}
   {% if attr.value is defined %}
-    {% set _extra_attributes = _extra_attributes ~ ' ' ~ attr.name ~ '="' ~ attr.value|e('html_attr') ~ '"' %}
+    {% set _extra_attributes = _extra_attributes ~ ' ' ~ attr.name|e('html_attr') ~ '="' ~ attr.value|e('html_attr') ~ '"' %}
   {% else %}
-    {% set _extra_attributes = _extra_attributes ~ ' ' ~ attr.name %}
+    {% set _extra_attributes = _extra_attributes ~ ' ' ~ attr.name|e('html_attr') %}
   {% endif %}
 {% endfor %}
 
@@ -93,7 +93,7 @@
       {% else %}
         {# The logic is based on mandatory elements to be shown left side and right side.
         If the number of items is bigger than the sum of these two an "ellipsis" item is added and the element are marked as "expandable" #}
-        {% if _breadcrumb_size > (_min_items_left + _min_items_right) and key > 0 and key < (_breadcrumb_size - _min_items_right) %}
+        {% if _breadcrumb_size > (_min_items_left + _min_items_right) and key >= _min_items_left and key < (_breadcrumb_size - _min_items_right) %}
           {% set _breadcrumb_segment_attributes = 'data-ecl-breadcrumb-item="expandable"' %}
           {% if key == _min_items_left %}
             <li

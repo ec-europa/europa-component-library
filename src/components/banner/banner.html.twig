@@ -86,16 +86,18 @@
   {% set _css_class = _css_class ~ ' ecl-banner--font-weight-' ~ _font_weight %}
 {% endif %}
 
-{% if _picture is empty and _video is empty %}
+{% set _has_media = _picture.img is not empty or _video is not empty %}
+
+{% if not _has_media %}
   {% set _css_class = _css_class ~ ' ecl-banner--no-media' %}
 {% endif %}
 
 {% set _color = '' %}
-{% if _font_color is not empty and (_picture is not empty or _video is not empty) %}
+{% if _font_color is not empty and _has_media %}
   {% set _color = _font_color %}
 {% endif %}
 
-{% if _box_background is not empty and (_picture is not empty or _video is not empty) %}
+{% if _box_background is not empty and _has_media %}
   {% if _box_background == 'light' %}
     {% set _color = 'dark' %}
   {% elseif _box_background == 'dark' %}
@@ -105,7 +107,7 @@
   {% set _css_class = _css_class ~ ' ecl-banner--box-bg-' ~ _box_background %}
 {% endif %}
 
-{% if _overlay %}
+{% if _overlay and _has_media %}
   {% if _box_background == 'light' %}
     {% set _color = 'dark' %}
   {% else %}
