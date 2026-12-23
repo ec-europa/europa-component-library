@@ -39,6 +39,7 @@ export class Indicator {
     this.getValue = this.getValue.bind(this);
     this.setValue = this.setValue.bind(this);
     this.clearValue = this.clearValue.bind(this);
+    this.getValueElement = this.getValueElement.bind(this);
   }
 
   /**
@@ -67,13 +68,33 @@ export class Indicator {
   }
 
   /**
+   * Value element, created before the screen reader label when missing.
+   *
+   * @param {Boolean} create
+   * @returns {HTMLElement|null}
+   */
+  getValueElement(create = false) {
+    let valueElement = this.element.querySelector('.ecl-indicator__value');
+
+    if (!valueElement && create) {
+      valueElement = document.createElement('span');
+      valueElement.classList.add('ecl-indicator__value');
+      this.element.prepend(valueElement);
+    }
+
+    return valueElement;
+  }
+
+  /**
    * Get current value
    */
   getValue() {
-    if (this.element.innerHTML.trim() === '') {
+    const valueElement = this.getValueElement();
+
+    if (!valueElement || valueElement.textContent.trim() === '') {
       this.value = '';
     } else {
-      this.value = parseInt(this.element.innerHTML, 10);
+      this.value = parseInt(valueElement.textContent, 10);
     }
   }
 
@@ -86,7 +107,7 @@ export class Indicator {
     if (this.value === '' || Number.isNaN(this.value)) return false;
 
     this.value += modifier;
-    this.element.innerHTML = this.value;
+    this.getValueElement(true).textContent = this.value;
     return true;
   }
 
@@ -99,7 +120,7 @@ export class Indicator {
     if (this.value === '' || Number.isNaN(this.value)) return false;
 
     this.value -= modifier;
-    this.element.innerHTML = this.value;
+    this.getValueElement(true).textContent = this.value;
     return true;
   }
 
@@ -112,7 +133,7 @@ export class Indicator {
     if (Number.isNaN(target)) return false;
 
     this.value = target;
-    this.element.innerHTML = this.value;
+    this.getValueElement(true).textContent = this.value;
     return true;
   }
 
@@ -121,7 +142,8 @@ export class Indicator {
    */
   clearValue() {
     this.value = '';
-    this.element.innerHTML = this.value;
+    const valueElement = this.getValueElement();
+    if (valueElement) valueElement.remove();
   }
 }
 
