@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Blockquote",
+  "description": "Quotation with its author, and an optional picture and sources.",
+  "type": "object",
+  "properties": {
+    "color_mode": {
+      "type": "string",
+      "default": "",
+      "description": "EC only. Colour mode of the blockquote (adds ecl-color-mode--{name})"
+    },
+    "citation": {
+      "type": "string",
+      "default": "",
+      "description": "Quote text"
+    },
+    "author": {
+      "type": "string",
+      "default": "",
+      "description": "Author of the quote"
+    },
+    "lang": {
+      "type": "string",
+      "default": "en",
+      "description": "Language of the quote text (lang attribute, ISO 639-1)"
+    },
+    "picture": {
+      "$ref": "../picture/picture.schema.json",
+      "default": {},
+      "description": "Picture next to the quote; requires img"
+    },
+    "sources_label": {
+      "type": "string",
+      "default": "",
+      "description": "Label before the sources"
+    },
+    "sources": {
+      "type": "array",
+      "default": [],
+      "description": "Passed to @ecl/source, after the author; one item is shown as text, several as a list",
+      "items": {
+        "type": "object",
+        "properties": {
+          "link": {
+            "$ref": "../link/link.schema.json",
+            "description": "Source rendered as a branded link; takes precedence over name"
+          },
+          "name": {
+            "type": "string",
+            "description": "Source rendered as plain text, when there is no link"
+          }
+        }
+      }
+    },
+    "extra_classes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_classes"
+    },
+    "extra_attributes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_attributes"
+    }
+  }
+}

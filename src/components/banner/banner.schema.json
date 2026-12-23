@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Banner",
+  "description": "Title, description and call to action, optionally over a picture or a looping video.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Id of the banner, also used for the title and description ids; random when empty"
+    },
+    "color_mode": {
+      "type": "string",
+      "default": "",
+      "description": "EC only. Colour mode of the banner (adds ecl-color-mode--{name})"
+    },
+    "size": {
+      "enum": ["xs", "s", "m", "l"],
+      "default": "m",
+      "description": "Banner size"
+    },
+    "font_size": {
+      "enum": ["s", "m", "l"],
+      "default": "m",
+      "description": "Size of the title and description"
+    },
+    "font_weight": {
+      "enum": ["light", "bold"],
+      "default": "light",
+      "description": "Font weight of the title and description"
+    },
+    "font_color": {
+      "enum": ["dark", "light"],
+      "default": "dark",
+      "description": "Colour of the title and description; only with media, box_background 'none' and no overlay"
+    },
+    "box_background": {
+      "enum": ["light", "dark", "none"],
+      "default": "light",
+      "description": "Background of the content box, only with media; sets the text colour ('dark' is not supported with overlay)"
+    },
+    "overlay": {
+      "type": "boolean",
+      "default": false,
+      "description": "Semi-transparent layer over the media; the text is dark with box_background 'light', light otherwise"
+    },
+    "title": {
+      "oneOf": [{ "type": "string" }, { "$ref": "../link/link.schema.json" }],
+      "default": "",
+      "description": "Banner title, as text or as a link"
+    },
+    "description": {
+      "oneOf": [{ "type": "string" }, { "$ref": "../link/link.schema.json" }],
+      "default": "",
+      "description": "Text below the title, as text or as a link"
+    },
+    "link": {
+      "$ref": "../link/link.schema.json",
+      "default": {},
+      "description": "Call to action below the description; its link type is set by box_background, and it is described by the title (or the description)"
+    },
+    "picture": {
+      "$ref": "../picture/picture.schema.json",
+      "default": {},
+      "description": "Background picture; requires img, used before video"
+    },
+    "video": {
+      "$ref": "../video/video.schema.json",
+      "default": {},
+      "description": "Background video, when there is no picture; always muted, looping and autoplaying, without controls"
+    },
+    "sr_play": {
+      "type": "string",
+      "default": "",
+      "description": "Accessible name of the video play button"
+    },
+    "sr_pause": {
+      "type": "string",
+      "default": "",
+      "description": "Accessible name of the video pause button"
+    },
+    "credit": {
+      "type": "string",
+      "default": "",
+      "description": "Media credit, shown at the bottom of the picture or video"
+    },
+    "horizontal": {
+      "enum": ["left", "center", "right"],
+      "default": "left",
+      "description": "Horizontal alignment of the content box"
+    },
+    "vertical": {
+      "enum": ["top", "center", "bottom"],
+      "default": "center",
+      "description": "Vertical alignment of the content box"
+    },
+    "full_width": {
+      "type": "boolean",
+      "default": false,
+      "description": "Spans the full viewport width (breaks out of the container); the content stays aligned with the grid"
+    },
+    "extra_classes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_classes"
+    },
+    "extra_attributes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_attributes"
+    }
+  }
+}
