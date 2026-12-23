@@ -67,4 +67,17 @@ describe('Icon', () => {
       ).toHaveNoViolations();
     });
   });
+
+  test('renders a description without title, role or extra attributes', async () => {
+    expect.assertions(1);
+
+    const container = await render({
+      icon: { name: 'globe', family: 'phosphor' },
+      extra_accessibility: { description: 'Description' },
+    });
+
+    expect(container.querySelector('.ecl-icon').getAttribute('data-desc')).toBe(
+      'Description',
+    );
+  });
 });

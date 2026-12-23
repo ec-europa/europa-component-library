@@ -277,4 +277,55 @@ describe('Link', () => {
       ).resolves.toMatchSnapshot();
     });
   });
+
+  describe('Fixes', () => {
+    const link = { label: 'Link', path: '/example' };
+
+    test('renders a list with a single icon', async () => {
+      expect.assertions(1);
+
+      const container = await render({
+        link,
+        icon: [{ name: 'arrow-right', family: 'phosphor' }],
+      });
+
+      expect(container.querySelector('.ecl-link__icon')).not.toBeNull();
+    });
+
+    test('hide_label without icon does not make an icon-only link', async () => {
+      expect.assertions(1);
+
+      const container = await render({ link: { ...link, hide_label: true } });
+
+      expect(
+        container
+          .querySelector('.ecl-link')
+          .classList.contains('ecl-link--icon-only'),
+      ).toBe(false);
+    });
+
+    test('passes extra_accessibility to the icons', async () => {
+      expect.assertions(1);
+
+      const container = await render({
+        link,
+        icon: { name: 'arrow-right', family: 'phosphor' },
+        extra_accessibility: { title: 'Icon title' },
+      });
+
+      expect(
+        container.querySelector('.ecl-link__icon').getAttribute('title'),
+      ).toBe('Icon title');
+    });
+
+    test('hides an unnamed external icon', async () => {
+      expect.assertions(1);
+
+      const container = await render({ link: { ...link, external: true } });
+
+      expect(
+        container.querySelector('.ecl-link__icon').getAttribute('aria-hidden'),
+      ).toBe('true');
+    });
+  });
 });
