@@ -28,7 +28,7 @@
 {% set _color_mode = color_mode|default('') %}
 {% set _title = title|default('') %}
 {% set _meta = meta|default([]) %}
-{% set _button_add = button_add|default([]) %}
+{% set _button_add = button_add|default('') %}
 {% set _full_width = full_width|default(false) %}
 {% set _extra_attributes = '' %}
 
@@ -66,8 +66,8 @@
   {% if _full_width %}
     {% set _info_class = _info_class ~ " ecl-container" %}
   {% endif %}
+  {% if _title is not empty or _meta is not empty or _button_add is not empty %}
   <div class="{{ _info_class }}">
-    {% if _title is not empty or _meta is not empty or _button_add is not empty %}
     <div class="ecl-add-to-calendar__info-content">
       
       {# Title #}
