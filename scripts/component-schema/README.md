@@ -39,6 +39,7 @@ Standard [JSON Schema 2020-12](https://json-schema.org/), see `src/components/bu
   - `enum` values are listed as `can be 'a', 'b'`
   - nested fields: `properties` (object) or `items.properties` (array)
 - another component's structure: `"$ref": "../icon/icon.schema.json"`, shown as `@ecl/icon`
+- one parameter of another component: `"$ref": "../icon/icon.schema.json#/properties/icon"`, shown as `icon of @ecl/icon`
 - shared parameters: `"$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_attributes"`, inlined in the output
 - a structure used twice in the same schema: `"$ref": "#/$defs/sources"`, inlined in the output
 - Twig blocks: `x-blocks` (not part of JSON Schema), eg. `{ "label": { "description": "…" } }`

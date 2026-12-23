@@ -12,11 +12,9 @@
   - "citation" (string) (default: ''): Quote text
   - "author" (string) (default: ''): Author of the quote
   - "lang" (string) (default: 'en'): Language of the quote text (lang attribute, ISO 639-1)
-  - "picture" (@ecl/picture) (default: {}): Picture next to the quote; requires img
+  - "picture" (picture of @ecl/picture) (default: {}): Picture next to the quote; requires img
   - "sources_label" (string) (default: ''): Label before the sources
-  - "sources" (array) (default: []): Passed to @ecl/source, after the author; one item is shown as text, several as a list
-    - "link" (@ecl/link) (optional): Source rendered as a branded link; takes precedence over name
-    - "name" (string) (optional): Source rendered as plain text, when there is no link
+  - "sources" (sources of @ecl/source) (default: []): Sources after the author; links are branded
   - "extra_classes" (string) (default: ''): Extra classes (space separated)
   - "extra_attributes" (array) (default: []): Extra attributes
     - "name" (string): Attribute name, eg. 'data-test'

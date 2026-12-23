@@ -116,7 +116,8 @@ Components are converted one at a time; see `src/components/button/button.schema
 - `properties`: one entry per parameter, with `type` (or `enum` for fixed values), `default` and `description`
   - `default` must be the value used by the template's `|default()`; a parameter without `default` is documented as optional
   - nested fields go in `properties` (objects) or `items.properties` (arrays)
-- another component's structure: `"$ref": "../icon/icon.schema.json"` (documented as `@ecl/icon`)
+- another component's parameters, when the value is passed to it as a whole: `"$ref": "../video/video.schema.json"` (documented as `@ecl/video`)
+- one parameter of another component, eg. an icon object passed as its `icon`: `"$ref": "../icon/icon.schema.json#/properties/icon"` (documented as `icon of @ecl/icon`); the target schema does not need to exist yet
 - `extra_classes` and `extra_attributes`: `$ref` the shared definitions in `scripts/component-schema/common.schema.json`
 - a structure used twice in the same schema: define it once in `$defs` and `"$ref": "#/$defs/{name}"` (inlined in the output)
 - Twig blocks: `x-blocks`, eg. `{ "label": { "description": "Replaces the label markup" } }`

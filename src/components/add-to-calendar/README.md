@@ -15,7 +15,7 @@ npm install --save @ecl/add-to-calendar
 - "title" (string) (default: ''): Event title
 - "meta" (array) (default: []): Event details, eg. date and location; rendered as a list when there is more than one item
   - "label" (string): Meta text
-  - "icon" (@ecl/icon) (optional): Icon before the label; its size is always 's'
+  - "icon" (icon of @ecl/icon) (optional): Icon before the label; its size is always 's'
 - "button_add" (string) (default: []): Markup of the add to calendar button (managed by Webtools)
 - "full_width" (boolean) (default: false): Spans the full viewport width (breaks out of the container); the content stays aligned with the grid
 - "extra_classes" (string) (default: ''): Extra classes (space separated)

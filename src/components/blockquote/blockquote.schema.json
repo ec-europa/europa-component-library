@@ -25,7 +25,7 @@
       "description": "Language of the quote text (lang attribute, ISO 639-1)"
     },
     "picture": {
-      "$ref": "../picture/picture.schema.json",
+      "$ref": "../picture/picture.schema.json#/properties/picture",
       "default": {},
       "description": "Picture next to the quote; requires img"
     },
@@ -35,22 +35,9 @@
       "description": "Label before the sources"
     },
     "sources": {
-      "type": "array",
+      "$ref": "../source/source.schema.json#/properties/sources",
       "default": [],
-      "description": "Passed to @ecl/source, after the author; one item is shown as text, several as a list",
-      "items": {
-        "type": "object",
-        "properties": {
-          "link": {
-            "$ref": "../link/link.schema.json",
-            "description": "Source rendered as a branded link; takes precedence over name"
-          },
-          "name": {
-            "type": "string",
-            "description": "Source rendered as plain text, when there is no link"
-          }
-        }
-      }
+      "description": "Sources after the author; links are branded"
     },
     "extra_classes": {
       "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_classes"

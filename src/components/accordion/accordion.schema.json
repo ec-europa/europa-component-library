@@ -63,10 +63,10 @@
     },
     "icon": {
       "oneOf": [
-        { "$ref": "../icon/icon.schema.json" },
+        { "$ref": "../icon/icon.schema.json#/properties/icon" },
         {
           "type": "array",
-          "items": { "$ref": "../icon/icon.schema.json" }
+          "items": { "$ref": "../icon/icon.schema.json#/properties/icon" }
         }
       ],
       "default": [

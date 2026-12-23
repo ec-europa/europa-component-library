@@ -3,26 +3,6 @@
   "title": "Animated numbers",
   "description": "Key figures whose values count up when they enter the viewport, with optional sources.",
   "type": "object",
-  "$defs": {
-    "sources": {
-      "type": "array",
-      "default": [],
-      "description": "Passed to @ecl/source; one item is shown as text, several as a list",
-      "items": {
-        "type": "object",
-        "properties": {
-          "link": {
-            "$ref": "../link/link.schema.json",
-            "description": "Source rendered as a link; takes precedence over name"
-          },
-          "name": {
-            "type": "string",
-            "description": "Source rendered as plain text, when there is no link"
-          }
-        }
-      }
-    }
-  },
   "properties": {
     "with_background": {
       "type": "boolean",
@@ -55,7 +35,8 @@
       "description": "Label before the global sources; also the default label of the item sources"
     },
     "sources": {
-      "$ref": "#/$defs/sources",
+      "$ref": "../source/source.schema.json#/properties/sources",
+      "default": [],
       "description": "Global sources, shown after the items"
     },
     "items": {
@@ -71,7 +52,7 @@
             "description": "Label in the item header"
           },
           "icon": {
-            "$ref": "../icon/icon.schema.json",
+            "$ref": "../icon/icon.schema.json#/properties/icon",
             "description": "Icon in the item header; its size is always 'xl' and its colour is set by counter_color"
           },
           "prefix": {
@@ -103,7 +84,8 @@
             "description": "Label before the item sources; defaults to the global sources_label"
           },
           "sources": {
-            "$ref": "#/$defs/sources",
+            "$ref": "../source/source.schema.json#/properties/sources",
+            "default": [],
             "description": "Item sources, shown below the description"
           }
         }

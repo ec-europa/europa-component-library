@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Link",
+  "description": "Text link, with optional icons, external link icon and indicator.",
+  "type": "object",
+  "properties": {
+    "link": {
+      "type": "object",
+      "default": {},
+      "description": "Link definition",
+      "properties": {
+        "label": {
+          "type": "string",
+          "default": "",
+          "description": "Link text"
+        },
+        "path": {
+          "type": "string",
+          "default": "",
+          "description": "Link URL (href)"
+        },
+        "type": {
+          "enum": [
+            "",
+            "standalone",
+            "primary",
+            "primary-highlight",
+            "primary-highlight-inverted",
+            "primary-neutral",
+            "secondary",
+            "secondary-neutral",
+            "secondary-inverted",
+            "tertiary",
+            "tertiary-neutral",
+            "tertiary-inverted"
+          ],
+          "default": "",
+          "description": "Link style; empty is an inline link"
+        },
+        "inverted": {
+          "type": "boolean",
+          "default": false,
+          "description": "Colours for a dark background"
+        },
+        "branded": {
+          "type": "boolean",
+          "default": false,
+          "description": "Brand colour"
+        },
+        "aria_label": {
+          "type": "string",
+          "description": "aria-label attribute"
+        },
+        "external": {
+          "type": "boolean",
+          "default": false,
+          "description": "Shows the external link icon instead of the icon parameter"
+        },
+        "sr_external": {
+          "type": "string",
+          "default": "",
+          "description": "Accessible name of the external link icon; ignored when extra_accessibility has a title"
+        },
+        "icon_position": {
+          "enum": ["before", "after"],
+          "default": "after",
+          "description": "Position of the icons"
+        },
+        "hide_label": {
+          "type": "boolean",
+          "default": false,
+          "description": "Hides the label visually, screen readers still read it; requires an icon"
+        },
+        "no_icon_wrapping": {
+          "type": "boolean",
+          "default": false,
+          "description": "Keeps an icon placed after the label on the same line as the last word"
+        },
+        "indicator": {
+          "$ref": "../indicator/indicator.schema.json",
+          "default": {},
+          "description": "Requires an icon. Rendered on each icon, or once after the content when its position is 'standalone'; not rendered when empty"
+        }
+      }
+    },
+    "icon": {
+      "oneOf": [
+        { "$ref": "../icon/icon.schema.json#/properties/icon" },
+        {
+          "type": "array",
+          "items": { "$ref": "../icon/icon.schema.json#/properties/icon" }
+        }
+      ],
+      "description": "One icon object, or a list of icons; ignored with link.external. An icon's extra_classes are added to the link icon classes"
+    },
+    "extra_accessibility": {
+      "$ref": "../icon/icon.schema.json#/properties/extra_accessibility",
+      "default": {},
+      "description": "Passed to the icons, eg. a title gives them an accessible name"
+    },
+    "extra_classes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_classes"
+    },
+    "extra_attributes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_attributes",
+      "description": "Extra attributes; an id also sets the id {id}-label on the label, when there is an icon"
+    }
+  }
+}

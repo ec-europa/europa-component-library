@@ -21,7 +21,7 @@ npm install --save @ecl/accordion
 - "no_max_width" (boolean) (default: false): Removes the maximum width of the item content
 - "sidebar" (boolean) (default: false): Sidebar layout: items are open from the breakpoint up and collapsed below it (handled by JS)
 - "sidebar_media_query" (string) (default: ''): Only with sidebar. Media query above which items are open, eg. '(width >= 768px)'; empty uses the large breakpoint
-- "icon" (@ecl/icon OR array of @ecl/icon) (default: [{ name: 'plus', family: 'phosphor' }, { name: 'minus', family: 'phosphor' }]): Toggle icons: the first is shown when the item is closed, the second when it is open; a single icon is always shown. Icon size defaults to 's'
+- "icon" (icon of @ecl/icon OR array of icon of @ecl/icon) (default: [{ name: 'plus', family: 'phosphor' }, { name: 'minus', family: 'phosphor' }]): Toggle icons: the first is shown when the item is closed, the second when it is open; a single icon is always shown. Icon size defaults to 's'
 - "name" (string) (default: ''): HTML name attribute set on every item, so only one item can be open at a time (also across accordions with the same name)
 - "extra_classes" (string) (default: ''): Extra classes (space separated)
 - "extra_attributes" (array) (default: []): Extra attributes

@@ -1,29 +1,28 @@
 {% apply spaceless %}
 
 {#
+  Source
+  Label and list of source references (links or plain text), used inside other components; nothing is rendered without sources.
+
+  Generated from source.schema.json, do not edit by hand.
+
   Parameters:
-  - "tag" (string) (default: 'div') HTML tag of the wrapper element (eg. footer)
-  - "label" (string) (default: '') Label displayed before the sources
-  - "sources" (array) (default: []) Array of source references:
-    - "link" (object) ECL link object:
-      - "label" (string) (default: '') Link label
-      - "path" (string) (default: '') Link URL
-      or
-    - "name" (string) (default: '') Plain text source
-  - "inverted" (boolean) (default: false) Display on a dark background
-  - "branded" (boolean) (default: false) Use the brand variant for the links
-  - "label_extra_classes" (string) (default: '') Extra classes for the label (space separated)
-  - "list_extra_classes" (string) (default: '') Extra classes for the list (space separated)
-  - "item_extra_classes" (string) (default: '') Extra classes for each list item (space separated)
-  - "source_extra_classes" (string) (default: '') Extra classes for each source link or text (space separated)
-  - "extra_classes" (string) (default: '') Extra classes (space separated)
-  - "extra_attributes" (array) (default: []): format: [
-      {
-        "name" (string) (default: ''),
-        "value" (string) (default: '')
-      },
-      ...
-    ]
+
+  - "tag" (string) (default: 'div'): Wrapper element, eg. 'footer'
+  - "label" (string) (default: ''): Text before the sources, eg. 'Sources:'
+  - "sources" (array) (default: []): Source references; one is shown as text, several as a list
+    - "link" (link of @ecl/link) (optional): Source rendered as a link; takes precedence over name
+    - "name" (string) (optional): Source rendered as plain text, when there is no link
+  - "inverted" (boolean) (default: false): Colours for a dark background (text and links)
+  - "branded" (boolean) (default: false): Brand colour for the links
+  - "label_extra_classes" (string) (default: ''): Extra classes on the label
+  - "list_extra_classes" (string) (default: ''): Extra classes on the list, when there are several sources
+  - "item_extra_classes" (string) (default: ''): Extra classes on each list item, when there are several sources
+  - "source_extra_classes" (string) (default: ''): Extra classes on each source link or text
+  - "extra_classes" (string) (default: ''): Extra classes (space separated)
+  - "extra_attributes" (array) (default: []): Extra attributes
+    - "name" (string): Attribute name, eg. 'data-test'
+    - "value" (string) (optional): Attribute value, eg. 'data-test-1'
 #}
 
 {# Internal properties #}

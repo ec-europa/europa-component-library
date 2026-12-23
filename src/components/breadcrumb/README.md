@@ -11,9 +11,7 @@ npm install --save @ecl/breadcrumb
 
 ### Parameters
 
-- "links" (array) (default: []): Breadcrumb items, the last one is the current page (rendered as text, not a link)
-  - "label" (string): Item text
-  - "path" (string) (optional): Item URL, not used for the last item
+- "links" (array of link of @ecl/link) (default: []): Breadcrumb items, the last one is the current page (rendered as text, not a link)
 - "navigation_text" (string) (default: ''): Accessible name of the navigation (aria-label), eg. 'You are here:'
 - "ellipsis_label" (string) (default: ''): Accessible name of the ellipsis button, eg. 'Click to expand'
 - "ellipsis_text" (string) (default: '…'): Visible text of the ellipsis button

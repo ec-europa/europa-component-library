@@ -9,19 +9,7 @@
       "default": [],
       "description": "Breadcrumb items, the last one is the current page (rendered as text, not a link)",
       "items": {
-        "type": "object",
-        "description": "Link object of @ecl/link (its link parameter)",
-        "required": ["label"],
-        "properties": {
-          "label": {
-            "type": "string",
-            "description": "Item text"
-          },
-          "path": {
-            "type": "string",
-            "description": "Item URL, not used for the last item"
-          }
-        }
+        "$ref": "../link/link.schema.json#/properties/link"
       }
     },
     "navigation_text": {
