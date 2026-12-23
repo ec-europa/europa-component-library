@@ -61,6 +61,7 @@
 {% endif %}
 
 {% if _with_background or _full_width %}
+  {% set _with_background = true %}
   {% set _css_class = _css_class ~ ' ecl-animated-numbers--with-background' %}
   {% set _counter_color = false %}
 {% endif %}
@@ -73,8 +74,8 @@
   {% set _css_class = _css_class ~ ' ecl-animated-numbers--counter-color' %}
 {% endif %}
 
-{% if extra_classes is defined and extra_classes is not empty %}
-  {% set _css_class = _css_class ~ ' ' ~ extra_classes %}
+{% if _extra_classes is not empty %}
+  {% set _css_class = _css_class ~ ' ' ~ _extra_classes %}
 {% endif %}
 
 {% if extra_attributes is defined and extra_attributes is not empty and extra_attributes is iterable %}

@@ -66,6 +66,21 @@ describe('Animated Numbers', () => {
     return expect(render(optionsWithExtraAttrs)).resolves.toMatchSnapshot();
   });
 
+  test('inverts the sources with full width only', async () => {
+    expect.assertions(1);
+
+    const container = await render({
+      full_width: true,
+      sources: [{ name: 'Source' }],
+    });
+
+    expect(
+      container
+        .querySelector('.ecl-source')
+        .classList.contains('ecl-source--inverted'),
+    ).toBe(true);
+  });
+
   test('passes the accessibility tests', async () => {
     expect(
       await axe(await renderTwigFileAsHtml(template, demoData, true)),
