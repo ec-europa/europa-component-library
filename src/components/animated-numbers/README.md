@@ -6,39 +6,35 @@ npm package: `@ecl/animated-numbers`
 npm install --save @ecl/animated-numbers
 ```
 
+<!-- generated:parameters:start -->
+<!-- Generated from animated-numbers.schema.json, do not edit by hand. -->
+
 ### Parameters
 
-- **"with_background"** (boolean) (default: false) Display with a colored background
-- **"full_width"** (boolean) (default: false) Full width display with background (inside the grid)
-- **"counter_color"** (boolean) (default: true) Apply color to the counter value
-- **"border"** (boolean) (default: false) Display with a border around each item
-- **"sources_label"** (string) (default: '') Label displayed before the global sources list
-- **"sources"** (array) (default: []) Array of global source references (ECL link objects or plain strings)
-  - "link" (object): ECL link object
-    - "label" (string) (default: '') Link label
-    - "path" (string) (default: '') Link URL
-      or
-  - "name" (string) (default: '') Plain text source
-- **"items"** (array) (default: []): format:
-  - "category" (string) (default: '') Category label above the value
-  - "icon" (object) (default: {}) Object of type ECL icon
-  - "prefix" (string) (default: '') Text displayed before the value
-  - "prefix_label" (string) (default: '') Screen reader text for the prefix
-  - "value" (string) (default: '') The main numeric value to display
-  - "suffix" (string) (default: '') Text displayed after the value
-  - "suffix_label" (string) (default: '') Screen reader text for the suffix
-  - "description" (string) (default: '') Description below the value
-  - "sources_label" (string) (default: '') Label displayed before the individual sources list; uses global sources label if not provided
-  - "sources" (array) (default: []) Array of individual source references (ECL link objects or plain strings)
-    - "link" (object): ECL link object
-      - "label" (string) (default: '') Link label
-      - "path" (string) (default: '') Link URL
-        or
-    - "name" (string) (default: '') Plain text source
-- **"extra_classes"** (string) (default: '') Extra classes (space separated)
-- **"extra_attributes"** (array) (default: []) Extra attributes
-  - "name" (string) Attribute name, eg. 'data-test'
-  - "value" (string) Attribute value, eg: 'data-test-1'
+- "with_background" (boolean) (default: false): Brand coloured background; disables counter_color
+- "full_width" (boolean) (default: false): Spans the full viewport width (breaks out of the container) with the background of with_background; the content stays aligned with the grid
+- "border" (boolean) (default: false): Items get a line on their start side instead of the card style (border and shadow)
+- "counter_color" (boolean) (default: true): Primary colour for the values and icons, and branded source links; ignored with with_background or full_width
+- "no_header" (boolean) (default: false): Hides the category and icon of every item
+- "sources_label" (string) (default: ''): Label before the global sources; also the default label of the item sources
+- "sources" (sources of @ecl/source) (default: []): Global sources, shown after the items
+- "items" (array) (default: []): Key figures
+  - "category" (string) (optional): Label in the item header
+  - "icon" (icon of @ecl/icon) (optional): Icon in the item header; its size is always 'xl' and its colour is set by counter_color
+  - "prefix" (string) (optional): Text before the value
+  - "prefix_label" (string) (optional): Screen reader text before the prefix; only rendered with a prefix
+  - "value" (string): Number to animate, with '.' as decimal separator; other characters (eg. thousands separators) are removed by the animation
+  - "suffix" (string) (optional): Text after the value
+  - "suffix_label" (string) (optional): Screen reader text before the suffix; only rendered with a suffix
+  - "description" (string) (optional): Text below the value
+  - "sources_label" (string) (optional): Label before the item sources; defaults to the global sources_label
+  - "sources" (sources of @ecl/source) (default: []): Item sources, shown below the description
+- "extra_classes" (string) (default: ''): Extra classes (space separated)
+- "extra_attributes" (array) (default: []): Extra attributes
+  - "name" (string): Attribute name, eg. 'data-test'
+  - "value" (string) (optional): Attribute value, eg. 'data-test-1'
+
+<!-- generated:parameters:end -->
 
 ### Example :
 
@@ -82,7 +78,7 @@ npm install --save @ecl/animated-numbers
     {
       category: 'Revenue',
       icon: {
-        name: 'suffix-eur',
+        name: 'currency-eur',
         family: 'phosphor',
       },
       prefix: 'billion',

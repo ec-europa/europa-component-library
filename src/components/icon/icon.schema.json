@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Icon",
+  "description": "Icon from the Webtools icon font, decorative unless it has a title.",
+  "type": "object",
+  "properties": {
+    "icon": {
+      "type": "object",
+      "default": {},
+      "description": "Icon definition",
+      "properties": {
+        "name": {
+          "type": "string",
+          "default": "",
+          "description": "Icon name in its family, eg. 'arrow-down'"
+        },
+        "family": {
+          "type": "string",
+          "default": "",
+          "description": "Icon family: 'phosphor', 'networks' (social networks) or 'flags'"
+        },
+        "size": {
+          "enum": ["2xs", "xs", "s", "m", "l", "xl", "2xl", "fluid"],
+          "default": "m",
+          "description": "Icon size; 'fluid' follows the font size"
+        },
+        "transform": {
+          "enum": [
+            "",
+            "rotate-0",
+            "rotate-90",
+            "rotate-180",
+            "rotate-270",
+            "flip-horizontal",
+            "flip-vertical"
+          ],
+          "default": "",
+          "description": "Rotation or flip"
+        },
+        "color": {
+          "enum": ["", "primary", "inverted"],
+          "default": "",
+          "description": "Icon colour; empty uses the text colour"
+        },
+        "title": {
+          "type": "string",
+          "default": "",
+          "description": "Accessible name; makes the icon an image (shortcut for extra_accessibility.title)"
+        },
+        "style": {
+          "type": "string",
+          "default": "",
+          "description": "Webtools style of network icons, eg. 'monochrome', 'inverted'"
+        }
+      }
+    },
+    "as_image": {
+      "type": "boolean",
+      "default": false,
+      "description": "Exposes the icon to assistive technologies (aria-hidden false); automatic with a title, which gives it its name"
+    },
+    "extra_accessibility": {
+      "type": "object",
+      "default": {},
+      "description": "Accessibility attributes",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Accessible name (title attribute, with role 'img'); takes precedence over icon.title"
+        },
+        "description": {
+          "type": "string",
+          "description": "Longer description (data-desc attribute)"
+        },
+        "role": {
+          "type": "string",
+          "description": "Role attribute; 'img' when there is a title"
+        }
+      }
+    },
+    "extra_classes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_classes"
+    },
+    "extra_attributes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_attributes"
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Video",
+  "description": "HTML video player, with sources and text tracks.",
+  "type": "object",
+  "properties": {
+    "sources": {
+      "type": "array",
+      "default": [],
+      "description": "Video files; the browser plays the first supported one",
+      "items": {
+        "type": "object",
+        "properties": {
+          "src": { "type": "string", "description": "Video URL" },
+          "type": {
+            "type": "string",
+            "description": "MIME type, eg. 'video/mp4'"
+          }
+        }
+      }
+    },
+    "tracks": {
+      "type": "array",
+      "default": [],
+      "description": "Text tracks, eg. captions",
+      "items": {
+        "type": "object",
+        "properties": {
+          "src": { "type": "string", "description": "Track file URL (WebVTT)" },
+          "kind": {
+            "type": "string",
+            "description": "Track kind, eg. 'captions', 'subtitles'"
+          },
+          "src_lang": {
+            "type": "string",
+            "description": "Track language (srclang), eg. 'en'"
+          },
+          "label": {
+            "type": "string",
+            "description": "Track name shown in the player, eg. 'English'"
+          }
+        }
+      }
+    },
+    "poster": {
+      "type": "string",
+      "default": "",
+      "description": "URL of the image shown before playback"
+    },
+    "title": {
+      "type": "string",
+      "default": "",
+      "description": "Accessible name of the video (aria-label)"
+    },
+    "sr_video_label": {
+      "type": "string",
+      "default": "",
+      "description": "Added to the accessible name after the title, eg. 'Video'; only with a title"
+    },
+    "sr_video_player": {
+      "type": "string",
+      "default": "",
+      "description": "Added to the accessible name after the title when there is no sr_video_label, eg. 'Video player'; only with a title"
+    },
+    "controls": {
+      "type": "boolean",
+      "default": true,
+      "description": "Shows the browser controls"
+    },
+    "autoplay": {
+      "type": "boolean",
+      "default": false,
+      "description": "Starts playing on load (browsers usually require muted)"
+    },
+    "muted": {
+      "type": "boolean",
+      "default": false,
+      "description": "Starts without sound"
+    },
+    "loop": {
+      "type": "boolean",
+      "default": false,
+      "description": "Restarts at the end"
+    },
+    "zoom": {
+      "type": "boolean",
+      "default": false,
+      "description": "Zooms the video on hover"
+    },
+    "extra_classes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_classes"
+    },
+    "extra_attributes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_attributes"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Add to calendar",
+  "description": "Event summary (title and meta) with a slot for the add to calendar button managed by Webtools.",
+  "type": "object",
+  "properties": {
+    "color_mode": {
+      "type": "string",
+      "default": "",
+      "description": "EC only. Colour mode of the component (adds ecl-color-mode--{name})"
+    },
+    "title": {
+      "type": "string",
+      "default": "",
+      "description": "Event title"
+    },
+    "meta": {
+      "type": "array",
+      "default": [],
+      "description": "Event details, eg. date and location; rendered as a list when there is more than one item",
+      "items": {
+        "type": "object",
+        "required": ["label"],
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "Meta text"
+          },
+          "icon": {
+            "$ref": "../icon/icon.schema.json#/properties/icon",
+            "description": "Icon before the label; its size is always 's'"
+          }
+        }
+      }
+    },
+    "button_add": {
+      "type": "string",
+      "default": [],
+      "description": "Markup of the add to calendar button (managed by Webtools)"
+    },
+    "full_width": {
+      "type": "boolean",
+      "default": false,
+      "description": "Spans the full viewport width (breaks out of the container); the content stays aligned with the grid"
+    },
+    "extra_classes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_classes"
+    },
+    "extra_attributes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_attributes"
+    }
+  }
+}

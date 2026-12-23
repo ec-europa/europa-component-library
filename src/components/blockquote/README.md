@@ -6,33 +6,33 @@ npm package: `@ecl/blockquote`
 npm install --save @ecl/blockquote
 ```
 
-## Parameters
+<!-- generated:parameters:start -->
+<!-- Generated from blockquote.schema.json, do not edit by hand. -->
 
-- **"color_mode"** (string) (default: '') Name of the color mode
-- **"citation"** (string) (default: '') The quote text
-- **"author"** (string) (default: '') The author of the quote
-- **"lang"** (string) (default: 'en') Language code for the citation text (ISO 639-1)
-- **"picture"** (associative array) (default: {}): Image for the blockquote, following ECL Picture structure
-- **"sources_label"** (string) (default: '') Label displayed before the sources list
-- **"sources"** (array) (default: []) Array of source references (ECL link objects or plain strings)
-  - "link" (object) ECL link object:
-    - "label" (string) (default: '') Link label
-    - "path" (string) (default: '') Link URL
-      or
-  - "name" (string) (default: '') Plain text source
-- **"extra_classes"** (string) (default: '') Extra classes (space separated)
-- **"extra_attributes"** (array) (default: []) Extra attributes
-  - "name" (string) Attribute name, eg. 'data-test'
-  - "value" (string) Attribute value, eg: 'data-test-1'
+### Parameters
 
-## Example:
+- "color_mode" (string) (default: ''): EC only. Colour mode of the blockquote (adds ecl-color-mode--{name})
+- "citation" (string) (default: ''): Quote text
+- "author" (string) (default: ''): Author of the quote
+- "lang" (string) (default: 'en'): Language of the quote text (lang attribute, ISO 639-1)
+- "picture" (picture of @ecl/picture) (default: {}): Picture next to the quote; requires img
+- "sources_label" (string) (default: ''): Label before the sources
+- "sources" (sources of @ecl/source) (default: []): Sources after the author; links are branded
+- "extra_classes" (string) (default: ''): Extra classes (space separated)
+- "extra_attributes" (array) (default: []): Extra attributes
+  - "name" (string): Attribute name, eg. 'data-test'
+  - "value" (string) (optional): Attribute value, eg. 'data-test-1'
+
+<!-- generated:parameters:end -->
+
+### Example:
 
 <!-- prettier-ignore -->
 ```twig
 {% include '@ecl/blockquote/blockquote.html.twig' with { 
   citation: 'Twenty years from now you will be more disappointed by the things that you didn’t do than by the ones you did do.', 
   author: 'Mark Twain',
-  lang: 'el',
+  lang: 'en',
   sources_label: 'Sources:',
   sources: [
     { link: { label: 'Eurostat', path: exampleLink } },

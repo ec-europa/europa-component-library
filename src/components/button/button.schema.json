@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Button",
+  "description": "Triggers an action or submits a form.",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "default": "",
+      "description": "Button text"
+    },
+    "size": {
+      "enum": ["l", "m", "s"],
+      "default": "l",
+      "description": "Button size"
+    },
+    "variant": {
+      "enum": ["primary", "secondary", "tertiary"],
+      "default": "primary"
+    },
+    "style": {
+      "enum": ["", "highlight", "neutral", "inverted", "highlight-inverted"],
+      "default": "",
+      "description": "'highlight' and 'highlight-inverted' are only available for the primary variant"
+    },
+    "type": {
+      "enum": ["submit", "reset", "button"],
+      "default": "submit",
+      "description": "HTML type attribute"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Adds the HTML disabled attribute"
+    },
+    "hide_label": {
+      "type": "boolean",
+      "default": false,
+      "description": "Hides the label visually (kept for screen readers) and renders an icon-only button; requires an icon"
+    },
+    "icon_position": {
+      "enum": ["before", "after"],
+      "default": "after",
+      "description": "Position of the icons relative to the label"
+    },
+    "icon": {
+      "oneOf": [
+        {
+          "$ref": "../icon/icon.schema.json#/properties/icon"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "../icon/icon.schema.json#/properties/icon"
+          }
+        }
+      ],
+      "description": "One icon object, or a list of icons. An icon's title makes it an image with that accessible name; its extra_classes are added to the button icon classes"
+    },
+    "indicator": {
+      "$ref": "../indicator/indicator.schema.json",
+      "default": {},
+      "description": "Requires an icon. Rendered on each icon, or once after the content when its position is 'standalone'; not rendered when empty"
+    },
+    "extra_classes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_classes"
+    },
+    "extra_attributes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_attributes"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "variant": {
+            "enum": ["secondary", "tertiary"]
+          }
+        },
+        "required": ["variant"]
+      },
+      "then": {
+        "properties": {
+          "style": {
+            "enum": ["", "neutral", "inverted"]
+          }
+        }
+      }
+    }
+  ],
+  "x-blocks": {
+    "label": {
+      "description": "Replaces the label markup; with an icon, only rendered when label is not empty"
+    }
+  }
+}

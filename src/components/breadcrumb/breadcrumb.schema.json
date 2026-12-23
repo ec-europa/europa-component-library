@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Breadcrumb",
+  "description": "Path to the current page; middle items collapse behind an ellipsis button when there are too many.",
+  "type": "object",
+  "properties": {
+    "links": {
+      "type": "array",
+      "default": [],
+      "description": "Breadcrumb items, the last one is the current page (rendered as text, not a link)",
+      "items": {
+        "$ref": "../link/link.schema.json#/properties/link"
+      }
+    },
+    "navigation_text": {
+      "type": "string",
+      "default": "",
+      "description": "Accessible name of the navigation (aria-label), eg. 'You are here:'"
+    },
+    "ellipsis_label": {
+      "type": "string",
+      "default": "",
+      "description": "Accessible name of the ellipsis button, eg. 'Click to expand'"
+    },
+    "ellipsis_text": {
+      "type": "string",
+      "default": "…",
+      "description": "Visible text of the ellipsis button"
+    },
+    "min_items_left": {
+      "type": "integer",
+      "default": 1,
+      "description": "Items always shown before the ellipsis"
+    },
+    "min_items_right": {
+      "type": "integer",
+      "default": 2,
+      "description": "Items always shown after the ellipsis, current page included; the ellipsis is added when there are more items than min_items_left + min_items_right"
+    },
+    "extra_classes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_classes"
+    },
+    "extra_attributes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_attributes"
+    }
+  }
+}

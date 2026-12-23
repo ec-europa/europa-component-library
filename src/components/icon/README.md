@@ -6,27 +6,30 @@ npm package: `@ecl/icon`
 npm install --save @ecl/icon
 ```
 
+<!-- generated:parameters:start -->
+<!-- Generated from icon.schema.json, do not edit by hand. -->
+
 ### Parameters
 
-- **"icon"** (associative array) (default: {}):
-  - "name" (string) (default: '') Icon name, eg. 'facebook', 'twitter'
-  - "size" (string) (default: 'm') Icon size; can be 'xs', 's', 'm', 'l', 'xl', '2xl', 'fluid'
-  - "transform" (string) (default: '') Icon transformation; can be 'rotate-0', 'rotate-90', 'rotate-180', 'rotate-270', 'flip-horizontal', 'flip-vertical'
-  - "color" (string) (default: '') Icon color; can be 'default', 'inverted', 'primary'
-  - "title" (string) (default: '') Accessible title for the icon (shortcut for extra_accessibility.title)
-  - "family" (string) (default: '') Icon family (e.g. 'phosphor')
-  - "style" (string) (default: '') Icon style; mostly for social network icons; can be 'primary', 'monochrome', 'inverted'
-- **"as_image"** (boolean) (default: false) Whether the icon should be treated as an image for accessibility
-- **"extra_accessibility"** (object) (default: {}) Accessibility tags when used as an image:
-  - "description" (string) (default: '') Content for the `<desc>` tag
-  - "description_id" (string) (default: '') Id for the `<desc>` tag
-  - "title" (string) (default: '') Content for the `<title>` tag
-  - "title_id" (string) (default: '') Id for the `<title>` tag
-  - "role" (string) (default: '') Role attribute value
-- **"extra_classes"** (string) (default: '') Extra classes (space separated)
-- **"extra_attributes"** (array) (default: []) Extra attributes
-  - "name" (string) Attribute name, eg. 'data-test'
-  - "value" (string) Attribute value, eg: 'data-test-1'
+- "icon" (object) (default: {}): Icon definition
+  - "name" (string) (default: ''): Icon name in its family, eg. 'arrow-down'
+  - "family" (string) (default: ''): Icon family: 'phosphor', 'networks' (social networks) or 'flags'
+  - "size" (string) (default: 'm'): Icon size; 'fluid' follows the font size; can be '2xs', 'xs', 's', 'm', 'l', 'xl', '2xl', 'fluid'
+  - "transform" (string) (default: ''): Rotation or flip; can be '', 'rotate-0', 'rotate-90', 'rotate-180', 'rotate-270', 'flip-horizontal', 'flip-vertical'
+  - "color" (string) (default: ''): Icon colour; empty uses the text colour; can be '', 'primary', 'inverted'
+  - "title" (string) (default: ''): Accessible name; makes the icon an image (shortcut for extra_accessibility.title)
+  - "style" (string) (default: ''): Webtools style of network icons, eg. 'monochrome', 'inverted'
+- "as_image" (boolean) (default: false): Exposes the icon to assistive technologies (aria-hidden false); automatic with a title, which gives it its name
+- "extra_accessibility" (object) (default: {}): Accessibility attributes
+  - "title" (string) (optional): Accessible name (title attribute, with role 'img'); takes precedence over icon.title
+  - "description" (string) (optional): Longer description (data-desc attribute)
+  - "role" (string) (optional): Role attribute; 'img' when there is a title
+- "extra_classes" (string) (default: ''): Extra classes (space separated)
+- "extra_attributes" (array) (default: []): Extra attributes
+  - "name" (string): Attribute name, eg. 'data-test'
+  - "value" (string) (optional): Attribute value, eg. 'data-test-1'
+
+<!-- generated:parameters:end -->
 
 ### Example:
 

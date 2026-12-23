@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Source",
+  "description": "Label and list of source references (links or plain text), used inside other components; nothing is rendered without sources.",
+  "type": "object",
+  "properties": {
+    "tag": {
+      "type": "string",
+      "default": "div",
+      "description": "Wrapper element, eg. 'footer'"
+    },
+    "label": {
+      "type": "string",
+      "default": "",
+      "description": "Text before the sources, eg. 'Sources:'"
+    },
+    "sources": {
+      "type": "array",
+      "default": [],
+      "description": "Source references; one is shown as text, several as a list",
+      "items": {
+        "type": "object",
+        "properties": {
+          "link": {
+            "$ref": "../link/link.schema.json#/properties/link",
+            "description": "Source rendered as a link; takes precedence over name"
+          },
+          "name": {
+            "type": "string",
+            "description": "Source rendered as plain text, when there is no link"
+          }
+        }
+      }
+    },
+    "inverted": {
+      "type": "boolean",
+      "default": false,
+      "description": "Colours for a dark background (text and links)"
+    },
+    "branded": {
+      "type": "boolean",
+      "default": false,
+      "description": "Brand colour for the links"
+    },
+    "label_extra_classes": {
+      "type": "string",
+      "default": "",
+      "description": "Extra classes on the label"
+    },
+    "list_extra_classes": {
+      "type": "string",
+      "default": "",
+      "description": "Extra classes on the list, when there are several sources"
+    },
+    "item_extra_classes": {
+      "type": "string",
+      "default": "",
+      "description": "Extra classes on each list item, when there are several sources"
+    },
+    "source_extra_classes": {
+      "type": "string",
+      "default": "",
+      "description": "Extra classes on each source link or text"
+    },
+    "extra_classes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_classes"
+    },
+    "extra_attributes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_attributes"
+    }
+  }
+}

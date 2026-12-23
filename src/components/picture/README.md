@@ -6,28 +6,32 @@ npm package: `@ecl/picture`
 npm install --save @ecl/picture
 ```
 
-## Parameters
+<!-- generated:parameters:start -->
+<!-- Generated from picture.schema.json, do not edit by hand. -->
 
-- **"picture"** (object) (default: {}):
-  - "img" (object) (default: {}):
-    - "src" (string) (default: '') Path to the image
-    - "alt" (string) (default: '') Alt text of the image
-  - "image_anchor" (string) (default: 'center') Position of the image when cropped. Can be any value allowed by
-    object-position
-  - "debug_position": (boolean) (default: false) Shows a marker where the focal point is in the rendered image
-  - "sources" (array) (default: []) Responsive image sources; format:
-    - "src" (string) (default: '') Path to the source image
-    - "media" (string) (default: '') Media condition; a breakpoint name ('xs', 's', 'm', 'l', 'xl', 'xxl') or a CSS media string
-    - "type" (string) (default: '') MIME type of the source
-- **"lazy"** (boolean) (default: false) Load the picture using lazy loading
-- **"zoom"** (boolean) (default: false) Apply a zoom animation on hover
-- **"extra_classes"** (string) (default: '') Extra classes on the root `<picture>` tag
-- **"extra_image_classes"** (string) (default: '') Extra classes on the `<img>` tag
-- **"extra_attributes"** (array) (default: []) Extra attributes on the `<picture>` tag
-  - "name" (string) Attribute name, eg. 'data-test'
-  - "value" (string) Attribute value, eg: 'data-test-1'
+### Parameters
 
-## Example:
+- "picture" (object) (default: {}): Picture definition
+  - "img" (object) (optional): Default image; the img element is only rendered when set
+    - "src" (string) (optional): Image URL
+    - "alt" (string) (optional): Alternative text; empty for a decorative image, no alt attribute when not set
+  - "sources" (array) (optional): Alternative images; the browser uses the first matching one, so list them from the largest media condition
+    - "src" (string) (optional): Image URL (srcset)
+    - "media" (string) (optional): CSS media condition, or a breakpoint name ('xs', 's', 'm', 'l', 'xl', 'xxl') used as a min-width
+    - "type" (string) (optional): MIME type, eg. 'image/webp'
+  - "image_anchor" (string) (optional): Image position when cropped (CSS object-position), eg. 'top left'; two percentages (eg. '20% 80%') are a focal point kept visible by the script
+  - "debug_position" (boolean) (optional): Shows a marker on the focal point; only with image_anchor
+- "lazy" (boolean) (default: false): Lazy loading of the image (loading attribute)
+- "zoom" (boolean) (default: false): Zooms the image on hover and focus
+- "extra_image_classes" (string) (default: ''): Extra classes on the img element
+- "extra_classes" (string) (default: ''): Extra classes (space separated)
+- "extra_attributes" (array) (default: []): Extra attributes
+  - "name" (string): Attribute name, eg. 'data-test'
+  - "value" (string) (optional): Attribute value, eg. 'data-test-1'
+
+<!-- generated:parameters:end -->
+
+### Example:
 
 <!-- prettier-ignore -->
 ```twig

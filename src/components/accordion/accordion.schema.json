@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Accordion",
+  "description": "Stacked items whose content can be expanded and collapsed.",
+  "type": "object",
+  "properties": {
+    "color_mode": {
+      "type": "string",
+      "default": "",
+      "description": "EC only. Colour mode of the accordion (adds ecl-color-mode--{name})"
+    },
+    "items": {
+      "type": "array",
+      "default": [],
+      "description": "Accordion items",
+      "items": {
+        "type": "object",
+        "required": ["toggle"],
+        "properties": {
+          "open": {
+            "type": "boolean",
+            "default": false,
+            "description": "Opened on page load; in sidebar mode the breakpoint decides instead"
+          },
+          "toggle": {
+            "type": "object",
+            "description": "Item header",
+            "required": ["label"],
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": "Header text"
+              },
+              "extra_classes": {
+                "type": "string",
+                "default": "",
+                "description": "Extra classes on the header (summary element)"
+              }
+            }
+          },
+          "content": {
+            "type": "string",
+            "default": "",
+            "description": "Item content; HTML allowed"
+          }
+        }
+      }
+    },
+    "no_max_width": {
+      "type": "boolean",
+      "default": false,
+      "description": "Removes the maximum width of the item content"
+    },
+    "sidebar": {
+      "type": "boolean",
+      "default": false,
+      "description": "Sidebar layout: items are open from the breakpoint up and collapsed below it (handled by JS)"
+    },
+    "sidebar_media_query": {
+      "type": "string",
+      "default": "",
+      "description": "Only with sidebar. Media query above which items are open, eg. '(width >= 768px)'; empty uses the large breakpoint"
+    },
+    "icon": {
+      "oneOf": [
+        { "$ref": "../icon/icon.schema.json#/properties/icon" },
+        {
+          "type": "array",
+          "items": { "$ref": "../icon/icon.schema.json#/properties/icon" }
+        }
+      ],
+      "default": [
+        { "name": "plus", "family": "phosphor" },
+        { "name": "minus", "family": "phosphor" }
+      ],
+      "description": "Toggle icons: the first is shown when the item is closed, the second when it is open; a single icon is always shown. Icon size defaults to 's'"
+    },
+    "name": {
+      "type": "string",
+      "default": "",
+      "description": "HTML name attribute set on every item, so only one item can be open at a time (also across accordions with the same name)"
+    },
+    "extra_classes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_classes"
+    },
+    "extra_attributes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_attributes"
+    }
+  }
+}

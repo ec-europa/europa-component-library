@@ -6,24 +6,29 @@ npm package: `@ecl/accordion`
 npm install --save @ecl/accordion
 ```
 
+<!-- generated:parameters:start -->
+<!-- Generated from accordion.schema.json, do not edit by hand. -->
+
 ### Parameters
 
-- **"color_mode"** (string) (default: '') Name of the color mode
-- **"items"** (array) (default: []): format:
-  - "open" (boolean): The item can be opened by default
-  - "toggle" (object): Toggle button for the accordion item
-    - "label" (string) (default: '') Label of the toggle button
-    - "extra_classes" (string) (default: '') Extra classes for the toggle button
-  - "content" (string) (default: '') Content inside the accordion item
-- **"no_max_width"** (boolean) (default: false) Unsets the max width for the item's content
-- **"sidebar"** (boolean) (default: false) If true, the accordion will be styled for use in a sidebar
-- **"sidebar_media_query"** (default: '') Media query to be matched for expanding the accordion
-- **"icon"** (array) OR (object) (default: phosphor 'plus' / 'minus' pair) Two icons in an array that will be toggled (open/close)
-- **"name"** (string) (default: '') Optional name attribute to link multiple accordion items (HTML `name` on `<details>`)
-- **"extra_classes"** (string) (default: '') Extra classes (space separated)
-- **"extra_attributes"** (array) (default: []) Extra attributes
-  - "name" (string) Attribute name, eg. 'data-test'
-  - "value" (string) Attribute value, eg: 'data-test-1'
+- "color_mode" (string) (default: ''): EC only. Colour mode of the accordion (adds ecl-color-mode--{name})
+- "items" (array) (default: []): Accordion items
+  - "open" (boolean) (default: false): Opened on page load; in sidebar mode the breakpoint decides instead
+  - "toggle" (object): Item header
+    - "label" (string): Header text
+    - "extra_classes" (string) (default: ''): Extra classes on the header (summary element)
+  - "content" (string) (default: ''): Item content; HTML allowed
+- "no_max_width" (boolean) (default: false): Removes the maximum width of the item content
+- "sidebar" (boolean) (default: false): Sidebar layout: items are open from the breakpoint up and collapsed below it (handled by JS)
+- "sidebar_media_query" (string) (default: ''): Only with sidebar. Media query above which items are open, eg. '(width >= 768px)'; empty uses the large breakpoint
+- "icon" (icon of @ecl/icon OR array of icon of @ecl/icon) (default: [{ name: 'plus', family: 'phosphor' }, { name: 'minus', family: 'phosphor' }]): Toggle icons: the first is shown when the item is closed, the second when it is open; a single icon is always shown. Icon size defaults to 's'
+- "name" (string) (default: ''): HTML name attribute set on every item, so only one item can be open at a time (also across accordions with the same name)
+- "extra_classes" (string) (default: ''): Extra classes (space separated)
+- "extra_attributes" (array) (default: []): Extra attributes
+  - "name" (string): Attribute name, eg. 'data-test'
+  - "value" (string) (optional): Attribute value, eg. 'data-test-1'
+
+<!-- generated:parameters:end -->
 
 ### Example :
 
@@ -32,7 +37,6 @@ npm install --save @ecl/accordion
 {% include '@ecl/accordion/accordion.html.twig' with {
   items: [
     {
-      id: 'accordion-example',
       toggle: {
         label:
           'Delivery of last pending proposals, a common Destiny of unity, the hour of European Democracy',

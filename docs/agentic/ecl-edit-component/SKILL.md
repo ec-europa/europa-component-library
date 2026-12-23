@@ -69,7 +69,9 @@ the `@use` line at the top of the file.
   - `demo/data.js` — sensible default value
   - `{name}.story.js` — only if a control is useful; ask the user when unsure, then
     follow `ecl-edit-story`
-  - `README.md` — Parameters section
+  - `README.md` — Parameters section; if the component has a `{name}.schema.json`,
+    edit the schema instead (description checked against the template logic) and run
+    `pnpm schema:generate`, which rewrites the template header and README section
 
 **Images** — if the task adds or changes an image, read
 [reference/picture.md](reference/picture.md) first (Picture component vs plain `<img>`,

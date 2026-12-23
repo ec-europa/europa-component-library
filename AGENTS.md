@@ -56,15 +56,21 @@ docs/             ← developer documentation (start here for deep dives)
 
 Every component is a self-contained package at `src/components/{name}/`:
 
-| File               | Purpose                                |
-| ------------------ | -------------------------------------- |
-| `{name}.html.twig` | Twig template (markup)                 |
-| `{name}.scss`      | Component styles (BEM, `@use` modules) |
-| `{name}.js`        | JS behaviour (optional)                |
-| `{name}.story.js`  | Storybook story                        |
-| `{name}.test.js`   | Vitest snapshot + axe a11y tests       |
-| `demo/data.js`     | Sample data for stories                |
-| `package.json`     | Declares `@ecl/{name}`, lists deps     |
+| File                 | Purpose                                         |
+| -------------------- | ----------------------------------------------- |
+| `{name}.html.twig`   | Twig template (markup)                          |
+| `{name}.schema.json` | Template parameters (JSON Schema), when present |
+| `{name}.scss`        | Component styles (BEM, `@use` modules)          |
+| `{name}.js`          | JS behaviour (optional)                         |
+| `{name}.story.js`    | Storybook story                                 |
+| `{name}.test.js`     | Vitest snapshot + axe a11y tests                |
+| `demo/data.js`       | Sample data for stories                         |
+| `package.json`       | Declares `@ecl/{name}`, lists deps              |
+
+Template parameters: `{name}.schema.json` when present (source of truth, generates
+the template comment and README section, see
+[`docs/conventions/components.md`](./docs/conventions/components.md#parameters-documentation-schema)),
+otherwise the `{# Parameters #}` comment at the top of the template.
 
 Design tokens for a component live in `src/themes/{ec|eu}/variables/_{name}.scss`
 and are injected into the component via Sass module configuration in the preset.

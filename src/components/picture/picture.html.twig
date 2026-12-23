@@ -1,30 +1,30 @@
 {% apply spaceless %}
 
 {#
+  Picture
+  Responsive image (picture element), with optional focal point and zoom on hover.
+
+  Generated from picture.schema.json, do not edit by hand.
+
   Parameters:
-    - "picture" (associative array) (default: {}):
-      - "img" (associative array) (default: {}):
-        - "src" (string) (default: ''): Path to the image
-        - "alt" (string) (default: ''): Alt text of the image
-      - "image_anchor" (string) (default: 'center'): Position of the image when it is cropped by the browser.
-          Can be any value allowed by object-position ('top left', '30% 50%', '100px 20px', ...)
-          if percentages are provided the values will be used as a focal point
-      - "debug_position" (boolean) (default: false): Shows a marker on the focal point
-      - "sources" (array) (default: []): format: [
-        {
-          "src" (string) (default: ''): Path to the source image
-          "media" (string) (default: ''): Media condition to use this source. Can be a breakpoint (xs, s, m, l, xl, xxl) or a free string.
-          "type" (string) (default: ''): Type of this source
-        },
-        ...
-      ]
-    - "lazy" (boolean) (default: false): Should the picture be loaded using lazy loading?
-    - "zoom" (boolean) (default: false): Should the picture have a zoom animation?
-    - "extra_classes" (string) (default: ''): Extra css classes, added to the root picture tag
-    - "extra_image_classes" (string) (default: '') Extra classes on the <img> tag
-    - "extra_attributes" (array) (default: []) Extra attributes on the <picture> tag
-      - "name" (string) Attribute name, eg. 'data-test'
-      - "value" (string) Attribute value, eg: 'data-test-1'
+
+  - "picture" (object) (default: {}): Picture definition
+    - "img" (object) (optional): Default image; the img element is only rendered when set
+      - "src" (string) (optional): Image URL
+      - "alt" (string) (optional): Alternative text; empty for a decorative image, no alt attribute when not set
+    - "sources" (array) (optional): Alternative images; the browser uses the first matching one, so list them from the largest media condition
+      - "src" (string) (optional): Image URL (srcset)
+      - "media" (string) (optional): CSS media condition, or a breakpoint name ('xs', 's', 'm', 'l', 'xl', 'xxl') used as a min-width
+      - "type" (string) (optional): MIME type, eg. 'image/webp'
+    - "image_anchor" (string) (optional): Image position when cropped (CSS object-position), eg. 'top left'; two percentages (eg. '20% 80%') are a focal point kept visible by the script
+    - "debug_position" (boolean) (optional): Shows a marker on the focal point; only with image_anchor
+  - "lazy" (boolean) (default: false): Lazy loading of the image (loading attribute)
+  - "zoom" (boolean) (default: false): Zooms the image on hover and focus
+  - "extra_image_classes" (string) (default: ''): Extra classes on the img element
+  - "extra_classes" (string) (default: ''): Extra classes (space separated)
+  - "extra_attributes" (array) (default: []): Extra attributes
+    - "name" (string): Attribute name, eg. 'data-test'
+    - "value" (string) (optional): Attribute value, eg. 'data-test-1'
 #}
 
 {# Internal properties #}
