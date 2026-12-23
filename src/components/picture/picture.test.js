@@ -90,4 +90,17 @@ describe('Picture', () => {
       ).toHaveNoViolations();
     });
   });
+
+  test('separates the focal point attribute from the class', async () => {
+    expect.assertions(1);
+
+    const html = await renderTwigFileAsHtml(template, {
+      picture: {
+        img: { src: 'example.jpg', alt: '' },
+        image_anchor: '20% 80%',
+      },
+    });
+
+    expect(html).toMatch(/class="ecl-picture"\s+data-picture-focal-point=/);
+  });
 });

@@ -60,7 +60,7 @@
 
 <picture
   class="{{ _css_class }}"
-{%- if _picture.image_anchor is not empty -%}
+{% if _picture.image_anchor is not empty %}
   data-picture-focal-point="{{ _picture.image_anchor|e('html_attr') }}"
   data-ecl-auto-init="Picture"
   {% if _picture.debug_position %}
