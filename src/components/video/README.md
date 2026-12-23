@@ -6,30 +6,36 @@ npm package: `@ecl/video`
 npm install --save @ecl/video
 ```
 
-## Parameters
+<!-- generated:parameters:start -->
+<!-- Generated from video.schema.json, do not edit by hand. -->
 
-- **"poster"** (string) (default: '') URL of the video poster image
-- **"controls"** (boolean) (default: true) Show video controls
-- **"autoplay"** (boolean) (default: false) Autoplay the video
-- **"muted"** (boolean) (default: false) Mute the video
-- **"loop"** (boolean) (default: false) Loop the video
-- **"zoom"** (boolean) (default: false) Apply zoom animation on the poster picture
-- **"sr_video_label"** (string) (default: '') Screen reader label for the video item
-- **"sr_video_player"** (string) (default: '') Screen reader label for the video player
-- **"sources"** (array) (default: []) Video source files; format:
-  - "src" (string) (default: '') Source file URL
-  - "type" (string) (default: '') MIME type, eg. 'video/mp4'
-- **"tracks"** (array) (default: []) Caption/subtitle tracks; format:
-  - "src" (string) (default: '') Track file URL
-  - "kind" (string) (default: '') Track kind, eg. 'captions', 'subtitles'
-  - "src_lang" (string) (default: '') Track language code, eg. 'en'
-  - "label" (string) (default: '') Track label, eg. 'English'
-- **"extra_classes"** (string) (default: '') Extra classes on the video element
-- **"extra_attributes"** (array) (default: []) Extra attributes
-  - "name" (string) Attribute name, eg. 'data-test'
-  - "value" (string) Attribute value, eg: 'data-test-1'
+### Parameters
 
-## Example:
+- "sources" (array) (default: []): Video files; the browser plays the first supported one
+  - "src" (string) (optional): Video URL
+  - "type" (string) (optional): MIME type, eg. 'video/mp4'
+- "tracks" (array) (default: []): Text tracks, eg. captions
+  - "src" (string) (optional): Track file URL (WebVTT)
+  - "kind" (string) (optional): Track kind, eg. 'captions', 'subtitles'
+  - "src_lang" (string) (optional): Track language (srclang), eg. 'en'
+  - "label" (string) (optional): Track name shown in the player, eg. 'English'
+- "poster" (string) (default: ''): URL of the image shown before playback
+- "title" (string) (default: ''): Accessible name of the video (aria-label)
+- "sr_video_label" (string) (default: ''): Added to the accessible name after the title, eg. 'Video'; only with a title
+- "sr_video_player" (string) (default: ''): Added to the accessible name after the title when there is no sr_video_label, eg. 'Video player'; only with a title
+- "controls" (boolean) (default: true): Shows the browser controls
+- "autoplay" (boolean) (default: false): Starts playing on load (browsers usually require muted)
+- "muted" (boolean) (default: false): Starts without sound
+- "loop" (boolean) (default: false): Restarts at the end
+- "zoom" (boolean) (default: false): Zooms the video on hover
+- "extra_classes" (string) (default: ''): Extra classes (space separated)
+- "extra_attributes" (array) (default: []): Extra attributes
+  - "name" (string): Attribute name, eg. 'data-test'
+  - "value" (string) (optional): Attribute value, eg. 'data-test-1'
+
+<!-- generated:parameters:end -->
+
+### Example:
 
 <!-- prettier-ignore -->
 ```twig

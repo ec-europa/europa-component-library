@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Indicator",
+  "description": "Small badge with a count, or a dot without value, usually placed on an icon.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "default": "",
+      "description": "Visible value, eg. '22'; without value the indicator is a dot"
+    },
+    "sr_label": {
+      "type": "string",
+      "default": "",
+      "description": "Text for screen readers only, read after the value, eg. 'new items'"
+    },
+    "variant": {
+      "enum": ["", "success", "warning", "info"],
+      "default": "",
+      "description": "Background colour; empty is the default colour"
+    },
+    "shape": {
+      "enum": ["", "oval"],
+      "default": "",
+      "description": "Shape of the indicator"
+    },
+    "position": {
+      "enum": ["", "left", "standalone"],
+      "default": "",
+      "description": "Empty: top right corner of the parent; 'left': top left corner; 'standalone': inline, in the text flow"
+    },
+    "extra_classes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_classes"
+    },
+    "extra_attributes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_attributes"
+    }
+  }
+}

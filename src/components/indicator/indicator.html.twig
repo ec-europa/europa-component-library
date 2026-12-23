@@ -1,16 +1,22 @@
 {% apply spaceless %}
 
 {#
+  Indicator
+  Small badge with a count, or a dot without value, usually placed on an icon.
+
+  Generated from indicator.schema.json, do not edit by hand.
+
   Parameters:
-  - "value" (string) (default: '') Indicator value
-  - "sr_label" (string) (default: '') Additional label for screen readers
-  - "variant" (string) (default: '') Background color
-  - "position" (string) (default: '') Position of the indicator, can be left or standalone
-  - "shape" (string) (default: '') Shape of the indicator can be oval
-  - "extra_classes" (string) (default: '') Extra classes (space separated) for the indicator
-  - "extra_attributes" (array) (default: []) Extra attributes for the indicator
-    - "name" (string) Attribute name, eg. 'data-test'
-    - "value" (string) Attribute value, eg: 'data-test-1'
+
+  - "value" (string) (default: ''): Visible value, eg. '22'; without value the indicator is a dot
+  - "sr_label" (string) (default: ''): Text for screen readers only, read after the value, eg. 'new items'
+  - "variant" (string) (default: ''): Background colour; empty is the default colour; can be '', 'success', 'warning', 'info'
+  - "shape" (string) (default: ''): Shape of the indicator; can be '', 'oval'
+  - "position" (string) (default: ''): Empty: top right corner of the parent; 'left': top left corner; 'standalone': inline, in the text flow; can be '', 'left', 'standalone'
+  - "extra_classes" (string) (default: ''): Extra classes (space separated)
+  - "extra_attributes" (array) (default: []): Extra attributes
+    - "name" (string): Attribute name, eg. 'data-test'
+    - "value" (string) (optional): Attribute value, eg. 'data-test-1'
 #}
 
 {# Internal properties #}
