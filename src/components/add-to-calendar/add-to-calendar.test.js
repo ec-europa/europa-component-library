@@ -42,6 +42,17 @@ describe('Add to calendar', () => {
     return expect(render(optionsWithExtraAttrs)).resolves.toMatchSnapshot();
   });
 
+  test('renders a closed wrapper without content', async () => {
+    expect.assertions(2);
+
+    const html = await renderTwigFileAsHtml(template, {});
+    const container = document.createElement('div');
+    container.innerHTML = html;
+
+    expect(container.children).toHaveLength(1);
+    expect(container.querySelector('.ecl-add-to-calendar__info')).toBeNull();
+  });
+
   test('passes the accessibility tests', async () => {
     expect(
       await axe(await renderTwigFileAsHtml(template, demoData, true)),
