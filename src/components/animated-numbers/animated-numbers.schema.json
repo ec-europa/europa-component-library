@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Animated numbers",
+  "description": "Key figures whose values count up when they enter the viewport, with optional sources.",
+  "type": "object",
+  "$defs": {
+    "sources": {
+      "type": "array",
+      "default": [],
+      "description": "Passed to @ecl/source; one item is shown as text, several as a list",
+      "items": {
+        "type": "object",
+        "properties": {
+          "link": {
+            "$ref": "../link/link.schema.json",
+            "description": "Source rendered as a link; takes precedence over name"
+          },
+          "name": {
+            "type": "string",
+            "description": "Source rendered as plain text, when there is no link"
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "with_background": {
+      "type": "boolean",
+      "default": false,
+      "description": "Brand coloured background; disables counter_color"
+    },
+    "full_width": {
+      "type": "boolean",
+      "default": false,
+      "description": "Spans the full viewport width (breaks out of the container) with the background of with_background; the content stays aligned with the grid"
+    },
+    "border": {
+      "type": "boolean",
+      "default": false,
+      "description": "Items get a line on their start side instead of the card style (border and shadow)"
+    },
+    "counter_color": {
+      "type": "boolean",
+      "default": true,
+      "description": "Primary colour for the values and icons, and branded source links; ignored with with_background or full_width"
+    },
+    "no_header": {
+      "type": "boolean",
+      "default": false,
+      "description": "Hides the category and icon of every item"
+    },
+    "sources_label": {
+      "type": "string",
+      "default": "",
+      "description": "Label before the global sources; also the default label of the item sources"
+    },
+    "sources": {
+      "$ref": "#/$defs/sources",
+      "description": "Global sources, shown after the items"
+    },
+    "items": {
+      "type": "array",
+      "default": [],
+      "description": "Key figures",
+      "items": {
+        "type": "object",
+        "required": ["value"],
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Label in the item header"
+          },
+          "icon": {
+            "$ref": "../icon/icon.schema.json",
+            "description": "Icon in the item header; its size is always 'xl' and its colour is set by counter_color"
+          },
+          "prefix": {
+            "type": "string",
+            "description": "Text before the value"
+          },
+          "prefix_label": {
+            "type": "string",
+            "description": "Screen reader text before the prefix; only rendered with a prefix"
+          },
+          "value": {
+            "type": "string",
+            "description": "Number to animate, with '.' as decimal separator; other characters (eg. thousands separators) are removed by the animation"
+          },
+          "suffix": {
+            "type": "string",
+            "description": "Text after the value"
+          },
+          "suffix_label": {
+            "type": "string",
+            "description": "Screen reader text before the suffix; only rendered with a suffix"
+          },
+          "description": {
+            "type": "string",
+            "description": "Text below the value"
+          },
+          "sources_label": {
+            "type": "string",
+            "description": "Label before the item sources; defaults to the global sources_label"
+          },
+          "sources": {
+            "$ref": "#/$defs/sources",
+            "description": "Item sources, shown below the description"
+          }
+        }
+      }
+    },
+    "extra_classes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_classes"
+    },
+    "extra_attributes": {
+      "$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_attributes"
+    }
+  }
+}

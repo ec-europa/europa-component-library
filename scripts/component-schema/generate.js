@@ -28,7 +28,7 @@ const twigLiteral = (value) => {
   return String(value);
 };
 
-// Shared definitions (`file#/$defs/x`) are inlined; component refs keep a name.
+// Definitions (`file#/$defs/x`, `#/$defs/x`) are inlined; component refs keep a name.
 const resolve = (node, schemaFile) => {
   if (!node.$ref) return node;
   const { $ref, ...local } = node;
@@ -39,8 +39,12 @@ const resolve = (node, schemaFile) => {
       component: `@ecl/${path.basename(file, '.schema.json')}`,
     };
   }
+  // An empty file part (`#/$defs/x`) points to the schema itself.
   const target = JSON.parse(
-    fs.readFileSync(path.resolve(path.dirname(schemaFile), file), 'utf8'),
+    fs.readFileSync(
+      file ? path.resolve(path.dirname(schemaFile), file) : schemaFile,
+      'utf8',
+    ),
   );
   const def = pointer
     .split('/')

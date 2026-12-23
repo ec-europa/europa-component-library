@@ -40,6 +40,7 @@ Standard [JSON Schema 2020-12](https://json-schema.org/), see `src/components/bu
   - nested fields: `properties` (object) or `items.properties` (array)
 - another component's structure: `"$ref": "../icon/icon.schema.json"`, shown as `@ecl/icon`
 - shared parameters: `"$ref": "../../../scripts/component-schema/common.schema.json#/$defs/extra_attributes"`, inlined in the output
+- a structure used twice in the same schema: `"$ref": "#/$defs/sources"`, inlined in the output
 - Twig blocks: `x-blocks` (not part of JSON Schema), eg. `{ "label": { "description": "…" } }`
 
 Keywords the generator does not render (eg. `allOf`/`if`/`then`) are still valid and useful for validators and tools.

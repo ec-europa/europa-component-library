@@ -118,6 +118,7 @@ Components are converted one at a time; see `src/components/button/button.schema
   - nested fields go in `properties` (objects) or `items.properties` (arrays)
 - another component's structure: `"$ref": "../icon/icon.schema.json"` (documented as `@ecl/icon`)
 - `extra_classes` and `extra_attributes`: `$ref` the shared definitions in `scripts/component-schema/common.schema.json`
+- a structure used twice in the same schema: define it once in `$defs` and `"$ref": "#/$defs/{name}"` (inlined in the output)
 - Twig blocks: `x-blocks`, eg. `{ "label": { "description": "Replaces the label markup" } }`
 
 Other JSON Schema keywords (eg. `allOf` / `if` / `then` for options that depend on each other) are allowed: they are not shown in the generated text but are used by validators and tools.
