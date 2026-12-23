@@ -84,7 +84,7 @@
     title: _extra_accessibility.title is empty and _icon.title is empty and _link.sr_external is not empty ? _link.sr_external : '',
   })] %}
 
-  {% set _as_image = true %}
+  {# The icon is an image only when it gets a title (sr_external or extra_accessibility). #}
 
   {% set _link = _link|merge({
     icon_position: _link.icon_position|default('after'),
@@ -92,7 +92,7 @@
 {% else %}
   {% if icon.name is defined and icon.name is not empty %}
     {% set _icons = [icon] %}
-  {% elseif icon[1] is defined and icon[1] is not empty %}
+  {% elseif icon[0] is defined and icon[0] is not empty %}
     {% set _icons = icon %}
   {% endif %}
 {% endif %}
@@ -119,7 +119,7 @@
   {% set _css_class = _css_class ~ ' ' ~ extra_classes %}
 {% endif %}
 
-{% if _link.hide_label and _icon is not empty %}
+{% if _link.hide_label and _icons is defined %}
   {% set _css_class = _css_class ~ ' ecl-link--icon-only' %}
 {% endif %}
 
@@ -142,7 +142,7 @@
 
 {# Define icon macro #}
 
-{% macro icon_macro(_icons, _link, _as_image) %}{% apply spaceless %}
+{% macro icon_macro(_icons, _link, _as_image, _extra_accessibility) %}{% apply spaceless %}
   {% import _self as link_macro %}
 
   {% for icon in _icons %}
@@ -183,7 +183,7 @@
   {{ _extra_attributes|raw }}
 >
   {%- if _link.icon_position == 'before' and (_icons is defined or _link.external) -%}
-    {{ link_macro.icon_macro(_icons, _link, _as_image) }}
+    {{ link_macro.icon_macro(_icons, _link, _as_image, _extra_accessibility) }}
   {%- endif -%}
   {%- if (_icons is defined and _icons is not empty) -%}
     <span
@@ -196,7 +196,7 @@
     </span>
   {%- endif -%}
   {%- if _link.icon_position == 'after' and (_icons is defined or _link.external) -%}
-      {%- if not _link.hide_label and _link.no_icon_wrapping %}&nbsp;{%- endif -%}{{ link_macro.icon_macro(_icons, _link, _as_image) }}
+      {%- if not _link.hide_label and _link.no_icon_wrapping %}&nbsp;{%- endif -%}{{ link_macro.icon_macro(_icons, _link, _as_image, _extra_accessibility) }}
   {%- endif -%}
   {% if _icons is not defined %}
     {{- _link.label -}}
