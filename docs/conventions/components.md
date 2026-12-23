@@ -134,10 +134,11 @@ Existing parameter docs are often outdated: use them as a starting point, never 
 
 1. Create `{name}.schema.json` from the existing `{# Parameters #}` comment and README.
 2. Check every parameter against the template (and its SCSS, JS and included sub-templates):
-   - **default**: the value in the `|default()` (or `??`) line
+   - **default**: the value in the `|default()` (or `??`) line; if its type does not match the parameter (eg. `|default([])` on a string), document the code's value and report it as a code issue
    - **allowed values**: what the template logic and the SCSS modifiers (`ecl-{name}--{value}`) actually support; add values that exist only in the code or story, remove those that do not exist
    - **description**: what the template does with the parameter, including the conditions under which it is rendered (read the `if`s) and the parameters it depends on ("requires an icon")
    - **coverage**: remove parameters the template never reads; add the ones it reads but were not documented
+   - **README example**: parameters the template ignores, wrong structures and values that do not exist (eg. icon names, checked against the icon set)
 3. When the behaviour is not obvious from reading the code (conditions, edge cases such as a single item or a missing optional value), render it: write a temporary test in the component folder that renders the cases with `renderTwigFileAsHtml` from `@ecl/test-utils` and prints the HTML, run it with `pnpm test:components {name}`, then delete it. Tests render with Twing (the `twing` package), a JavaScript port of PHP Twig that closely follows its behaviour. To assert on the markup instead, use `renderTwigFileAsNode`: it returns a wrapper element, so query the component inside it (eg. `container.querySelector('.ecl-button')`) rather than reading attributes from the wrapper.
 4. List the differences found between the old docs and the code in the PR description. Fix the documentation, not the code: if the code looks wrong, report it separately.
 5. Replace the README `Parameters` section with the `<!-- generated:parameters:start -->` / `<!-- generated:parameters:end -->` markers, then run `pnpm schema:generate` and `pnpm lint:schema`. Snapshots must not change (only comments are touched).
